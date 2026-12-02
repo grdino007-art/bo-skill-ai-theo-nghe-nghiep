@@ -305,6 +305,32 @@
         .progress-box{ margin-left:0; }
         .qr-box{ flex-direction:column; align-items:flex-start; }
       }
+
+      /* ---------- Nhãn tối ưu + hộp cài kép Claude / Gemini ---------- */
+      .badge.opt-both{ background:var(--olive-soft); color:var(--olive); border-color:transparent; font-weight:700; }
+      .badge.opt-gemini{ background:var(--gold-soft); color:#8a6420; border-color:transparent; font-weight:700; }
+      @media (prefers-color-scheme: dark){ .badge.opt-gemini{ color:var(--gold); } }
+      .badge.opt-claude{ background:var(--accent-soft); color:var(--accent); border-color:transparent; font-weight:700; }
+      .badge.opt-pc{ background:var(--paper-2); color:var(--brown); border:1.5px dashed var(--tan); font-weight:700; }
+      .install-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:660px; margin-top:2px; }
+      .install-box{ border:1px solid var(--line); border-radius:8px; padding:12px 13px; background:var(--paper-2); }
+      .install-box .cmd{ max-width:none; }
+      .install-box p{ font-size:13.5px; margin:0 0 8px; }
+      .install-box p:last-child{ margin-bottom:0; }
+      .install-steps{ margin:4px 0 8px; padding-left:18px; font-size:13.5px; }
+      .install-steps li{ margin:3px 0; }
+      .install-note{ font-size:12.5px; color:var(--ink-soft); margin:8px 0 0; }
+      .inline-cmd{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12px; background:var(--code-bg); color:var(--code-ink); padding:1px 6px; border-radius:5px; overflow-wrap:anywhere; }
+      .opt-why{ font-size:13px; color:var(--ink-soft); margin:9px 0 0; max-width:660px; }
+      .opt-why b{ color:var(--brown); }
+      @media (max-width:900px){ .install-grid, .opt-why{ max-width:none; } }
+      @media (max-width:640px){ .install-grid{ grid-template-columns:1fr; } }
+      /* ---------- Thông điệp training: trang chủ + nhắc ở đầu tab nghề ---------- */
+      .train-note{ background:var(--box); color:var(--box-ink); border-radius:8px; padding:18px 20px; margin-top:22px; }
+      .train-note h3{ margin:0 0 6px; font-size:19px; color:var(--box-head); }
+      .train-note p{ margin:0; font-size:14.5px; }
+      .prof-remind{ font-size:13.5px; background:var(--gold-soft); border:1px dashed var(--gold); border-radius:8px; padding:10px 13px; margin:16px 0 0; max-width:860px; color:var(--ink); }
+      .tool-label{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--tan); }
       /* ---------- Tab Hiểu Đúng Về AI ---------- */
       .gsec{ margin-top:32px; }
       .gsec > h3{ font-size:23px; color:var(--brown-deep); margin:0 0 6px; }
@@ -351,7 +377,7 @@
       <header class="masthead">
         <div class="mast-issue">Ấn phẩm hướng dẫn · Tài liệu tham khảo</div>
         <h1>Bộ skill AI theo nghề nghiệp</h1>
-        <p class="tagline">“Chọn đúng nghề của bạn, cài 3 skill đáng dùng nhất trước, điền hồ sơ cá nhân một lần — rồi xuất file cho Claude Code hoặc Gemini để AI hiểu bạn và làm việc đúng ngành ngay từ đầu.”</p>
+        <p class="tagline">“Chọn đúng nghề của bạn, cài 3 skill đáng dùng nhất trước, điền hồ sơ cá nhân một lần — rồi xuất file cho Claude Code hoặc Gemini để AI có nền đúng ngành ngay từ đầu — và tốt dần lên khi bạn training nó bằng công việc thật của mình.”</p>
         <p class="mast-meta">Danh mục tổng hợp từ các repo chính thức và cộng đồng, <b>kiểm chứng ngày 2/12/2026</b> · Số sao là của cả repo chứa skill, lượt cài tính theo thống kê của thư mục skills.sh.</p>
       </header>
 
@@ -366,11 +392,21 @@
             <button type="button" class="chip" data-filter="easy" aria-pressed="false">Dễ cài</button>
             <button type="button" class="chip" data-filter="top" aria-pressed="false">Đáng cài ngay</button>
           </div>
-          <div class="progress-box"><span>Đã cài <b id="instCount">0</b>/<span id="instTotal">90</span> skill</span><span class="pbar"><span id="pfill"></span></span></div>
+          <div class="progress-box"><span>Đã cài <b id="instCount">0</b>/<span id="instTotal">97</span> skill</span><span class="pbar"><span id="pfill"></span></span></div>
           <div class="share-box">
             <button type="button" class="btn" id="btnShareCopy">Chép link trang</button>
           </div>
         </div>
+        <div class="tool-row">
+          <span class="tool-label">Lọc theo nhãn tối ưu</span>
+          <div class="chips" role="group" aria-label="Lọc theo nhãn tối ưu">
+            <button type="button" class="chip" data-optfilter="both" aria-pressed="false">Tối ưu: Cả hai</button>
+            <button type="button" class="chip" data-optfilter="gemini" aria-pressed="false">Tối ưu: Gemini app</button>
+            <button type="button" class="chip" data-optfilter="claude" aria-pressed="false">Tối ưu: Claude Code</button>
+            <button type="button" class="chip" data-optfilter="pc" aria-pressed="false">Cần máy tính</button>
+          </div>
+        </div>
+        <p class="hint" style="font-size:13px;color:var(--ink-soft);margin:10px 0 0">Mỗi thẻ skill đều có nhãn này: nó cho biết skill chạy tốt nhất ở đâu — trong app Gemini (gói Plus dùng được), trong Claude Code trên máy tính, cả hai nơi, hay bắt buộc phải có máy tính. Lý do gắn nhãn ghi ngay trong từng thẻ.</p>
       </section>
 
       <nav class="tabbar" aria-label="Điều hướng chính">
@@ -383,12 +419,16 @@
       <section class="panel" id="panel-home" role="tabpanel" aria-label="Giới thiệu về trang này">
         <div class="panel-head">
           <h2>Cẩm nang chọn skill AI theo đúng nghề của bạn</h2>
-          <p>Trang này gom <b>90 skill AI đã kiểm chứng</b> — đang thịnh hành hoặc mới ra nhưng được cộng đồng đánh giá cao — chia theo <b>13 ngành nghề</b>, kèm phần hiểu nền về AI và biểu mẫu hồ sơ cá nhân. Bạn không cần biết code: mỗi skill đều có mô tả dễ hiểu, nút chép lệnh cài một chạm và câu lệnh nhờ AI tự cài hộ.</p>
+          <p>Trang này gom <b>97 skill AI đã kiểm chứng</b> — đang thịnh hành hoặc mới ra nhưng được cộng đồng đánh giá cao — chia theo <b>13 ngành nghề</b>, kèm phần hiểu nền về AI và biểu mẫu hồ sơ cá nhân. Bạn không cần biết code: mỗi skill đều có mô tả dễ hiểu, cách cài riêng cho Claude và cho Gemini, nhãn cho biết skill tối ưu ở đâu, nút chép lệnh cài một chạm và câu lệnh nhờ AI tự cài hộ.</p>
+        </div>
+        <div class="train-note">
+          <h3>Nói thẳng trước: cài skill xong chưa phải là “ngon” ngay</h3>
+          <p>Các skill trong trang này chỉ là <b>bộ đồ nghề ban đầu</b>. AI chỉ tốt dần lên khi bạn training nó theo đúng ngữ cảnh công việc thật của mình: <b>điền hồ sơ cá nhân</b> ở cuối mỗi tab nghề, <b>cho nó xem ví dụ mẫu tốt</b> của bạn, <b>sửa lỗi cụ thể</b> sau mỗi lần dùng (sai ở đâu thì chỉ rõ và nói phải sửa thành thế nào), rồi <b>lưu những lần sửa đó lại thành quy tắc</b> trong hồ sơ và skill của bạn. Làm đều như vậy, AI mới dần “hiểu nghề” của bạn — không có skill nào cài một lần là dùng ngon mãi mãi, và ai hứa ngược lại là đang nói quá.</p>
         </div>
         <div class="roadmap">
           <div class="phase"><div class="when">Phần 1 · Hiểu nền</div><h3>Hiểu Đúng Về AI</h3><p>Claude và Gemini khác nhau ra sao, skill là gì, “huấn luyện AI” thật ra là gì — đọc vài phút để khỏi hiểu sai ngay từ đầu.</p></div>
-          <div class="phase"><div class="when">Phần 2 · Theo nghề</div><h3>90 skill cho 13 ngành nghề</h3><p>Mỗi nghề một bộ skill riêng: Top 3 đáng cài ngay có lệnh cài trọn bộ; từng skill ghi rõ làm được gì, miễn phí hay trả phí, dễ hay khó, kèm dòng “nôm na dễ hiểu là…”.</p></div>
-          <div class="phase"><div class="when">Phần 3 · Hồ sơ của bạn</div><h3>Điền một lần, AI hiểu bạn</h3><p>Cuối mỗi nghề là biểu mẫu hồ sơ: điền xong xuất file CLAUDE.md cho Claude Code hoặc bản dành cho Gemini, để AI làm việc đúng ngành và đúng ý bạn ngay từ đầu.</p></div>
+          <div class="phase"><div class="when">Phần 2 · Theo nghề</div><h3>97 skill cho 13 ngành nghề</h3><p>Mỗi nghề một bộ skill riêng: Top 3 đáng cài ngay có lệnh cài trọn bộ; từng skill ghi rõ làm được gì, miễn phí hay trả phí, dễ hay khó, kèm dòng “nôm na dễ hiểu là…”.</p></div>
+          <div class="phase"><div class="when">Phần 3 · Hồ sơ của bạn</div><h3>Điền một lần, AI hiểu bạn</h3><p>Cuối mỗi nghề là biểu mẫu hồ sơ: điền xong xuất file CLAUDE.md cho Claude Code hoặc bản dành cho Gemini, để AI có nền đúng ngành ngay từ đầu — còn phần “đúng ý bạn” sẽ tốt dần lên qua quá trình training.</p></div>
           <div class="phase"><div class="when">Kèm theo</div><h3>Tiện ích cho người mới</h3><p>Tìm kiếm và lọc skill, ô đánh dấu đã cài có thanh tiến độ, từ điển thuật ngữ bấm là hiểu, mục kiểm tra sau khi cài và xử lý lỗi thường gặp, bài thử 5 phút từng nghề và lộ trình 7 ngày đầu.</p></div>
         </div>
         <section class="steps" aria-label="Cách dùng trang này">
@@ -471,6 +511,7 @@
         SK("hyperframes-cli","Skill","Điều khiển HyperFrames bằng lệnh: tạo project, kiểm tra từng khung hình, render và sửa lỗi xuất video.","npx skills add heygen-com/hyperframes --skill hyperframes-cli","~1,7 triệu lượt cài (cùng repo HyperFrames)","Apache-2.0","tb","mix","none","Cài kèm khi đã dùng hyperframes; lưu ý tương tự về Node và FFmpeg.","https://github.com/heygen-com/hyperframes"),
         SK("social","Skill","Lên ý tưởng và soạn nội dung cho TikTok, Facebook, Instagram, LinkedIn, X theo đúng chất từng nền tảng.","npx skills add coreyhaines31/marketingskills --skill social","Repo Marketing Skills 63.895 sao","MIT","de","free","top","Nội dung AI soạn chỉ là bản nháp — duyệt kỹ trước khi đăng, không đưa tài khoản cho AI tự đăng nhập.","https://github.com/coreyhaines31/marketingskills"),
         SK("copywriting","Skill","Viết kịch bản video, tiêu đề, mô tả và trang bán hàng theo công thức copywriting đã kiểm chứng.","npx skills add coreyhaines31/marketingskills --skill copywriting","262 nghìn lượt cài (20/11/2026) · Repo 63.895 sao","MIT","de","free","top","","https://github.com/coreyhaines31/marketingskills"),
+        SK("content-strategy","Skill","Lên chiến lược nội dung: nên làm chủ đề nào trước, vì sao khán giả sẽ quan tâm, và sắp xếp thành một kế hoạch nội dung nhất quán thay vì mỗi ngày lại nghĩ ý tưởng rời rạc.","npx skills add coreyhaines31/marketingskills --skill content-strategy","Repo Marketing Skills 63.895 sao","MIT","de","free","none","Chiến lược AI gợi ý vẫn cần bạn chốt lại theo ngách, lịch quay và nguồn lực thật của mình.","https://github.com/coreyhaines31/marketingskills"),
         SK("canvas-design","Skill chính thức Anthropic","Tạo poster, thumbnail và ảnh tĩnh dạng PDF/PNG với bố cục thiết kế đàng hoàng, không phải ảnh AI tuỳ tiện.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","none","Kiểm tra bản quyền font và ảnh trong sản phẩm đầu ra trước khi dùng thương mại.","https://github.com/anthropics/skills"),
         SK("video-use","Skill + script","Cắt footage thô thành video hoàn chỉnh: bỏ từ đệm và đoạn lặng, gắn phụ đề, chỉnh màu, xuất file final.mp4.","git clone https://github.com/browser-use/video-use ~/Developer/video-use\nln -sfn ~/Developer/video-use ~/.claude/skills/video-use\nuv sync\nbrew install ffmpeg","Repo 31.836 sao","MIT","tb","paid","later","Bắt buộc có API key ElevenLabs (trả phí) để phiên âm, và audio của bạn sẽ được gửi lên dịch vụ ngoài.","https://github.com/browser-use/video-use"),
         SK("remotion-best-practices","Skill chính thức Remotion","Làm video bằng React: chia cảnh, phụ đề, bản đồ động, render hàng loạt video từ dữ liệu.","npx skills add remotion-dev/skills","Repo 8.597 sao · ~920 nghìn lượt cài (2/12/2026)","Remotion License: miễn phí cho cá nhân, phi lợi nhuận và đội ≤ 3 người; lớn hơn cần giấy phép công ty","kho","mix","later","Cần biết React cơ bản; kiểm tra điều kiện giấy phép nếu làm cho công ty.","https://github.com/remotion-dev/skills")
@@ -489,6 +530,7 @@
         SK("product-description-generator","Skill","Viết mô tả sản phẩm chuẩn SEO cho Shopee, TikTok Shop, Shopify… từ thông tin thật bạn cung cấp.","npx skills add nexscope-ai/eCommerce-Skills --skill product-description-generator -g","Repo 1.594 sao · cả gói eCommerce Skills ~200 nghìn lượt cài (11/2026)","MIT","de","free","top","Không để AI bịa thông số, chứng nhận hay công dụng sản phẩm — chỉ viết từ dữ kiện bạn đưa.","https://github.com/nexscope-ai/eCommerce-Skills"),
         SK("ecommerce-growth-strategy","Skill","Chẩn đoán sức khoẻ shop (chi phí kiếm khách CAC, giá trị vòng đời LTV, giá trị đơn AOV) và vạch lộ trình tăng trưởng 90 ngày.","npx skills add nexscope-ai/eCommerce-Skills --skill ecommerce-growth-strategy -g","Repo 1.594 sao · gói ~200 nghìn lượt cài (11/2026)","MIT","de","free","top","Repo có quảng bá dịch vụ MCP/API trả phí của hãng; riêng skill thuần không cần key theo README.","https://github.com/nexscope-ai/eCommerce-Skills"),
         SK("tiktok-shop-listing-optimization","Skill","Tối ưu tiêu đề, ảnh và mô tả listing trên TikTok Shop để tăng tỉ lệ bấm và chuyển đổi.","npx skills add nexscope-ai/eCommerce-Skills --skill tiktok-shop-listing-optimization -g","Repo 1.594 sao","MIT","de","free","none","Chính sách sàn thay đổi nhanh — đối chiếu lại quy định hiện hành của TikTok Shop trước khi áp dụng.","https://github.com/nexscope-ai/eCommerce-Skills"),
+        SK("tiktok-shop-customer-service","Skill","Chăm sóc khách hàng trên TikTok Shop: rút ngắn thời gian phản hồi tin nhắn, xử lý tranh chấp có bài bản, soạn sẵn trả lời tự động và giữ điểm hài lòng của người mua.","npx skills add nexscope-ai/eCommerce-Skills --skill tiktok-shop-customer-service -g","Repo 1.594 sao · skill đang ở trạng thái Beta theo bảng skill của repo (kiểm chứng lại ngày 2/12/2026)","MIT","de","free","none","Skill còn ở bản Beta — dùng để soạn nháp trả lời và dựng quy trình xử lý trước; không để AI tự chốt hoàn tiền hay tự giải quyết tranh chấp thay bạn.","https://github.com/nexscope-ai/eCommerce-Skills"),
         SK("social-content-engine","Skill (plugin small-business, Anthropic)","Lên lịch đăng bài, viết caption và gợi ý đồ hoạ Canva nhất quán với thương hiệu shop.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Kết nối Canva/HubSpot là tuỳ chọn và cần tài khoản của các dịch vụ đó.","https://github.com/anthropics/knowledge-work-plugins"),
         SK("inventory-planner","Skill (plugin small-business, Anthropic)","Tính điểm đặt hàng lại từ lịch sử bán và tồn kho, tránh hết hàng món chạy và đọng vốn món chậm.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo 37.511 sao","Apache-2.0","tb","free","none","Kết nối Shopify/Square/QuickBooks là MCP tuỳ chọn cần tài khoản; plugin có cổng phê duyệt trước khi thực hiện hành động.","https://github.com/anthropics/knowledge-work-plugins"),
         SK("review-reputation","Skill (plugin small-business, Anthropic)","Phân loại và soạn trả lời đánh giá của khách, giữ uy tín shop khi có đánh giá xấu.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo 37.511 sao","Apache-2.0","de","free","none","Chỉ trả lời đánh giá thật — tuyệt đối không tạo đánh giá giả.","https://github.com/anthropics/knowledge-work-plugins"),
@@ -508,11 +550,13 @@
       skills:[
         SK("product-marketing","Skill","Tạo hồ sơ sản phẩm và khách hàng mục tiêu — tài liệu nền mà mọi skill marketing khác trong bộ đọc trước khi làm việc.","npx skills add coreyhaines31/marketingskills --skill product-marketing","Repo Marketing Skills 63.895 sao","MIT","de","free","top","Nên cài đầu tiên trong bộ này.","https://github.com/coreyhaines31/marketingskills"),
         SK("copywriting","Skill","Viết lại trang chủ, landing page, trang giá và email theo công thức copywriting bán hàng.","npx skills add coreyhaines31/marketingskills --skill copywriting","262 nghìn lượt cài (20/11/2026)","MIT","de","free","top","","https://github.com/coreyhaines31/marketingskills"),
+        SK("copy-editing","Skill","Biên tập lại nội dung đã viết: cắt chỗ thừa, sửa câu tối nghĩa, rà lỗi và làm mới nội dung cũ — đúng khâu kiểm tra chất lượng trước khi đăng.","npx skills add coreyhaines31/marketingskills --skill copy-editing","Repo Marketing Skills 63.895 sao","MIT","de","free","none","","https://github.com/coreyhaines31/marketingskills"),
         SK("seo-audit","Skill","Kiểm tra SEO kỹ thuật và nội dung, chỉ ra vì sao trang tụt hạng và việc cần sửa trước.","npx skills add coreyhaines31/marketingskills --skill seo-audit","Repo 63.895 sao","MIT","tb","free","top","","https://github.com/coreyhaines31/marketingskills"),
         SK("ai-seo","Skill","Tối ưu nội dung để được các AI như ChatGPT, Perplexity và AI Overviews trích dẫn trong câu trả lời.","npx skills add coreyhaines31/marketingskills --skill ai-seo","Repo 63.895 sao","MIT","tb","free","none","","https://github.com/coreyhaines31/marketingskills"),
         SK("ads","Skill","Lập kế hoạch và sửa chiến dịch quảng cáo Google, Meta, LinkedIn theo mục tiêu và ngân sách.","npx skills add coreyhaines31/marketingskills --skill ads","Repo 63.895 sao","MIT","tb","mix","none","Muốn đọc số liệu chiến dịch thật cần kết nối tài khoản quảng cáo — cân nhắc kỹ quyền truy cập.","https://github.com/coreyhaines31/marketingskills"),
         SK("ad-creative","Skill","Viết và chấm điểm mẫu quảng cáo: hook, góc tiếp cận, biến thể để test A/B.","npx skills add coreyhaines31/marketingskills --skill ad-creative","Repo 63.895 sao","MIT","de","free","none","","https://github.com/coreyhaines31/marketingskills"),
         SK("social","Skill","Lên nội dung mạng xã hội hữu cơ (không quảng cáo) cho nhiều nền tảng cùng lúc.","npx skills add coreyhaines31/marketingskills --skill social","Repo 63.895 sao","MIT","de","free","none","Duyệt nội dung trước khi đăng.","https://github.com/coreyhaines31/marketingskills"),
+        SK("emails","Skill","Xây dựng và cải thiện chuỗi email tự động: email chào mừng, nhắc giỏ hàng bị bỏ quên, chăm sóc khách sau khi mua — gửi nội dung gì, vào lúc nào, theo thứ tự nào.","npx skills add coreyhaines31/marketingskills --skill emails","Repo Marketing Skills 63.895 sao","MIT","de","free","none","Skill lo phần nội dung và cấu trúc chuỗi; việc gửi thật vẫn đi qua công cụ email marketing của bạn và phải tuân thủ quy định chống spam.","https://github.com/coreyhaines31/marketingskills"),
         SK("analytics","Skill","Cài đặt và kiểm tra đo lường GA4, sự kiện chuyển đổi để số liệu quảng cáo tin được.","npx skills add coreyhaines31/marketingskills --skill analytics","Repo 63.895 sao","MIT","kho","mix","later","Cần quyền quản trị tài khoản GA4 và trang web thật.","https://github.com/coreyhaines31/marketingskills")
       ],
       profile:{
@@ -648,6 +692,9 @@
         SK("restaurant-marketing","Skill","Lên chiến dịch kéo khách vào giờ vắng và kéo khách cũ quay lại: combo, ưu đãi theo khung giờ, sự kiện nhỏ.","npx skills add heep-ai/restaurant-ai-skills --skill restaurant-marketing -a claude-code","Repo 286 sao","MIT","de","free","none","","https://github.com/heep-ai/restaurant-ai-skills"),
         SK("guest-messaging","Skill","Soạn sẵn câu trả lời tin nhắn khách hỏi giờ mở cửa, đặt bàn, menu — đúng thông tin quán của bạn.","npx skills add heep-ai/restaurant-ai-skills --skill guest-messaging -a claude-code","Repo 286 sao","MIT","de","free","later","Chỉ soạn nháp — không để AI tự gửi tin hay tự xác nhận đặt bàn với khách.","https://github.com/heep-ai/restaurant-ai-skills"),
         SK("restaurant-weekly-brief","Skill","Tổng hợp báo cáo tuần cho chủ quán: số liệu nào thay đổi, việc nào cần quyết ngay.","npx skills add heep-ai/restaurant-ai-skills --skill restaurant-weekly-brief -a claude-code","Repo 286 sao","MIT","de","free","none","Số liệu doanh thu là thông tin nhạy cảm của quán — cân nhắc nơi lưu trữ.","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("restaurant-food-waste","Skill","Tìm phần lãng phí thực phẩm tránh được trong bếp: đối chiếu sổ ghi đồ phải bỏ đi, tính ra số tiền thất thoát và đề xuất một đợt thử nghiệm giảm lãng phí đo được kết quả.","npx skills add heep-ai/restaurant-ai-skills --skill restaurant-food-waste -a claude-code","Repo heep-ai/restaurant-ai-skills 286 sao (ra mắt 19/11/2026)","MIT","de","free","none","Kết quả đúng tới đâu phụ thuộc sổ ghi lãng phí của quán có trung thực và đều đặn không — ghi chép qua loa thì phân tích cũng lệch theo.","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("no-show-reducer","Skill","Giảm cảnh khách đặt bàn rồi không tới (no-show): đo tỉ lệ khách vắng mặt, soạn tin nhắc và xác nhận đặt bàn, dựng quy trình xác nhận lại trước giờ phục vụ.","npx skills add heep-ai/restaurant-ai-skills --skill no-show-reducer -a claude-code","Repo heep-ai/restaurant-ai-skills 286 sao","MIT","de","free","none","Skill chỉ soạn quy trình và tin nhắc — việc gửi tin và xác nhận thật vẫn do nhân viên quán làm, không tự động chốt với khách.","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("restaurant-staff-training","Skill","Chuẩn bị buổi dặn dò (briefing) cho nhân viên phục vụ mới: nội dung theo đúng thời lượng, các tình huống đóng vai thường gặp và ghi chú đáp án cho người hướng dẫn.","npx skills add heep-ai/restaurant-ai-skills --skill restaurant-staff-training -a claude-code","Repo heep-ai/restaurant-ai-skills 286 sao","MIT","de","free","none","Nội dung huấn luyện phải khớp thực tế quán của bạn — chỉnh lại theo menu và quy trình thật trước khi dùng với nhân viên.","https://github.com/heep-ai/restaurant-ai-skills"),
         SK("social","Skill","Lên nội dung mạng xã hội cho quán: món mới, hậu trường bếp, ưu đãi trong tuần.","npx skills add coreyhaines31/marketingskills --skill social","Repo Marketing Skills 63.895 sao","MIT","de","free","none","Duyệt nội dung trước khi đăng.","https://github.com/coreyhaines31/marketingskills")
       ],
       profile:{
@@ -776,8 +823,135 @@
       "org-planning":"giống vẽ sơ đồ tổ chức cho năm tới: cần thêm mấy người, ở vị trí nào.",
       "job-post-builder + hiring-screener (small-business)":"giống viết tin tuyển dụng rõ ràng rồi lọc sẵn hồ sơ vòng đầu cho doanh nghiệp nhỏ.",
       "job-post-builder":"giống viết tin tuyển dụng sao cho người giỏi đọc là muốn nộp hồ sơ.",
-      "hiring-screener":"giống vòng lọc hồ sơ đầu tiên theo tiêu chí bạn đặt, để bạn chỉ xem những hồ sơ đáng xem."
+      "hiring-screener":"giống vòng lọc hồ sơ đầu tiên theo tiêu chí bạn đặt, để bạn chỉ xem những hồ sơ đáng xem.",
+      "content-strategy":"giống một biên tập viên trưởng lên sẵn thực đơn nội dung cho cả tháng, để bạn khỏi mỗi ngày lại vò đầu nghĩ hôm nay quay gì.",
+      "tiktok-shop-customer-service":"giống một nhân viên trực quầy chăm sóc khách riêng cho shop trên TikTok: trả lời nhanh, xử lý phàn nàn có bài bản, không để khách nào bị bỏ sót.",
+      "emails":"giống viết sẵn một xấp thư chăm sóc khách theo từng chặng — khách mới tới thì chào, khách bỏ quên giỏ hàng thì nhắc khéo, khách mua rồi thì hỏi thăm.",
+      "copy-editing":"giống một biên tập viên cầm bút đỏ ngồi cạnh: bài viết xong đưa qua, nó gạch chỗ thừa, sửa câu khó hiểu và bắt lỗi trước khi đăng.",
+      "restaurant-food-waste":"giống người soi lại thùng rác bếp một cách có hệ thống: món đồ bỏ đi nào đang âm thầm đốt tiền của quán mỗi tuần.",
+      "no-show-reducer":"giống người trực đặt bàn kỹ tính: nhắc khách trước, xác nhận lại cận giờ, để bàn đã giữ không bị trống oan vào giờ cao điểm.",
+      "restaurant-staff-training":"giống quản lý ca giàu kinh nghiệm dặn dò nhân viên mới trước giờ mở cửa: việc gì làm trước, gặp tình huống nào thì xử lý ra sao."
     };
+
+    /* ===== Nhãn tối ưu + lý do, phân loại theo bản chất thật của từng skill =====
+       both = Tối ưu: Cả hai · gemini = Tối ưu: Gemini app · claude = Tối ưu: Claude Code · pc = Cần máy tính */
+    var OPT_LABEL = { both:"Tối ưu: Cả hai", gemini:"Tối ưu: Gemini app", claude:"Tối ưu: Claude Code", pc:"Cần máy tính" };
+    var OPT = {
+      "grill-me":["both","Thuần khung câu hỏi bằng chữ — không chạy code, không cần file trên máy, nên Claude và Gemini app đều dùng tốt như nhau."],
+      "ecommerce-growth-strategy":["both","Thuần khung phân tích trên số liệu shop bạn cung cấp — đưa số liệu vào đâu cũng làm được, cả Claude lẫn Gemini app."],
+      "inventory-planner":["both","Phần cốt lõi là tính điểm đặt hàng lại từ lịch sử bán bạn đưa vào; chỉ khi nối Shopify / Square bằng connector mới cần tới máy tính."],
+      "dynamic-pricing-ecommerce":["both","Skill thiết kế quy tắc giá dạng tài liệu để bạn duyệt — chưa tự chạy code đổi giá thật, nên dùng ở đâu cũng được."],
+      "product-marketing":["both","Thuần viết tài liệu hồ sơ sản phẩm và khách hàng — phần nền bằng chữ này nạp cho Claude hay Gemini đều hiệu quả như nhau."],
+      "seo-audit":["both","Thuần checklist kiểm tra và phân tích SEO trên trang và nội dung bạn cung cấp — hai bên đều làm tốt."],
+      "ai-seo":["both","Thuần hướng dẫn tối ưu nội dung bằng chữ — không phụ thuộc công cụ trên máy."],
+      "ads":["both","Phần lập kế hoạch và sửa chiến dịch là hướng dẫn bằng chữ; chỉ khi muốn đọc số liệu thật từ tài khoản quảng cáo mới cần kết nối bên ngoài."],
+      "doc-coauthoring":["both","Quy trình đồng soạn thảo bằng chữ theo 3 giai đoạn — chạy tốt trong cả Claude và Gemini app."],
+      "cash-flow-snapshot":["both","Thuần phân tích và dự báo từ sổ sách hoặc file CSV bạn đưa vào — hai nền tảng đều xử lý được."],
+      "reconciliation":["both","Thuần đối chiếu và phân tích trên sao kê, sổ sách bạn cung cấp; connector phần mềm kế toán chỉ là tuỳ chọn thêm."],
+      "journal-entry-prep":["both","Thuần soạn bút toán nháp bằng chữ để kế toán duyệt — không cần chạy công cụ trên máy."],
+      "financial-statements":["both","Thuần lập và phân tích báo cáo từ số liệu bạn cung cấp — Claude hay Gemini app đều làm được."],
+      "variance-analysis":["both","Thuần phân tích chênh lệch trên số liệu bạn đưa vào — không phụ thuộc script hay máy tính."],
+      "sales (plugin)":["both","Phần chuẩn bị cuộc gọi, rà soát pipeline và soạn battlecard là làm trên dữ kiện bạn cung cấp; connector HubSpot / Clay chỉ là tuỳ chọn."],
+      "restaurant-weekly-brief":["both","Thuần tổng hợp báo cáo tuần từ số liệu quán bạn đưa vào — hai bên đều làm tốt."],
+      "ad-manager":["both","Phần đọc hiệu quả và đề xuất ngân sách là phân tích bằng chữ; chỉ phần số liệu thật mới cần nối tài khoản quảng cáo."],
+      "recruiting-pipeline":["both","Thuần quản lý và tổng hợp pipeline trên dữ kiện bạn cung cấp — dùng tốt ở cả hai nơi."],
+      "hiring-screener":["both","Thuần sàng lọc theo tiêu chí trên hồ sơ bạn đưa vào — Claude và Gemini app đều xử lý được."],
+      "people-analytics":["both","Thuần phân tích số liệu nhân sự dạng tổng hợp bạn cung cấp — không cần công cụ trên máy."],
+      "compensation-benchmarking":["both","Thuần so sánh và xây dải lương dạng tài liệu — hai bên đều làm được; phần khó là dữ liệu thị trường, không phải công cụ."],
+      "org-planning":["both","Thuần lập kế hoạch biên chế và sơ đồ tổ chức dạng tài liệu — dùng ở đâu cũng được."],
+      "copy-editing":["both","Thuần biên tập trên văn bản bạn đưa vào — Claude hay Gemini app đều làm tốt như nhau."],
+      "restaurant-food-waste":["both","Repo ghi rõ các workflow nhà hàng (trừ máy tính menu) là hướng dẫn và mẫu biểu, không cần chạy code — phân tích trên sổ lãng phí bạn cung cấp nên dùng được cả hai nơi."],
+      "social":["gemini","Thuần lên ý tưởng và viết nội dung mạng xã hội — soạn ngay trong Gemini app là tiện nhất cho người dùng phổ thông, gói Google AI Plus dùng thoải mái."],
+      "copywriting":["gemini","Thuần viết kịch bản, tiêu đề và nội dung bán hàng bằng chữ — làm ngay trong app chat là đủ, không cần máy tính."],
+      "product-description-generator":["gemini","Thuần viết mô tả từ thông tin sản phẩm bạn cung cấp — dán vào Gemini app là có bản nháp ngay."],
+      "tiktok-shop-listing-optimization":["gemini","Thuần gợi ý sửa tiêu đề và mô tả listing bằng chữ — dùng trong app chat là tiện nhất."],
+      "social-content-engine":["gemini","Thuần lên lịch nội dung và viết caption — công việc soạn thảo thuần chữ, hợp làm trong Gemini app."],
+      "review-reputation":["gemini","Thuần phân loại đánh giá và soạn câu trả lời — soạn nháp trong app chat là đủ."],
+      "ad-creative":["gemini","Thuần viết và chấm mẫu quảng cáo bằng chữ — hợp người dùng phổ thông làm ngay trong Gemini app."],
+      "internal-comms":["gemini","Thuần viết thông báo và báo cáo nội bộ — soạn trong app chat là đủ, không cần công cụ trên máy tính."],
+      "meeting-insights-analyzer":["gemini","Thuần phân tích biên bản họp dạng chữ bạn dán vào rồi rút quyết định và việc cần làm — hợp làm ngay trong Gemini app."],
+      "invoice-chase":["gemini","Phần chính là theo dõi hoá đơn và soạn tin nhắc nợ — soạn thảo thuần chữ, dùng trong app chat là đủ."],
+      "k12-lesson-plan-creation":["gemini","Thuần soạn giáo án và tài liệu học sinh bằng chữ — giáo viên dùng ngay trong Gemini app là tiện nhất; riêng phần tra chuẩn chương trình Mỹ qua connector thì app không có."],
+      "k12-lesson-differentiation":["gemini","Thuần chia một bài học thành 3 mức bằng chữ — soạn trong Gemini app là đủ."],
+      "k12-lesson-prep":["gemini","Thuần chuẩn bị bài và ghi chú cho giáo viên dạng chữ — dùng trong app chat là tiện nhất."],
+      "k12-check-for-understanding":["gemini","Thuần ra câu hỏi kiểm tra nhanh kèm hướng xử lý đáp án — soạn trong Gemini app là đủ."],
+      "lead-triage + call-list":["gemini","Thuần xếp hạng khách tiềm năng và gợi ý mở lời trên danh sách bạn cung cấp — làm trong app chat là tiện nhất."],
+      "outreach-composer":["gemini","Thuần soạn tin nhắn và email tiếp cận cá nhân hoá — viết trong Gemini app là đủ."],
+      "restaurant-menu-copywriting":["gemini","Thuần viết tên và mô tả món ăn bằng chữ — soạn trong app chat là tiện nhất."],
+      "review-manager":["gemini","Thuần phân loại đánh giá và soạn câu trả lời cho quán — làm trong Gemini app là đủ."],
+      "restaurant-marketing":["gemini","Thuần lên chiến dịch và viết nội dung kéo khách — soạn thảo thuần chữ trong app chat."],
+      "guest-messaging":["gemini","Thuần soạn sẵn câu trả lời tin nhắn khách — dùng trong app chat là đủ, quán tự gửi đi."],
+      "beauty-wellness-salon-marketing":["gemini","Bản chất là bộ mẫu prompt marketing bằng chữ — dán vào Gemini app dùng ngay là hợp nhất."],
+      "interview-prep":["gemini","Thuần soạn bộ câu hỏi phỏng vấn và bảng chấm điểm — soạn trong Gemini app là tiện nhất."],
+      "job-post-builder":["gemini","Thuần viết tin tuyển dụng dạng văn bản — làm ngay trong app chat là đủ."],
+      "employee-handbook":["gemini","Thuần tra cứu và trả lời theo sổ tay công ty bạn nạp vào — hỏi đáp trong app chat là cách dùng tự nhiên nhất."],
+      "content-strategy":["gemini","Thuần lên kế hoạch và xếp thứ tự ưu tiên chủ đề nội dung bằng chữ — soạn trong Gemini app là tiện nhất."],
+      "tiktok-shop-customer-service":["gemini","Thuần quy trình chăm sóc khách và mẫu trả lời soạn sẵn — soạn nháp trong app chat là đủ, chưa cần công cụ trên máy."],
+      "emails":["gemini","Thuần viết và sắp xếp chuỗi email bằng chữ — soạn trong Gemini app là tiện nhất cho người dùng phổ thông."],
+      "no-show-reducer":["gemini","Thuần soạn tin nhắc, tin xác nhận đặt bàn và quy trình xử lý khách không tới — làm trong app chat là đủ."],
+      "restaurant-staff-training":["gemini","Thuần soạn nội dung buổi dặn dò và tình huống tập dượt cho nhân viên — soạn trong Gemini app là tiện nhất."],
+      "docx · pdf · xlsx · pptx":["claude","Tạo file Word / PDF / Excel / slide thật bằng script và công cụ cài trên máy (LibreOffice, pandoc, Python) — Gemini app chỉ soạn được nội dung chữ, không xuất được file đúng chuẩn thay cho bộ này."],
+      "docx · pdf · pptx · xlsx":["claude","Tạo file Word / PDF / Excel / slide thật bằng script và công cụ cài trên máy (LibreOffice, pandoc, Python) — Gemini app chỉ soạn được nội dung chữ, không xuất được file đúng chuẩn thay cho bộ này."],
+      "docx":["claude","Tạo file Word thật bằng script và công cụ cài trên máy (LibreOffice, Python) — Gemini app chỉ soạn được nội dung chữ, không xuất file đúng chuẩn thay được."],
+      "pptx":["claude","Tạo file slide thật bằng script và công cụ cài trên máy — Gemini app chỉ soạn được nội dung chữ, không xuất file đúng chuẩn thay được."],
+      "xlsx":["claude","Tạo và kiểm tra file Excel có công thức thật bằng script và công cụ cài trên máy (LibreOffice, Python) — Gemini app không thay được phần xử lý file này."],
+      "canvas-design":["claude","Thận trọng: skill này dựng ấn phẩm thành file PDF / PNG bằng mã và font trên máy — phần xuất file đó app Gemini không chạy thay được."],
+      "remotion-best-practices":["claude","Là cẩm nang viết code React trong project Remotion trên máy tính — môi trường làm việc chính là Claude Code, app chat không chứa được cả project."],
+      "Superpowers":["claude","Là plugin quy trình dành cho Claude Code, có hook chạy trong phiên làm việc trên máy — không đưa lên app chat được."],
+      "tdd + diagnosing-bugs":["claude","Quy trình viết test và gỡ lỗi chạy trực tiếp trong codebase trên máy — đúng đất của Claude Code."],
+      "react-best-practices":["claude","Bộ quy tắc được agent áp dụng khi đọc và sửa code React ngay trong project trên máy — tối ưu cho Claude Code."],
+      "web-design-guidelines":["claude","Dùng để rà soát trực tiếp trên các file giao diện trong project trên máy — Claude Code là môi trường tối ưu."],
+      "mcp-builder":["claude","Hướng dẫn tạo MCP server là việc viết code và kiểm thử trên máy — làm trong Claude Code là đúng đất nhất."],
+      "productivity":["claude","Là plugin của Claude kèm connector tới Slack / Notion / Microsoft 365 — phần kết nối đó chỉ có trong môi trường Claude trên máy tính."],
+      "audit-xls":["claude","Cần mở file Excel và truy vết từng công thức ngay trên máy để soi số gõ cứng — Claude Code xử lý file thật là tối ưu."],
+      "frontend-design":["claude","Định hướng thẩm mỹ này được áp dụng trong lúc agent dựng giao diện ngay trong project trên máy — tối ưu cho Claude Code."],
+      "brand-guidelines + theme-factory":["claude","Bộ này áp màu, font và theme lên file tài liệu / slide thật trên máy bằng bộ công cụ đi kèm — app chat không làm thay phần áp dụng đó."],
+      "editorial-service-booking":["claude","Thận trọng — bằng chứng về skill này còn ít: nó dựng trang web đặt lịch, tức là việc viết code trên máy, nên tạm xếp tối ưu cho Claude Code và cần quét kỹ trước khi cài."],
+      "find-skills":["pc","Skill này ra lệnh cho agent tìm và cài thêm skill bằng lệnh chạy trên máy — trong app chat không thực thi được phần cài đặt đó."],
+      "skill-creator":["pc","Tạo skill là viết thư mục file và chạy kiểm thử trên máy tính — dù dùng Claude Code hay Antigravity CLI cũng đều phải làm trên PC."],
+      "agent-browser":["pc","Là CLI tự lái trình duyệt trên máy tính của bạn — cả hai đường đều cần cài công cụ trên PC."],
+      "hyperframes":["pc","Render video cần Node và FFmpeg chạy trên máy tính — app chat không xuất được file MP4."],
+      "hyperframes-cli":["pc","Điều khiển quy trình render của HyperFrames bằng lệnh trên máy — cần PC có Node và FFmpeg."],
+      "video-use":["pc","Cắt footage bằng script và FFmpeg trên máy, lại cần API key ElevenLabs — bắt buộc phải có máy tính."],
+      "analytics":["pc","Cài đo lường GA4 là thao tác trên website và tài khoản đo lường thật bằng máy tính — app chat không làm thay được."],
+      "webapp-testing":["pc","Kiểm thử bằng Playwright là chạy trình duyệt và script trên máy — cả hai đường đều cần PC."],
+      "file-organizer · invoice-organizer":["pc","Skill này di chuyển và sắp xếp file thật trong máy của bạn — bắt buộc dùng công cụ agent trên PC."],
+      "ui-ux-pro-max":["pc","Có CLI riêng và cần Python 3 chạy trên máy để sinh hệ thống thiết kế — app chat không chạy được CLI này."],
+      "impeccable":["pc","Gồm CLI và hook, khi cài có tải engine về máy — cả hai đường đều cần máy tính."],
+      "design-taste-frontend":["pc","Cần Node và Chrome trên máy để dựng và kiểm tra giao diện bằng trình duyệt thật — không làm trong app chat được."],
+      "property-research":["pc","Tra dữ liệu qua API của RealtyAPI bằng công cụ trên máy và API key trả phí — cả hai đường đều cần PC."],
+      "restaurant-menu-profitability":["pc","Kèm máy tính CSV chạy bằng Python 3 trên máy (theo README của repo) — phần tính toán đó app chat không chạy thay được."]
+    };
+    function optOf(s){
+      var o = OPT[s.name];
+      if(o) return { k:o[0], why:o[1] };
+      return { k:"both", why:"Chưa phân loại sâu được skill này — tạm xếp Cả hai; hãy đọc kỹ file SKILL.md ở repo gốc trước khi dùng." };
+    }
+    function installHTML(s){
+      var o = optOf(s);
+      var gem;
+      if(o.k === "both" || o.k === "gemini"){
+        gem = '<div class="cmd-label">Cách cài cho Gemini — trong app (không cần máy tính)</div>'
+          + '<ol class="install-steps">'
+          + '<li>Mở repo gốc của skill bằng nút “Mở trang gốc” ở dưới thẻ này.</li>'
+          + '<li>Tải file SKILL.md của skill (hoặc file .zip của cả thư mục skill) về thiết bị.</li>'
+          + '<li>Vào gemini.google.com → Customize → Skills → Create → Upload, rồi chọn file vừa tải.</li>'
+          + '<li>Khi cần dùng, gõ dấu / kèm tên skill trong khung chat để gọi.</li>'
+          + '</ol>'
+          + '<p class="install-note">Đường này dùng được với gói Google AI Plus — không phải cài thêm phần mềm nào lên máy tính.</p>';
+      } else {
+        gem = '<div class="cmd-label">Cách cài cho Gemini — cần máy tính (Antigravity CLI)</div>'
+          + '<p>App Gemini <b>không chạy được</b> phần script / công cụ của skill này, nên đừng tải lên Customize → Skills như skill thuần chữ — tải lên cũng không dùng được.</p>'
+          + '<p>Muốn dùng phía Google thì làm trên máy tính: cài Antigravity CLI (agy) trên Windows bằng lệnh <span class="inline-cmd">winget install Google.AntigravityCLI</span>, đặt thư mục skill vào <span class="inline-cmd">.agents/skills</span> trong thư mục dự án, rồi mở agy tại thư mục đó.</p>'
+          + '<p class="install-note">Lưu ý: với tài khoản cá nhân, Gemini CLI đã chuyển sang Antigravity CLI từ 18/6/2026.</p>';
+      }
+      return '<div class="install-grid">'
+        + '<div class="install-box"><div class="cmd-label">Cách cài cho Claude — Claude Code (trên máy tính)</div><div class="cmd">' + esc(s.cmd) + '</div>'
+        + '<p class="install-note">Đây là lệnh cài gốc đã kiểm chứng, chạy trong Claude Code / terminal trên máy tính — không dán vào khung chat của app.</p></div>'
+        + '<div class="install-box">' + gem + '</div>'
+        + '</div>'
+        + '<p class="opt-why"><b>Vì sao nhãn “' + OPT_LABEL[o.k] + '”:</b> ' + esc(o.why) + '</p>';
+    }
 
     /* ================== Hiển thị ================== */
     var LEVEL = { de:"Dễ", tb:"Trung bình", kho:"Khó" };
@@ -824,7 +998,8 @@
       var badges = '<span class="badge">'+esc(s.type)+'</span>'
         + '<span class="badge">Mức: '+LEVEL[s.level]+'</span>'
         + '<span class="badge '+(s.cost==="free"?"free":"paid")+'">'+COST[s.cost]+'</span>'
-        + (s.flag==="top" ? '<span class="badge top">Đáng cài ngay</span>' : (s.flag==="later" ? '<span class="badge later">Để dành</span>' : ""));
+        + (s.flag==="top" ? '<span class="badge top">Đáng cài ngay</span>' : (s.flag==="later" ? '<span class="badge later">Để dành</span>' : ""))
+        + '<span class="badge opt opt-' + optOf(s).k + '">' + OPT_LABEL[optOf(s).k] + '</span>';
       var plain = PLAIN[s.name] ? '<p class="nomna"><b>Nôm na dễ hiểu là:</b> '+esc(PLAIN[s.name])+'</p>' : "";
       var risk = s.risk ? '<div class="risk">'+esc(s.risk)+'</div>' : "";
       var num = ('0'+(i+1)).slice(-2);
@@ -835,7 +1010,7 @@
         + '<p class="desc">'+esc(s.desc)+'</p>' + plain
         + '<p class="meta"><b>Độ phổ biến:</b> '+esc(s.pop)+'<br><b>Giấy phép:</b> '+esc(s.lic)+'</p>'
         + risk
-        + '<div><div class="cmd-label">Lệnh cài đặt</div><div class="cmd">'+esc(s.cmd)+'</div></div>'
+        + installHTML(s)
         + '<div class="actions">'
         + '<button type="button" class="btn primary" data-copy-cmd="'+esc(s.name)+'">Chép lệnh cài</button>'
         + '<button type="button" class="btn" data-copy-ask="'+esc(s.name)+'">Chép câu nhờ AI cài hộ</button>'
@@ -867,7 +1042,7 @@
     function startPanel(p){
       return '<div class="panel-head"><h2>'+esc(p.title)+'</h2><p>'+esc(p.intro)+'</p></div>'
       + '<div class="roadmap">'
-      + '<div class="phase"><div class="when">Phút 0–3</div><h3>Chọn công cụ</h3><p>Cài <b>Claude Code</b> (nếu bạn đã có gói Claude) hoặc <b>Gemini CLI</b> (miễn phí với tài khoản Google). Cả hai đều đọc cùng một định dạng skill SKILL.md nên bộ skill trong trang này dùng chung được.</p></div>'
+      + '<div class="phase"><div class="when">Phút 0–3</div><h3>Chọn công cụ</h3><p>Cài <b>Claude Code</b> (nếu bạn đã có gói Claude) hoặc <b>Antigravity CLI</b> — bản thay thế Gemini CLI cho tài khoản cá nhân từ 18/6/2026, đăng nhập bằng tài khoản Google. Cả hai đều đọc cùng một định dạng skill SKILL.md nên bộ skill trong trang này dùng chung được.</p></div>'
       + '<div class="phase"><div class="when">Phút 3–6</div><h3>Điền hồ sơ</h3><p>Mở tab nghề của bạn, kéo xuống cuối và điền biểu mẫu hồ sơ — hoặc bấm “Điền mẫu” rồi sửa lại theo thông tin của mình. Xuất file CLAUDE.md hoặc GEMINI.md.</p></div>'
       + '<div class="phase"><div class="when">Phút 6–11</div><h3>Cài 3 skill lõi</h3><p>Ở tab “Bộ lõi dùng chung”, bấm nút chép trọn bộ Top 3 rồi dán vào terminal — hoặc chép câu nhờ AI cài hộ và dán vào khung chat cho AI tự làm.</p></div>'
       + '<div class="phase"><div class="when">Phút 11–15</div><h3>Làm việc thật đầu tiên</h3><p>Giao một việc nhỏ có thật: “Đọc file báo cáo này và tóm tắt 5 ý chính” hoặc “Viết lại đoạn này cho dễ hiểu”. Thấy AI hiểu đúng ý mình là bạn đã qua cửa ải đầu tiên.</p></div>'
@@ -875,7 +1050,7 @@
       + '<div class="twocol">'
       + '<div class="box"><h3>Cách cài skill chuẩn hiện nay</h3>'
       + '<p><b>Claude Code:</b> đặt thư mục skill vào <span style="font-family:monospace">~/.claude/skills/&lt;tên&gt;/SKILL.md</span> (dùng cho mọi dự án) hoặc <span style="font-family:monospace">.claude/skills/</span> trong từng dự án. Kiểm tra bằng lệnh <span style="font-family:monospace">/skills</span>. Với các bộ plugin, dùng <span style="font-family:monospace">/plugin marketplace add …</span> rồi <span style="font-family:monospace">/plugin install …</span> như ghi trong từng thẻ.</p>'
-      + '<p><b>Gemini CLI:</b> thư mục skill ở <span style="font-family:monospace">~/.gemini/skills/</span> (hoặc <span style="font-family:monospace">.gemini/skills/</span> trong dự án). Cài thẳng từ Git bằng lệnh dưới đây, xem danh sách bằng <span style="font-family:monospace">/skills list</span>.</p>'
+      + '<p><b>Gemini trên máy tính:</b> với tài khoản cá nhân, Google đã chuyển Gemini CLI sang <b>Antigravity CLI</b> từ 18/6/2026 — cài trên Windows bằng <span style="font-family:monospace">winget install Google.AntigravityCLI</span>, rồi đặt thư mục skill vào <span style="font-family:monospace">.agents/skills/</span> trong thư mục dự án. Nơi còn dùng Gemini CLI (thường là tài khoản tổ chức) thì thư mục skill ở <span style="font-family:monospace">~/.gemini/skills/</span>, cài thẳng từ Git bằng lệnh dưới đây, xem danh sách bằng <span style="font-family:monospace">/skills list</span>.</p>'
       + '<div class="cmd">gemini skills install https://github.com/user/repo.git --consent</div>'
       + '<p style="margin-top:10px">Cả hai công cụ đều dùng được lệnh đa năng <span style="font-family:monospace">npx skills add &lt;chủ&gt;/&lt;repo&gt;</span> (cần Node.js 22.20+; thêm <span style="font-family:monospace">-g</span> để cài cho mọi dự án).</p></div>'
       + '<div class="box"><h3>An toàn trước khi cài skill lạ</h3>'
@@ -898,7 +1073,8 @@
           + '<button type="button" class="btn on-dark" data-copy-bundle="'+p.id+'">Chép lệnh cài trọn bộ Top 3</button></div>';
       }
       if(TESTP[p.id]) side += testBox(p);
-      var h = '<div class="panel-head"><h2>'+esc(p.title)+'</h2><p>'+esc(p.intro)+'</p></div>';
+      var h = '<div class="panel-head"><h2>'+esc(p.title)+'</h2><p>'+esc(p.intro)+'</p></div>'
+        + '<p class="prof-remind"><b>Nhắc nhỏ:</b> bộ skill dưới đây là đồ nghề ban đầu — cài xong chưa “ngon” ngay đâu. AI tốt dần lên khi bạn điền hồ sơ ở cuối trang này, cho nó xem ví dụ mẫu tốt, sửa lỗi cụ thể sau mỗi lần dùng và lưu lại thành quy tắc.</p>';
       h += '<div class="mag-cols"><div class="mag-main">'
         + p.skills.map(function(s,i){ return skillCard(s,i,p.id); }).join("")
         + '</div><aside class="mag-side">'+side+'</aside></div>';
@@ -1373,19 +1549,22 @@
       return String(s==null?"":s).toLowerCase().normalize("NFD")
         .replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"d");
     }
-    var filters = { free:false, easy:false, top:false };
+    var filters = { free:false, easy:false, top:false, opt:{} };
+    function anyOpt(){ for(var k in filters.opt){ if(filters.opt[k]) return true; } return false; }
     var searchInput = document.getElementById("searchInput");
     var resultsEl = document.getElementById("searchResults");
     var panelsEl2 = document.getElementById("panels");
     function searchActive(){
-      return (searchInput && searchInput.value.trim() !== "") || filters.free || filters.easy || filters.top;
+      return (searchInput && searchInput.value.trim() !== "") || filters.free || filters.easy || filters.top || anyOpt();
     }
     function matchSkill(p, s, q){
       if(filters.free && s.cost !== "free") return false;
       if(filters.easy && s.level !== "de") return false;
       if(filters.top && s.flag !== "top") return false;
+      if(anyOpt() && !filters.opt[optOf(s).k]) return false;
       if(q){
-        var hay = norm(s.name + " " + s.type + " " + s.desc + " " + (PLAIN[s.name]||"") + " " + p.label + " " + p.title);
+        var oo = optOf(s);
+        var hay = norm(s.name + " " + s.type + " " + s.desc + " " + (PLAIN[s.name]||"") + " " + p.label + " " + p.title + " " + OPT_LABEL[oo.k] + " " + oo.why);
         var toks = norm(q).split(/\s+/).filter(Boolean);
         for(var i=0;i<toks.length;i++){ if(hay.indexOf(toks[i]) === -1) return false; }
       }
@@ -1422,7 +1601,11 @@
     function clearSearch(){
       if(searchInput) searchInput.value = "";
       filters.free = filters.easy = filters.top = false;
+      filters.opt = {};
       document.querySelectorAll("[data-filter]").forEach(function(ch){
+        ch.setAttribute("aria-pressed","false");
+      });
+      document.querySelectorAll("[data-optfilter]").forEach(function(ch){
         ch.setAttribute("aria-pressed","false");
       });
       renderSearch();
@@ -1433,6 +1616,14 @@
         var f = ch.getAttribute("data-filter");
         filters[f] = !filters[f];
         ch.setAttribute("aria-pressed", filters[f] ? "true" : "false");
+        renderSearch();
+      });
+    });
+    document.querySelectorAll("[data-optfilter]").forEach(function(ch){
+      ch.addEventListener("click", function(){
+        var f = ch.getAttribute("data-optfilter");
+        filters.opt[f] = !filters.opt[f];
+        ch.setAttribute("aria-pressed", filters.opt[f] ? "true" : "false");
         renderSearch();
       });
     });
