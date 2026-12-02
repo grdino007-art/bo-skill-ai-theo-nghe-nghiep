@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Bộ skill AI theo nghề nghiệp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#f3ead6; --paper:#faf5e9; --card:#fffdf6; --ink:#3b2a1e; --ink-soft:#6b5540;
+        --brown:#5c3d2e; --brown-deep:#40281b; --tan:#a9805a; --line:#d9c8a4; --line-soft:#e7dcc0;
+        --accent:#b4552d; --accent-soft:#f6e3d3; --olive:#6d7a3f; --olive-soft:#e9ecd6;
+        --gold:#c99a3c; --gold-soft:#f7ecd2; --code-bg:#3b2a1e; --code-ink:#f3e6cd;
+        --shadow:0 2px 0 rgba(92,61,46,.08), 0 10px 24px -18px rgba(64,40,27,.45);
+        --radius:16px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#241a12; --paper:#2e2115; --card:#332619; --ink:#f0e4cd; --ink-soft:#c9b28d;
+          --brown:#e0c193; --brown-deep:#f3e2c2; --tan:#b98d5f; --line:#54402a; --line-soft:#453522;
+          --accent:#e08a5a; --accent-soft:#4a2e1c; --olive:#b3c07e; --olive-soft:#39401f;
+          --gold:#e0b45e; --gold-soft:#453a1c; --code-bg:#1c120a; --code-ink:#f3e6cd;
+          --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 26px -18px rgba(0,0,0,.8);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Be Vietnam Pro", system-ui, sans-serif; font-size:16px; line-height:1.6;
+        background-image:radial-gradient(rgba(92,61,46,.05) 1px, transparent 1px);
+        background-size:22px 22px;
+      }
+      @media (prefers-color-scheme: dark){ body{ background-image:radial-gradient(rgba(240,228,205,.05) 1px, transparent 1px); } }
+      .wrap{ max-width:1120px; margin:0 auto; padding:0 18px 64px; }
+      h1,h2,h3,.serif{ font-family:"Playfair Display","Be Vietnam Pro",serif; }
+      /* ---------- Masthead ---------- */
+      .masthead{ padding:38px 0 8px; text-align:center; }
+      .mast-rule{ display:flex; align-items:center; gap:14px; justify-content:center; color:var(--tan); font-size:13px; letter-spacing:.28em; text-transform:uppercase; font-weight:600; }
+      .mast-rule::before,.mast-rule::after{ content:""; height:1px; width:min(120px,22vw); background:var(--tan); opacity:.6; }
+      .masthead h1{ font-size:clamp(30px,6vw,52px); font-weight:900; line-height:1.12; margin:14px 0 10px; color:var(--brown-deep); }
+      .masthead p.lede{ max-width:680px; margin:0 auto; color:var(--ink-soft); font-size:clamp(15px,2.4vw,17px); }
+      .mast-meta{ margin-top:14px; font-size:13px; color:var(--ink-soft); }
+      .mast-meta b{ color:var(--brown); }
+      /* ---------- How it works ---------- */
+      .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:26px 0 8px; }
+      .step{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); }
+      .step .num{ font-family:"Playfair Display",serif; font-weight:900; font-size:26px; color:var(--accent); line-height:1; }
+      .step h3{ margin:6px 0 4px; font-size:17px; color:var(--brown-deep); }
+      .step p{ margin:0; font-size:14px; color:var(--ink-soft); }
+      /* ---------- Tabs ---------- */
+      .tabbar{ position:sticky; top:0; z-index:20; background:var(--bg); padding:14px 0 10px; margin-top:18px; }
+      .tabs{ display:flex; flex-wrap:wrap; gap:8px; }
+      .tab-btn{
+        font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;
+        padding:8px 14px; border-radius:999px; border:1.5px solid var(--brown);
+        background:var(--card); color:var(--brown); transition:background .15s,color .15s;
+      }
+      .tab-btn:hover{ background:var(--gold-soft); }
+      .tab-btn[aria-selected="true"]{ background:var(--brown); color:var(--paper); }
+      @media (prefers-color-scheme: dark){ .tab-btn[aria-selected="true"]{ color:#2e2115; } }
+      .tab-btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+      /* ---------- Panels ---------- */
+      .panel{ display:none; }
+      .panel.active{ display:block; }
+      .panel-head{ margin:22px 0 4px; }
+      .panel-head h2{ font-size:clamp(24px,4vw,34px); font-weight:900; color:var(--brown-deep); margin:0 0 6px; }
+      .panel-head p{ margin:0; color:var(--ink-soft); max-width:760px; }
+      .note-strip{
+        margin:16px 0; padding:12px 16px; border-radius:12px; font-size:14px;
+        background:var(--gold-soft); border:1px dashed var(--gold); color:var(--ink);
+      }
+      .note-strip b{ color:var(--brown-deep); }
+      /* ---------- Top 3 ---------- */
+      .top3{ background:var(--brown); color:var(--paper); border-radius:var(--radius); padding:18px 20px; margin:18px 0 22px; box-shadow:var(--shadow); }
+      @media (prefers-color-scheme: dark){ .top3{ background:#453322; color:var(--ink); } }
+      .top3 h3{ margin:0 0 6px; font-size:19px; }
+      .top3 ol{ margin:6px 0 12px; padding-left:22px; }
+      .top3 li{ margin:2px 0; }
+      .top3 .later{ font-size:14px; opacity:.85; margin:0 0 12px; }
+      /* ---------- Skill cards ---------- */
+      .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+      .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:9px; }
+      .card h3{ margin:0; font-size:18px; color:var(--brown-deep); line-height:1.3; }
+      .card h3 a{ color:inherit; text-decoration:none; border-bottom:2px solid var(--gold); }
+      .card h3 a:hover{ color:var(--accent); }
+      .card p.desc{ margin:0; font-size:14.5px; }
+      .badges{ display:flex; flex-wrap:wrap; gap:6px; }
+      .badge{ font-size:12px; font-weight:600; padding:3px 9px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); white-space:nowrap; }
+      .badge.top{ background:var(--accent); border-color:var(--accent); color:#fff; }
+      .badge.free{ background:var(--olive-soft); color:var(--olive); border-color:transparent; }
+      .badge.paid{ background:var(--gold-soft); color:#8a6420; border-color:transparent; }
+      @media (prefers-color-scheme: dark){ .badge.paid{ color:var(--gold); } }
+      .badge.later{ background:transparent; border-style:dashed; }
+      .meta{ font-size:13px; color:var(--ink-soft); }
+      .meta b{ color:var(--brown); }
+      .risk{ font-size:13.5px; background:var(--accent-soft); border-radius:10px; padding:8px 11px; color:var(--ink); }
+      .risk::before{ content:"Lưu ý — "; font-weight:700; color:var(--accent); }
+      .cmd{ background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:10px 12px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12.5px; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; }
+      .cmd-label{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--tan); }
+      .card .actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
+      /* ---------- Buttons ---------- */
+      .btn{
+        font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer;
+        border-radius:10px; padding:8px 13px; border:1.5px solid var(--brown);
+        background:var(--card); color:var(--brown);
+      }
+      .btn:hover{ background:var(--gold-soft); }
+      .btn.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+      .btn.primary:hover{ filter:brightness(1.08); }
+      .btn.on-dark{ background:transparent; border-color:var(--paper); color:var(--paper); }
+      @media (prefers-color-scheme: dark){ .btn.on-dark{ border-color:var(--ink); color:var(--ink); } }
+      .btn.on-dark:hover{ background:rgba(255,255,255,.12); }
+      /* ---------- Profile form ---------- */
+      .profile{ margin-top:30px; background:var(--paper); border:1.5px solid var(--brown); border-radius:20px; padding:22px; box-shadow:var(--shadow); }
+      .profile h3{ margin:0 0 4px; font-size:22px; color:var(--brown-deep); }
+      .profile > p{ margin:0 0 16px; color:var(--ink-soft); font-size:14.5px; max-width:720px; }
+      .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .field{ display:flex; flex-direction:column; gap:5px; }
+      .field.full{ grid-column:1 / -1; }
+      .field label{ font-size:13.5px; font-weight:700; color:var(--brown); }
+      .field input, .field textarea{
+        font-family:inherit; font-size:14.5px; color:var(--ink);
+        background:var(--card); border:1px solid var(--line); border-radius:10px; padding:9px 12px; width:100%;
+      }
+      .field textarea{ min-height:64px; resize:vertical; }
+      .profile .actions{ display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+      .profile .hint{ font-size:13px; color:var(--ink-soft); margin-top:10px; }
+      /* ---------- Start / safety panels ---------- */
+      .roadmap{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin:18px 0; }
+      .phase{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); }
+      .phase .when{ font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+      .phase h3{ margin:5px 0 6px; font-size:17px; color:var(--brown-deep); }
+      .phase p, .phase li{ font-size:14px; color:var(--ink-soft); }
+      .phase ul{ margin:6px 0 0; padding-left:18px; }
+      .twocol{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0; }
+      .box{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow); }
+      .box h3{ margin:0 0 8px; font-size:18px; color:var(--brown-deep); }
+      .box p, .box li{ font-size:14.5px; }
+      .box ul, .box ol{ margin:6px 0; padding-left:20px; }
+      .box li{ margin:4px 0; }
+      footer{ margin-top:44px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--ink-soft); }
+      footer a{ color:var(--brown); }
+      /* ---------- Toast ---------- */
+      #toast{
+        position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(80px);
+        background:var(--brown-deep); color:var(--paper); padding:11px 20px; border-radius:999px;
+        font-size:14px; font-weight:600; box-shadow:0 12px 30px -10px rgba(0,0,0,.5);
+        transition:transform .25s ease; z-index:50; max-width:92vw; text-align:center;
+      }
+      #toast.show{ transform:translateX(-50%) translateY(0); }
+      @media (max-width:720px){
+        .steps{ grid-template-columns:1fr; }
+        .form-grid{ grid-template-columns:1fr; }
+        .twocol{ grid-template-columns:1fr; }
+        .grid{ grid-template-columns:1fr; }
+        .tabbar{ position:static; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        #toast{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div class="mast-rule">Tài liệu tham khảo</div>
+        <h1>Bộ skill AI theo nghề nghiệp</h1>
+        <p class="lede">Chọn đúng nghề của bạn, cài 3 skill đáng dùng nhất trước, điền hồ sơ cá nhân một lần — rồi xuất file cho Claude Code hoặc Gemini để AI hiểu bạn và làm việc đúng ngành ngay từ đầu.</p>
+        <p class="mast-meta">Danh mục tổng hợp từ các repo chính thức và cộng đồng, <b>kiểm chứng ngày 2/12/2026</b> · Số sao là của cả repo chứa skill, lượt cài tính theo thống kê của thư mục skills.sh.</p>
+      </header>
+
+      <section class="steps" aria-label="Cách dùng trang này">
+        <div class="step"><div class="num">1</div><h3>Chọn tab nghề</h3><p>Mỗi nghề có bộ skill riêng đã chọn lọc, kèm nhãn miễn phí / trả phí, dễ / khó, đáng cài ngay hay để dành.</p></div>
+        <div class="step"><div class="num">2</div><h3>Chép lệnh cài</h3><p>Bấm chép lệnh rồi dán vào terminal, hoặc chép “câu nhờ AI tự cài” và dán thẳng vào Claude / Gemini cho AI làm thay.</p></div>
+        <div class="step"><div class="num">3</div><h3>Điền hồ sơ &amp; xuất file</h3><p>Cuối mỗi tab có biểu mẫu hồ sơ. Điền xong, tải file CLAUDE.md (cho Claude Code) hoặc GEMINI.md (cho Gemini) về dùng ngay.</p></div>
+      </section>
+
+      <nav class="tabbar" aria-label="Chọn nghề nghiệp">
+        <div class="tabs" id="tabs" role="tablist"></div>
+      </nav>
+
+      <main id="panels"></main>
+
+      <footer>
+        <p><b>Nguồn dữ liệu:</b> tài liệu chính thức tại <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">code.claude.com/docs</a> và <a href="https://geminicli.com/docs/cli/skills/" target="_blank" rel="noopener">geminicli.com/docs</a>; các repo GitHub được dẫn link trong từng thẻ skill; bảng lượt cài của <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a>. Số liệu đọc ngày 2/12/2026 — lượt cài là thống kê của lệnh <i>npx skills</i>, không phải điểm chất lượng tuyệt đối.</p>
+        <p><b>Lưu ý bản địa hoá:</b> nhiều skill viết theo bối cảnh Mỹ (chuẩn giáo dục, chuẩn kế toán GAAP, dữ liệu bất động sản MLS…). Khi dùng ở Việt Nam, hãy đối chiếu lại với quy định và thực tế trong nước, và luôn duyệt lại kết quả AI trước khi dùng thật.</p>
+      </footer>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script>
+    /* ============ Dữ liệu skill — kiểm chứng ngày 2/12/2026 theo báo cáo nghiên cứu ============ */
+    /* level: de|tb|kho · cost: free|mix|paid · flag: top|later|none */
+    var SK = function(name,type,desc,cmd,pop,lic,level,cost,flag,risk,url){return{name:name,type:type,desc:desc,cmd:cmd,pop:pop,lic:lic,level:level,cost:cost,flag:flag,risk:risk,url:url};};
+
+    var PROFS = [
+    {
+      id:"start", label:"Bắt đầu từ số 0", title:"Bắt đầu từ số 0 — lộ trình 15 phút",
+      intro:"Chưa từng dùng AI dạng agent? Đi đúng 4 chặng dưới đây là xong phần nền: có công cụ, có hồ sơ, có 3 skill lõi và làm được việc thật đầu tiên. Xong chặng này, quay lại tab nghề của bạn để cài tiếp skill chuyên ngành.",
+      start:true
+    },
+    {
+      id:"core", label:"Bộ lõi dùng chung", title:"Bộ lõi dùng chung cho mọi nghề",
+      intro:"Đây là nền móng ai cũng nên có, bất kể làm nghề gì: một skill giúp tìm skill, bộ xử lý tài liệu Word/PDF/Excel chính thức của Anthropic, và một skill giúp AI hỏi lại cho rõ việc trước khi làm.",
+      top3:["find-skills","document-skills (docx · pdf · xlsx)","grill-me"],
+      later:"agent-browser (khi thật sự cần AI tự thao tác web) và skill-creator (khi bạn muốn tự đóng gói quy trình của mình thành skill).",
+      bundle:"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\nnpx skills add vercel-labs/skills --skill find-skills",
+      skills:[
+        SK("find-skills","Skill","Khi bạn mô tả nhu cầu, skill này tự tìm, đánh giá và gợi ý skill phù hợp để cài thêm.","npx skills add vercel-labs/skills --skill find-skills","~4,6 triệu lượt cài (1/12/2026, skills.sh) — skill được cài nhiều nhất hiện nay · Repo 41.807 sao","MIT","de","free","top","Skill có thể gợi ý cài thêm skill của bên thứ ba — vẫn phải đọc và quét trước khi cài. Cần Node.js 22.20+.","https://github.com/vercel-labs/skills"),
+        SK("docx · pdf · xlsx · pptx","Skill chính thức Anthropic","Bộ xử lý tài liệu: tạo và sửa Word (mục lục, bảng, theo dõi thay đổi), đọc/điền form/gộp PDF, làm Excel có công thức thật và kiểm tra lỗi, làm slide trình chiếu.","/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0 (theo README hiện tại; một số nguồn cũ ghi khác — kiểm tra file LICENSE trong thư mục skill trước khi phân phối lại)","de","free","top","Một số thao tác cần LibreOffice / pandoc / Python cài sẵn trên máy; PDF scan cần OCR riêng.","https://github.com/anthropics/skills"),
+        SK("grill-me","Skill","AI hỏi dồn từng vòng để làm rõ kế hoạch và yêu cầu của bạn trước khi bắt tay làm — giảm hẳn cảnh làm xong mới thấy sai ý.","claude plugin install mattpocock-skills@claude-plugins-official","~1,5–1,6 triệu lượt cài (11/2026) · Repo 337.472 sao","MIT","de","free","top","Cài theo cả bộ plugin của tác giả; tốn thêm vài lượt hỏi đáp nhưng đổi lại kết quả đúng ý hơn.","https://github.com/mattpocock/skills"),
+        SK("skill-creator","Skill chính thức Anthropic","Tạo và cải tiến skill của riêng bạn, có kèm bước kiểm thử — dùng khi bạn có một quy trình lặp lại muốn đóng gói.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","tb","free","later","Skill do bạn tự tạo vẫn cần tự kiểm tra phần script trước khi dùng lâu dài.","https://github.com/anthropics/skills"),
+        SK("agent-browser","CLI kèm skill","AI tự mở trình duyệt: đọc trang web, bấm nút, điền form, chụp màn hình — hợp cho việc tra cứu và thao tác web lặp lại.","npm install -g agent-browser\nagent-browser install\nnpx skills add vercel-labs/agent-browser","~1,7–1,8 triệu lượt cài · Repo 55.054 sao","Apache-2.0","tb","free","later","Không dùng cookie hay phiên đăng nhập thật cho việc lạ; công cụ sẽ tải thêm Chrome for Testing về máy.","https://github.com/vercel-labs/agent-browser")
+      ],
+      profile:{
+        ex:{name:"Nguyễn Văn An", role:"Nhân viên kinh doanh", workplace:"Công ty thương mại, đội 6 người", daily:"Trả lời email khách, làm báo giá, tổng hợp số liệu tuần vào Excel, viết báo cáo ngắn cho sếp.", audience:"Khách hàng doanh nghiệp nhỏ và quản lý trực tiếp", tools:"Gmail, Excel, Zalo, Google Drive", tone:"Ngắn gọn, lịch sự, tiếng Việt tự nhiên; số liệu phải có nguồn trong file em gửi, không tự bịa.", forbidden:"Không tự gửi email cho khách khi chưa được duyệt; không tự sửa số liệu gốc.", notes:"Thường làm việc buổi tối; thích câu trả lời có gạch đầu dòng và kết luận ở đầu."}
+      }
+    },
+    {
+      id:"creator", label:"Creator · Video", title:"Creator / làm video / nội dung",
+      intro:"Cho người làm TikTok, YouTube, Facebook: dựng video bằng mã HTML, cắt footage thô, lên nội dung mạng xã hội và viết kịch bản bán hàng. Bộ này hợp nhất với người tự quay footage thật rồi để AI lo phần dựng và chữ.",
+      top3:["hyperframes","social","copywriting"],
+      later:"video-use (cần API key ElevenLabs trả phí để phiên âm) và Remotion (cần biết React, đội trên 3 người phải mua giấy phép công ty).",
+      bundle:"npx skills add heygen-com/hyperframes\nnpx skills add coreyhaines31/marketingskills --skill social\nnpx skills add coreyhaines31/marketingskills --skill copywriting",
+      skills:[
+        SK("hyperframes","Skill + CLI (HeyGen)","Viết HTML/CSS rồi xuất thành video MP4: video giới thiệu sản phẩm, phụ đề động, motion graphics, bảng giá chuyển động.","npx skills add heygen-com/hyperframes","~1,7 triệu lượt cài · Repo 94.389 sao","Apache-2.0","tb","mix","top","Cần Node 22.19+ và FFmpeg. Bản Studio Pro 25 USD/tháng là tuỳ chọn, không bắt buộc. Bộ này có nhiều script — quét SkillSpector trước khi cài.","https://github.com/heygen-com/hyperframes"),
+        SK("hyperframes-cli","Skill","Điều khiển HyperFrames bằng lệnh: tạo project, kiểm tra từng khung hình, render và sửa lỗi xuất video.","npx skills add heygen-com/hyperframes --skill hyperframes-cli","~1,7 triệu lượt cài (cùng repo HyperFrames)","Apache-2.0","tb","mix","none","Cài kèm khi đã dùng hyperframes; lưu ý tương tự về Node và FFmpeg.","https://github.com/heygen-com/hyperframes"),
+        SK("social","Skill","Lên ý tưởng và soạn nội dung cho TikTok, Facebook, Instagram, LinkedIn, X theo đúng chất từng nền tảng.","npx skills add coreyhaines31/marketingskills --skill social","Repo Marketing Skills 63.895 sao","MIT","de","free","top","Nội dung AI soạn chỉ là bản nháp — duyệt kỹ trước khi đăng, không đưa tài khoản cho AI tự đăng nhập.","https://github.com/coreyhaines31/marketingskills"),
+        SK("copywriting","Skill","Viết kịch bản video, tiêu đề, mô tả và trang bán hàng theo công thức copywriting đã kiểm chứng.","npx skills add coreyhaines31/marketingskills --skill copywriting","262 nghìn lượt cài (20/11/2026) · Repo 63.895 sao","MIT","de","free","top","","https://github.com/coreyhaines31/marketingskills"),
+        SK("canvas-design","Skill chính thức Anthropic","Tạo poster, thumbnail và ảnh tĩnh dạng PDF/PNG với bố cục thiết kế đàng hoàng, không phải ảnh AI tuỳ tiện.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","none","Kiểm tra bản quyền font và ảnh trong sản phẩm đầu ra trước khi dùng thương mại.","https://github.com/anthropics/skills"),
+        SK("video-use","Skill + script","Cắt footage thô thành video hoàn chỉnh: bỏ từ đệm và đoạn lặng, gắn phụ đề, chỉnh màu, xuất file final.mp4.","git clone https://github.com/browser-use/video-use ~/Developer/video-use\nln -sfn ~/Developer/video-use ~/.claude/skills/video-use","Repo 31.836 sao","MIT","tb","paid","later","Bắt buộc có API key ElevenLabs (trả phí) để phiên âm, và audio của bạn sẽ được gửi lên dịch vụ ngoài.","https://github.com/browser-use/video-use"),
+        SK("remotion-best-practices","Skill chính thức Remotion","Làm video bằng React: chia cảnh, phụ đề, bản đồ động, render hàng loạt video từ dữ liệu.","npx skills add remotion-dev/skills","Repo 8.597 sao · ~920 nghìn lượt cài (2/12/2026)","Remotion License: miễn phí cho cá nhân, phi lợi nhuận và đội ≤ 3 người; lớn hơn cần giấy phép công ty","kho","mix","later","Cần biết React cơ bản; kiểm tra điều kiện giấy phép nếu làm cho công ty.","https://github.com/remotion-dev/skills")
+      ],
+      profile:{
+        ex:{name:"Trần Minh Đức", role:"Creator TikTok + chủ shop in 3D", workplace:"Làm một mình, quay tại nhà, đăng 1 video/ngày lúc 20h", daily:"Quay video review sản phẩm bằng điện thoại, tự nói trước camera; cần AI cắt ghép, gắn phụ đề, chèn bảng giá và hiệu ứng chuyển cảnh.", audience:"Người mê decor bàn làm việc, gaming và đồ công nghệ, 18–35 tuổi", tools:"CapCut, TikTok, điện thoại Android", tone:"Trung thực, chân thật, nói như trải nghiệm thật; không văn mẫu quảng cáo, không hứa quá sự thật về sản phẩm.", forbidden:"Không dùng giọng AI thay giọng thật; không tự đăng video khi chưa được duyệt; không bịa thông số sản phẩm.", notes:"Hook 3 giây đầu phải có góc lạ chưa ai nói tới; phụ đề chữ to, dễ đọc trên điện thoại."}
+      }
+    },
+    {
+      id:"shop", label:"Bán hàng online", title:"Bán hàng online / chủ shop / thương mại điện tử",
+      intro:"Cho chủ shop TikTok Shop, Shopee, Shopify: viết mô tả sản phẩm chuẩn SEO, tối ưu listing, lên chiến lược tăng trưởng và quản lý tồn kho, đánh giá khách hàng. Có cả bộ skill doanh nghiệp nhỏ chính thức của Anthropic.",
+      top3:["product-description-generator","ecommerce-growth-strategy","social-content-engine"],
+      later:"dynamic-pricing-ecommerce — chỉ bật khi đã có dữ liệu bán ổn định, và không để AI tự đổi giá thật khi chưa thử nghiệm.",
+      bundle:"npx skills add nexscope-ai/eCommerce-Skills --skill product-description-generator -g\nnpx skills add nexscope-ai/eCommerce-Skills --skill ecommerce-growth-strategy -g\nclaude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins",
+      skills:[
+        SK("product-description-generator","Skill","Viết mô tả sản phẩm chuẩn SEO cho Shopee, TikTok Shop, Shopify… từ thông tin thật bạn cung cấp.","npx skills add nexscope-ai/eCommerce-Skills --skill product-description-generator -g","Repo 1.594 sao · cả gói eCommerce Skills ~200 nghìn lượt cài (11/2026)","MIT","de","free","top","Không để AI bịa thông số, chứng nhận hay công dụng sản phẩm — chỉ viết từ dữ kiện bạn đưa.","https://github.com/nexscope-ai/eCommerce-Skills"),
+        SK("ecommerce-growth-strategy","Skill","Chẩn đoán sức khoẻ shop (chi phí kiếm khách CAC, giá trị vòng đời LTV, giá trị đơn AOV) và vạch lộ trình tăng trưởng 90 ngày.","npx skills add nexscope-ai/eCommerce-Skills --skill ecommerce-growth-strategy -g","Repo 1.594 sao · gói ~200 nghìn lượt cài (11/2026)","MIT","de","free","top","Repo có quảng bá dịch vụ MCP/API trả phí của hãng; riêng skill thuần không cần key theo README.","https://github.com/nexscope-ai/eCommerce-Skills"),
+        SK("tiktok-shop-listing-optimization","Skill","Tối ưu tiêu đề, ảnh và mô tả listing trên TikTok Shop để tăng tỉ lệ bấm và chuyển đổi.","npx skills add nexscope-ai/eCommerce-Skills --skill tiktok-shop-listing-optimization -g","Repo 1.594 sao","MIT","de","free","none","Chính sách sàn thay đổi nhanh — đối chiếu lại quy định hiện hành của TikTok Shop trước khi áp dụng.","https://github.com/nexscope-ai/eCommerce-Skills"),
+        SK("social-content-engine","Skill (plugin small-business, Anthropic)","Lên lịch đăng bài, viết caption và gợi ý đồ hoạ Canva nhất quán với thương hiệu shop.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Kết nối Canva/HubSpot là tuỳ chọn và cần tài khoản của các dịch vụ đó.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("inventory-planner","Skill (plugin small-business, Anthropic)","Tính điểm đặt hàng lại từ lịch sử bán và tồn kho, tránh hết hàng món chạy và đọng vốn món chậm.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo 37.511 sao","Apache-2.0","tb","free","none","Kết nối Shopify/Square/QuickBooks là MCP tuỳ chọn cần tài khoản; plugin có cổng phê duyệt trước khi thực hiện hành động.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("review-reputation","Skill (plugin small-business, Anthropic)","Phân loại và soạn trả lời đánh giá của khách, giữ uy tín shop khi có đánh giá xấu.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo 37.511 sao","Apache-2.0","de","free","none","Chỉ trả lời đánh giá thật — tuyệt đối không tạo đánh giá giả.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("dynamic-pricing-ecommerce","Skill","Thiết kế quy tắc định giá linh hoạt có giá sàn, giá trần và nút dừng an toàn cho từng nhóm sản phẩm.","npx skills add nexscope-ai/eCommerce-Skills --skill dynamic-pricing-ecommerce -g","Repo 1.594 sao","MIT","tb","free","later","Không để quy tắc tự động đổi giá thật trên sàn khi chưa chạy thử trên dữ liệu cũ.","https://github.com/nexscope-ai/eCommerce-Skills")
+      ],
+      profile:{
+        ex:{name:"Lê Thu Hằng", role:"Chủ shop TikTok Shop bán đồ decor in 3D", workplace:"Shop 1 người, in tại nhà, gói hàng lúc 14h mỗi ngày", daily:"Lên listing sản phẩm mới, trả lời tin nhắn khách, xem số liệu bán hàng, quay video giới thiệu sản phẩm.", audience:"Khách 18–35 tuổi mê decor bàn làm việc và gaming", tools:"TikTok Shop Seller Center, Excel tính lời, Zalo", tone:"Mô tả sản phẩm rõ ràng, tối giản, dễ hiểu; ghi đúng giá bán và lời thật, không làm tròn có lợi cho shop.", forbidden:"Không tự đổi giá sản phẩm; không tự hứa hoàn tiền hay đổi hàng với khách; không đăng listing khi chưa được duyệt.", notes:"Mỗi sản phẩm có giá vốn riêng — phải hỏi lại giá vốn của từng món, không lấy số của món khác áp sang."}
+      }
+    },
+    {
+      id:"marketing", label:"Marketing · SEO", title:"Marketing / quảng cáo / SEO",
+      intro:"Toàn bộ bộ này đến từ một repo duy nhất rất được ưa chuộng — Marketing Skills của Corey Haines (63.895 sao, MIT). Cài skill product-marketing đầu tiên vì nó tạo hồ sơ sản phẩm và khách hàng để mọi skill khác đọc theo.",
+      note:"Repo có đối tác tài trợ và hướng dẫn kết nối tài khoản quảng cáo / API trả phí (Ahrefs, Semrush…). Các skill viết nội dung không cần key, nhưng muốn lấy số liệu thật thì phải có tài khoản các công cụ đó.",
+      top3:["product-marketing","copywriting","seo-audit"],
+      later:"analytics và conversion-tracking — cần quyền truy cập tài khoản đo lường GA4 / quảng cáo thật.",
+      bundle:"npx skills add coreyhaines31/marketingskills --skill product-marketing\nnpx skills add coreyhaines31/marketingskills --skill copywriting\nnpx skills add coreyhaines31/marketingskills --skill seo-audit",
+      skills:[
+        SK("product-marketing","Skill","Tạo hồ sơ sản phẩm và khách hàng mục tiêu — tài liệu nền mà mọi skill marketing khác trong bộ đọc trước khi làm việc.","npx skills add coreyhaines31/marketingskills --skill product-marketing","Repo Marketing Skills 63.895 sao","MIT","de","free","top","Nên cài đầu tiên trong bộ này.","https://github.com/coreyhaines31/marketingskills"),
+        SK("copywriting","Skill","Viết lại trang chủ, landing page, trang giá và email theo công thức copywriting bán hàng.","npx skills add coreyhaines31/marketingskills --skill copywriting","262 nghìn lượt cài (20/11/2026)","MIT","de","free","top","","https://github.com/coreyhaines31/marketingskills"),
+        SK("seo-audit","Skill","Kiểm tra SEO kỹ thuật và nội dung, chỉ ra vì sao trang tụt hạng và việc cần sửa trước.","npx skills add coreyhaines31/marketingskills --skill seo-audit","Repo 63.895 sao","MIT","tb","free","top","","https://github.com/coreyhaines31/marketingskills"),
+        SK("ai-seo","Skill","Tối ưu nội dung để được các AI như ChatGPT, Perplexity và AI Overviews trích dẫn trong câu trả lời.","npx skills add coreyhaines31/marketingskills --skill ai-seo","Repo 63.895 sao","MIT","tb","free","none","","https://github.com/coreyhaines31/marketingskills"),
+        SK("ads","Skill","Lập kế hoạch và sửa chiến dịch quảng cáo Google, Meta, LinkedIn theo mục tiêu và ngân sách.","npx skills add coreyhaines31/marketingskills --skill ads","Repo 63.895 sao","MIT","tb","mix","none","Muốn đọc số liệu chiến dịch thật cần kết nối tài khoản quảng cáo — cân nhắc kỹ quyền truy cập.","https://github.com/coreyhaines31/marketingskills"),
+        SK("ad-creative","Skill","Viết và chấm điểm mẫu quảng cáo: hook, góc tiếp cận, biến thể để test A/B.","npx skills add coreyhaines31/marketingskills --skill ad-creative","Repo 63.895 sao","MIT","de","free","none","","https://github.com/coreyhaines31/marketingskills"),
+        SK("social","Skill","Lên nội dung mạng xã hội hữu cơ (không quảng cáo) cho nhiều nền tảng cùng lúc.","npx skills add coreyhaines31/marketingskills --skill social","Repo 63.895 sao","MIT","de","free","none","Duyệt nội dung trước khi đăng.","https://github.com/coreyhaines31/marketingskills"),
+        SK("analytics","Skill","Cài đặt và kiểm tra đo lường GA4, sự kiện chuyển đổi để số liệu quảng cáo tin được.","npx skills add coreyhaines31/marketingskills --skill analytics","Repo 63.895 sao","MIT","kho","mix","later","Cần quyền quản trị tài khoản GA4 và trang web thật.","https://github.com/coreyhaines31/marketingskills")
+      ],
+      profile:{
+        ex:{name:"Phạm Quốc Bảo", role:"Marketer tự do cho shop online", workplace:"Nhận 3–4 khách cùng lúc, làm việc từ xa", daily:"Lên kế hoạch nội dung tháng, viết bài SEO, soạn mẫu quảng cáo, đọc số liệu GA4 và báo cáo tuần cho khách.", audience:"Chủ shop nhỏ và trưởng nhóm marketing thuê ngoài", tools:"GA4, Meta Ads, Ahrefs, Google Sheets", tone:"Báo cáo thẳng số liệu, nói rõ việc nào hiệu quả việc nào không; đề xuất phải kèm lý do và chi phí dự kiến.", forbidden:"Không tự tăng ngân sách quảng cáo; không cam kết thứ hạng SEO hay doanh số với khách.", notes:"Mỗi khách một thư mục riêng, không trộn dữ kiện giữa các khách."}
+      }
+    },
+    {
+      id:"dev", label:"Lập trình · IT", title:"Lập trình / IT",
+      intro:"Cho lập trình viên và người vibe-code: bộ quy trình phát triển phần mềm hoàn chỉnh, quy tắc hiệu năng React, rà soát giao diện và kiểm thử web app. Lưu ý đừng cài hai bộ quy trình chồng nhau — chọn Superpowers hoặc bộ của Matt Pocock, không cài cả hai.",
+      top3:["Superpowers (hoặc bộ mattpocock — chọn một)","react-best-practices (nếu dùng React)","web-design-guidelines"],
+      later:"mcp-builder — chỉ cần khi bạn muốn tự xây MCP server kết nối API riêng.",
+      bundle:"/plugin install superpowers@claude-plugins-official\nnpx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code",
+      skills:[
+        SK("Superpowers","Plugin (15 skill + hook)","Quy trình phát triển trọn vòng: động não → lập kế hoạch → viết test trước (TDD) → review → gộp code, có kỷ luật rõ ràng cho agent.","/plugin install superpowers@claude-plugins-official","Repo 330.923 sao · 1.009.371 lượt cài trên marketplace (27/11/2026)","MIT","tb","free","top","Có hook chạy lúc khởi động phiên; quy trình khá chặt nên việc nhỏ sẽ chậm hơn. Telemetry là tuỳ chọn, tắt được.","https://github.com/obra/superpowers"),
+        SK("tdd + diagnosing-bugs","Skill (bộ mattpocock)","Viết test trước khi sửa, và gỡ lỗi theo vòng kỷ luật: tái hiện → thu hẹp → sửa → kiểm chứng.","claude plugin install mattpocock-skills@claude-plugins-official","Repo mattpocock/skills 337.472 sao","MIT","tb","free","top","Đừng cài chồng với Superpowers — hai bộ cùng quản lý quy trình sẽ giẫm nhau.","https://github.com/mattpocock/skills"),
+        SK("react-best-practices","Skill (Vercel)","Hơn 40 quy tắc hiệu năng cho React / Next.js: tránh render thừa, tải dữ liệu đúng cách, gói bundle gọn.","npx skills add vercel-labs/agent-skills","Repo vercel-labs/agent-skills 35.332 sao","MIT","tb","free","none","Chỉ hợp với stack React / Next.js.","https://github.com/vercel-labs/agent-skills"),
+        SK("web-design-guidelines","Skill (Vercel)","Rà soát giao diện theo hơn 100 quy tắc về accessibility, hiệu năng và trải nghiệm người dùng trước khi bàn giao.","npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code","Repo 35.332 sao","MIT","de","free","top","","https://github.com/vercel-labs/agent-skills"),
+        SK("webapp-testing","Skill chính thức Anthropic","Kiểm thử web app bằng Playwright: mở trang thật, thao tác như người dùng và ghi lại lỗi.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","tb","free","none","Sẽ chạy trình duyệt và script trên máy của bạn.","https://github.com/anthropics/skills"),
+        SK("mcp-builder","Skill chính thức Anthropic","Hướng dẫn từng bước để tự tạo MCP server từ một API, để AI kết nối được với hệ thống của bạn.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","kho","free","later","MCP tự tạo cần rà soát kỹ quyền truy cập dữ liệu trước khi dùng thật.","https://github.com/anthropics/skills")
+      ],
+      profile:{
+        ex:{name:"Vũ Thanh Tùng", role:"Lập trình viên web freelance", workplace:"Làm một mình, nhận dự án web cho shop và doanh nghiệp nhỏ", daily:"Dựng trang web bằng HTML/React, sửa lỗi khách báo, kiểm thử trước khi bàn giao, viết tài liệu bàn giao ngắn.", audience:"Chủ shop và khách hàng không rành kỹ thuật", tools:"VS Code, GitHub, Chrome, Figma", tone:"Code tối giản, dễ đọc; giải thích cho khách bằng tiếng Việt đời thường, không dùng thuật ngữ khi không cần.", forbidden:"Không tự deploy lên server thật của khách khi chưa được duyệt; không commit API key lên Git.", notes:"Ưu tiên trang nhẹ, tải nhanh trên điện thoại; luôn kiểm tra giao diện ở cả màn hình nhỏ và lớn."}
+      }
+    },
+    {
+      id:"office", label:"Văn phòng · Trợ lý", title:"Văn phòng / hành chính / trợ lý",
+      intro:"Cho nhân viên văn phòng, hành chính, trợ lý: bộ tài liệu chính thức của Anthropic lo phần Word/PDF/slide/Excel, cộng thêm skill viết thông báo nội bộ, đồng soạn tài liệu và phân tích biên bản họp.",
+      top3:["document-skills (docx · pdf · pptx · xlsx)","internal-comms","doc-coauthoring"],
+      later:"plugin productivity — chỉ đáng cài khi nơi làm việc thật sự dùng Slack / Notion / Microsoft 365.",
+      bundle:"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\n/plugin install example-skills@anthropic-agent-skills",
+      skills:[
+        SK("docx · pdf · pptx · xlsx","Skill chính thức Anthropic","Bộ 4 skill tài liệu: Word có mục lục và bảng biểu, slide trình chiếu, Excel công thức thật, PDF đọc/gộp/điền form.","/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0 (theo README hiện tại; kiểm tra LICENSE trong thư mục skill)","de","free","top","Một số thao tác cần LibreOffice cài sẵn trên máy.","https://github.com/anthropics/skills"),
+        SK("internal-comms","Skill chính thức Anthropic","Viết báo cáo tuần, thông báo nội bộ, FAQ và báo cáo sự cố theo đúng giọng văn công ty.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","top","Không đưa dữ liệu nội bộ nhạy cảm vào máy cá nhân không được phép.","https://github.com/anthropics/skills"),
+        SK("doc-coauthoring","Skill chính thức Anthropic","Đồng soạn đề xuất và tài liệu dài theo 3 giai đoạn: dàn ý → viết từng phần → rà soát, tránh cảnh AI viết một lèo sai hướng.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","top","","https://github.com/anthropics/skills"),
+        SK("productivity","Plugin (Anthropic)","Quản lý việc, lịch và quy trình hằng ngày, kết nối được Slack, Notion, Microsoft 365 nếu công ty đang dùng.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install productivity@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","later","Các kết nối ngoài cần tài khoản tương ứng — chỉ cấp quyền tối thiểu cần thiết.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("meeting-insights-analyzer","Skill cộng đồng","Đọc biên bản / bản ghi cuộc họp rồi rút ra quyết định đã chốt, việc cần làm và người phụ trách.","Chưa kiểm chứng lệnh cài — tải thư mục skill từ repo rồi chép vào ~/.claude/skills/ theo cách cài chuẩn","Repo ComposioHQ/awesome-claude-skills 80.829 sao","Apache-2.0","de","free","none","Biên bản họp thường chứa dữ liệu nhạy cảm — cân nhắc trước khi đưa vào công cụ AI.","https://github.com/ComposioHQ/awesome-claude-skills"),
+        SK("file-organizer · invoice-organizer","Skill cộng đồng","Dọn thư mục file lộn xộn theo loại và ngày tháng; gom và phân loại hoá đơn rải rác thành bảng.","Chưa kiểm chứng lệnh cài — tải thư mục skill từ repo rồi chép vào ~/.claude/skills/ theo cách cài chuẩn","Repo ComposioHQ/awesome-claude-skills 80.829 sao","Apache-2.0","tb","free","none","Luôn thử trên một thư mục sao chép trước — tránh để AI di chuyển hoặc xoá file hàng loạt trên dữ liệu thật.","https://github.com/ComposioHQ/awesome-claude-skills")
+      ],
+      profile:{
+        ex:{name:"Nguyễn Thu Trang", role:"Trợ lý hành chính", workplace:"Văn phòng 25 người, hỗ trợ giám đốc và 3 phòng ban", daily:"Soạn công văn và thông báo, tổng hợp báo cáo tuần từ các phòng, chuẩn bị slide họp, sắp xếp lịch và lưu trữ hồ sơ.", audience:"Giám đốc, trưởng phòng và toàn thể nhân viên", tools:"Microsoft Word, Excel, PowerPoint, Outlook, Zalo nhóm", tone:"Trang trọng, đúng mẫu văn bản hành chính; câu ngắn, rõ ràng, không dùng từ viết tắt tự chế.", forbidden:"Không tự gửi công văn ra ngoài khi chưa có chữ ký duyệt; không chia sẻ hồ sơ nhân sự cho người không liên quan.", notes:"Mọi văn bản đều cần số hiệu và ngày tháng đúng định dạng công ty; báo cáo tuần nộp trước 16h thứ Sáu."}
+      }
+    },
+    {
+      id:"finance", label:"Kế toán · Tài chính", title:"Kế toán / tài chính (cá nhân & doanh nghiệp nhỏ)",
+      intro:"Cho kế toán, chủ hộ kinh doanh và người quản tiền: đối chiếu sổ sách, dự báo dòng tiền, nhắc hoá đơn quá hạn và kiểm tra file Excel. Anthropic ghi rõ các plugin tài chính không phải tư vấn tài chính/thuế — kết quả phải được người có chuyên môn duyệt lại.",
+      note:"Chuẩn mực trong các skill này thiên về GAAP của Mỹ. Kế toán Việt Nam phải đối chiếu lại với chế độ kế toán và quy định thuế trong nước trước khi áp dụng.",
+      top3:["xlsx","cash-flow-snapshot","reconciliation"],
+      later:"bộ financial-services của Anthropic — hướng tới ngân hàng đầu tư, quá chuyên sâu cho hộ kinh doanh và doanh nghiệp nhỏ.",
+      bundle:"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\nclaude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install finance@knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins",
+      skills:[
+        SK("xlsx","Skill chính thức Anthropic","Tạo và sửa Excel với công thức thật (không phải số gõ cứng), định dạng chuẩn và tự kiểm tra lỗi công thức.","/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0 (theo README hiện tại; kiểm tra LICENSE trong thư mục skill)","de","free","top","Cần LibreOffice để tính lại công thức khi kiểm chứng.","https://github.com/anthropics/skills"),
+        SK("cash-flow-snapshot","Skill (plugin small-business, Anthropic)","Dự báo dòng tiền 30/60/90 ngày tới từ sổ sách hoặc file CSV — biết trước tháng nào hụt tiền để lo sớm.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Kết nối QuickBooks / Xero / Stripe là tuỳ chọn, cần tài khoản và có thể tốn phí dịch vụ đó.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("reconciliation","Skill (plugin finance, Anthropic)","Đối chiếu sổ cái với sao kê ngân hàng và sổ phụ, chỉ ra khoản lệch và nguyên nhân khả nghi.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install finance@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","top","Dữ liệu tài chính rất nhạy cảm; kết nối phần mềm kế toán cần tài khoản và cấp quyền cẩn thận.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("journal-entry-prep","Skill (plugin finance, Anthropic)","Soạn sẵn các bút toán định kỳ: trích trước chi phí, khấu hao, lương — để kế toán duyệt rồi mới ghi sổ.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install finance@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","none","Chỉ soạn nháp — không để AI tự ghi sổ thật.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("financial-statements","Skill (plugin finance, Anthropic)","Lập báo cáo kết quả kinh doanh, bảng cân đối, báo cáo dòng tiền và phân tích biến động giữa các kỳ.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install finance@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","none","Báo cáo theo chuẩn GAAP của Mỹ, khác chuẩn VAS của Việt Nam — phải chỉnh lại trước khi nộp chính thức.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("variance-analysis","Skill (plugin finance, Anthropic)","Phân tích chênh lệch giữa kế hoạch và thực tế theo giá và lượng, truy ra nguyên nhân gốc.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install finance@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","none","","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("invoice-chase","Skill (plugin small-business, Anthropic)","Theo dõi hoá đơn quá hạn và soạn sẵn tin nhắc nợ — chỉ gửi khi bạn phê duyệt.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","none","Không để công cụ tự gửi thư nhắc nợ cho khách khi chưa duyệt nội dung.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("audit-xls","Skill (bộ financial-services, Anthropic)","Kiểm tra mô hình Excel tài chính: truy vết công thức, tìm số gõ cứng lẫn trong công thức, kiểm tra cân đối.","claude plugin marketplace add anthropics/financial-services\nclaude plugin install financial-analysis@claude-for-financial-services","Repo anthropics/financial-services 41.641 sao","Apache-2.0","kho","mix","later","Bộ này hướng ngân hàng đầu tư; các nguồn dữ liệu đi kèm (FactSet, S&P…) cần thuê bao trả phí riêng.","https://github.com/anthropics/financial-services")
+      ],
+      profile:{
+        ex:{name:"Đặng Văn Hùng", role:"Kế toán tổng hợp kiêm quản lý tài chính", workplace:"Hộ kinh doanh bán lẻ, doanh thu khoảng 300 triệu/tháng", daily:"Đối chiếu doanh thu sàn với sao kê ngân hàng, theo dõi công nợ nhà cung cấp, tính lời từng sản phẩm cuối tháng, chuẩn bị số liệu khai thuế quý.", audience:"Chủ hộ kinh doanh và cơ quan thuế khi cần giải trình", tools:"Excel, phần mềm hoá đơn điện tử, ứng dụng ngân hàng, Seller Center", tone:"Số liệu chính xác tuyệt đối, ghi rõ nguồn từng con số; không làm tròn có lợi, không ước lượng khi chưa có chứng từ.", forbidden:"Không tự ghi bút toán hay nộp tờ khai khi chưa được duyệt; không chia sẻ sao kê ngân hàng ra ngoài.", notes:"Chia lời theo tháng trên lợi nhuận thật (tiền đã về tài khoản), không chia trên doanh thu."}
+      }
+    },
+    {
+      id:"teacher", label:"Giáo viên · Đào tạo", title:"Giáo viên / đào tạo",
+      intro:"Cho giáo viên và người làm đào tạo: bộ skill K-12 chính thức của Anthropic lo giáo án, phân hoá bài học theo năng lực học sinh và câu hỏi kiểm tra nhanh; cộng thêm bộ tài liệu để làm slide và phiếu bài tập.",
+      note:"Bộ K-12 viết theo chuẩn chương trình của Mỹ — khi dùng ở Việt Nam cần chỉnh lại theo chương trình và sách giáo khoa trong nước. Skill kiểm tra hiểu bài hiện mới hỗ trợ môn Toán theo mô tả của repo.",
+      top3:["k12-lesson-plan-creation","k12-lesson-differentiation","pptx"],
+      later:"Không có mục để dành đáng kể — lưu ý chính là bản địa hoá nội dung cho chương trình Việt Nam.",
+      bundle:"git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills\n/plugin install document-skills@anthropic-agent-skills",
+      skills:[
+        SK("k12-lesson-plan-creation","Skill chính thức Anthropic (bộ K-12)","Soạn giáo án đầy đủ kèm tài liệu phát cho học sinh và mẫu quan sát lớp học.","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo anthropic​s/k12-teacher-skills 668 sao (bộ mới ra mắt năm 2026)","Apache-2.0","de","free","top","Chuẩn chương trình tham chiếu là của Mỹ (qua connector Learning Commons) — chỉnh lại theo chương trình Việt Nam.","https://github.com/anthropics/k12-teacher-skills"),
+        SK("k12-lesson-differentiation","Skill chính thức Anthropic (bộ K-12)","Chia cùng một bài học thành 3 mức theo năng lực học sinh, để lớp học chênh trình độ vẫn theo kịp.","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo 668 sao","Apache-2.0","de","free","top","Không đưa dữ liệu cá nhân của học sinh vào công cụ AI.","https://github.com/anthropics/k12-teacher-skills"),
+        SK("k12-lesson-prep","Skill chính thức Anthropic (bộ K-12)","Chuẩn bị bài trước giờ dạy: AI làm thử nhiệm vụ của học sinh trước, ghi chú những chỗ học sinh dễ vấp cho giáo viên.","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo 668 sao","Apache-2.0","de","free","none","","https://github.com/anthropics/k12-teacher-skills"),
+        SK("k12-check-for-understanding","Skill chính thức Anthropic (bộ K-12)","Ra 1–3 câu hỏi kiểm tra nhanh cuối bài kèm hướng xử lý cho từng đáp án sai thường gặp (hiện cho môn Toán).","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo 668 sao","Apache-2.0","de","free","none","Theo mô tả hiện tại mới áp dụng cho môn Toán.","https://github.com/anthropics/k12-teacher-skills"),
+        SK("pptx","Skill chính thức Anthropic","Làm slide bài giảng có bố cục, hình minh hoạ và ghi chú giảng dạy.","/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0 (theo README hiện tại)","de","free","top","","https://github.com/anthropics/skills"),
+        SK("docx","Skill chính thức Anthropic","Soạn phiếu bài tập, đề kiểm tra và đáp án dạng Word để in phát cho lớp.","/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0 (theo README hiện tại)","de","free","none","","https://github.com/anthropics/skills"),
+        SK("canvas-design","Skill chính thức Anthropic","Làm poster, bảng biểu và tranh treo tường cho lớp học dạng PDF/PNG.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","none","Kiểm tra bản quyền hình ảnh và font trước khi in ấn số lượng lớn.","https://github.com/anthropics/skills")
+      ],
+      profile:{
+        ex:{name:"Cô Phạm Lan Anh", role:"Giáo viên Toán THCS", workplace:"Trường công lập, lớp 42 học sinh, trình độ chênh nhau nhiều", daily:"Soạn giáo án theo chương trình mới, ra bài tập 3 mức cho từng bài, chấm bài và nhận xét, chuẩn bị slide và phiếu bài tập in phát.", audience:"Học sinh lớp 8 và phụ huynh khi trao đổi kết quả học tập", tools:"Word, PowerPoint, Google Classroom, máy in của trường", tone:"Giải thích từng bước, ví dụ gần gũi đời sống học sinh; không cho đáp án ngay mà gợi mở cách nghĩ.", forbidden:"Không đưa tên và điểm số thật của học sinh vào AI; không soạn đề vượt ngoài chương trình đã học.", notes:"Ưu tiên bài tập có ngữ cảnh thực tế Việt Nam (giá cả, quãng đường, tiền điện nước)."}
+      }
+    },
+    {
+      id:"design", label:"Thiết kế · Sáng tạo", title:"Thiết kế / sáng tạo",
+      intro:"Cho designer và người tự làm hình ảnh cho shop: định hướng thẩm mỹ giao diện, sinh hệ thống thiết kế theo ngành, bộ lệnh tinh chỉnh thiết kế chuyên sâu và làm poster, ấn phẩm tĩnh.",
+      top3:["frontend-design","ui-ux-pro-max","canvas-design (designer web thay bằng impeccable)"],
+      later:"Taste Skill — cho kết quả có gu nhưng tốn nhiều token và thời gian mỗi bản dựng, chỉ dùng cho dự án đáng tiền.",
+      bundle:"/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills\n/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill",
+      skills:[
+        SK("frontend-design","Skill chính thức Anthropic","Định hướng thẩm mỹ cho giao diện web để sản phẩm trông có gu riêng, tránh mẫu AI nhàm chán lặp lại.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","~1,1 triệu lượt cài (11/2026) · Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","top","","https://github.com/anthropics/skills"),
+        SK("ui-ux-pro-max","Skill + CLI","Sinh cả hệ thống thiết kế: 80 phong cách, bảng màu, cặp font — tra theo ngành (có sẵn ví dụ spa, nhà hàng, thương mại điện tử).","/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill","Repo 157.230 sao","MIT (bản Basic; có bản Premium trả phí)","tb","mix","top","Cần Python 3 trên máy; bản miễn phí giới hạn một số tính năng thương hiệu.","https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"),
+        SK("impeccable","Skill + CLI + hook","24 lệnh tinh chỉnh thiết kế (đánh bóng, phê bình, kiểm tra…) kèm bộ phát hiện lỗi thiết kế kiểu AI làm ẩu.","npx impeccable install","Repo 120.590 sao","Apache-2.0","tb","free","top","Có cài hook vào phiên làm việc và tải engine về thư mục ~/.impeccable/bin/ — quét trước khi cài.","https://github.com/pbakaus/impeccable"),
+        SK("canvas-design","Skill chính thức Anthropic","Tạo poster và ấn phẩm tĩnh PDF/PNG theo phong cách thiết kế có chủ đích.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","top","Kiểm tra bản quyền font và ảnh trong sản phẩm đầu ra.","https://github.com/anthropics/skills"),
+        SK("brand-guidelines + theme-factory","Skill chính thức Anthropic","Áp bộ nhận diện — màu, font, phong cách — nhất quán cho mọi tài liệu và slide bạn xuất ra.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","none","Bản gốc chứa nhận diện của Anthropic — phải thay bằng thương hiệu của bạn trước khi dùng.","https://github.com/anthropics/skills"),
+        SK("web-design-guidelines","Skill (Vercel)","Rà soát accessibility và trải nghiệm người dùng của giao diện trước khi bàn giao khách.","npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code","Repo vercel-labs/agent-skills 35.332 sao","MIT","de","free","none","","https://github.com/vercel-labs/agent-skills"),
+        SK("design-taste-frontend","Skill (Taste Skill)","Thiết kế web công ty có gu thẩm mỹ cao, có bước kiểm tra bằng trình duyệt thật trước khi chốt.","npx skills add https://github.com/Leonxlnx/taste-skill --skill \"design-taste-frontend\"","Repo 124.370 sao","MIT","tb","free","later","Cần Node 22+ và Chrome; tốn nhiều token và thời gian cho mỗi bản dựng.","https://github.com/Leonxlnx/taste-skill")
+      ],
+      profile:{
+        ex:{name:"Hoàng Ngọc Mai", role:"Designer tự do, chuyên landing page cho shop nhỏ", workplace:"Làm tại nhà, nhận 5–6 dự án mỗi tháng", daily:"Thiết kế landing page và bộ ảnh sản phẩm, dựng bản nháp nhanh cho khách duyệt, bàn giao file và hướng dẫn khách tự sửa chữ.", audience:"Chủ shop online và quán nhỏ cần web bán hàng", tools:"Figma, Canva, Photoshop, VS Code", tone:"Đề xuất thiết kế phải nói rõ lý do chọn màu và bố cục; ưu tiên dễ đọc trên điện thoại hơn là cầu kỳ.", forbidden:"Không dùng ảnh và font chưa rõ bản quyền trong sản phẩm bàn giao; không tự đăng bản thiết kế lên mạng xã hội khi khách chưa ra mắt.", notes:"Khách Việt thường xem bằng điện thoại trước — mọi bản nháp đều kiểm tra ở khổ dọc trước."}
+      }
+    },
+    {
+      id:"realestate", label:"Bất động sản · Sales", title:"Bất động sản / môi giới / sales",
+      intro:"Nói thẳng: hiện chưa có skill bất động sản nào vừa phổ biến vừa đáng tin cho thị trường Việt Nam — các skill chuyên biệt dùng dữ liệu MLS/Zillow của Mỹ. Bộ dưới đây là skill sales dùng chung đã kiểm chứng, cộng kiến thức địa phương bạn tự nạp trong hồ sơ.",
+      note:"Skill property-research ở cuối danh sách chỉ dùng được cho thị trường Mỹ và cần API key trả phí — người làm bất động sản Việt Nam nên để dành, đừng cài vội.",
+      top3:["copywriting","lead-triage + call-list","xlsx"],
+      later:"property-research — chỉ khi bạn làm thị trường Mỹ.",
+      bundle:"npx skills add coreyhaines31/marketingskills --skill copywriting\nclaude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins\n/plugin install document-skills@anthropic-agent-skills",
+      skills:[
+        SK("copywriting","Skill","Viết mô tả tin đăng và landing page dự án bất động sản cuốn hút mà vẫn đúng sự thật.","npx skills add coreyhaines31/marketingskills --skill copywriting","262 nghìn lượt cài (20/11/2026) · Repo 63.895 sao","MIT","de","free","top","Không bịa pháp lý, giá hay diện tích — tin đăng sai sự thật là rủi ro pháp lý của chính bạn.","https://github.com/coreyhaines31/marketingskills"),
+        SK("lead-triage + call-list","Skill (plugin small-business, Anthropic)","Xếp hạng khách tiềm năng và lên danh sách gọi mỗi ngày kèm gợi ý mở lời cho từng người.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Chỉ liên hệ khách đã đồng ý nhận thông tin — không spam, không gọi tự động hàng loạt.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("outreach-composer","Skill (plugin small-business, Anthropic)","Soạn tin nhắn và email tiếp cận cá nhân hoá theo từng khách thay vì một mẫu gửi cho tất cả.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","none","Tuân thủ quy định quảng cáo và chống spam khi gửi tin hàng loạt.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("sales (plugin)","Plugin (Anthropic)","Chuẩn bị trước cuộc gọi với khách, rà soát pipeline bán hàng, soạn chiến lược tiếp cận và bảng so sánh đối thủ.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install sales@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","none","Kết nối HubSpot / Clay / ZoomInfo cần tài khoản các dịch vụ đó; dữ liệu khách hàng là thông tin nhạy cảm.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("social","Skill","Lên nội dung Facebook và TikTok giới thiệu nhà đất: bài đăng, kịch bản video ngắn, lịch đăng.","npx skills add coreyhaines31/marketingskills --skill social","Repo Marketing Skills 63.895 sao","MIT","de","free","none","Ảnh và video nhà phải có quyền sử dụng từ chủ nhà hoặc đơn vị phân phối.","https://github.com/coreyhaines31/marketingskills"),
+        SK("xlsx","Skill chính thức Anthropic","Làm bảng so sánh các căn và bảng tính khoản vay, lãi suất dạng Excel để tư vấn khách tại chỗ.","/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0 (theo README hiện tại)","de","free","top","Tự kiểm tra lại công thức lãi suất trước khi đưa khách xem.","https://github.com/anthropics/skills"),
+        SK("property-research","Skill + API RealtyAPI","Tra hồ sơ bất động sản, nhà tương đương và định giá — nhưng dữ liệu là của thị trường Mỹ.","npx skills add realtyapi/realtyapi-skills","Chưa kiểm chứng sao và lượt cài","Chưa kiểm chứng","kho","paid","later","Cần API key RealtyAPI trả phí và không dùng được cho dữ liệu Việt Nam.","https://github.com/realtyapi/realtyapi-skills")
+      ],
+      profile:{
+        ex:{name:"Trịnh Văn Quang", role:"Môi giới bất động sản tự do", workplace:"Chuyên căn hộ khu Đông TP.HCM, làm việc độc lập", daily:"Đăng tin bán căn hộ, lọc khách tiềm năng từ Facebook và Zalo, soạn tin nhắn chăm sóc khách cũ, làm bảng so sánh giá các căn cùng khu.", audience:"Người mua ở thật tầm tài chính 2–4 tỷ và nhà đầu tư nhỏ", tools:"Zalo, Facebook, Excel, Google Maps", tone:"Tư vấn thẳng thắn, nói cả nhược điểm của căn; số liệu giá phải ghi rõ nguồn và ngày tra.", forbidden:"Không bịa pháp lý, tiến độ hay giá bán; không gửi tin hàng loạt cho người chưa đồng ý; không hứa hẹn lợi nhuận đầu tư.", notes:"Khách hay hỏi so sánh vay ngân hàng — luôn kèm bảng tính minh hoạ và ghi rõ lãi suất chỉ là tham khảo."}
+      }
+    },
+    {
+      id:"fnb", label:"Nhà hàng · F&B", title:"Nhà hàng / quán ăn / F&B",
+      intro:"Bộ skill chuyên biệt cho nhà hàng tốt nhất tìm được vừa ra mắt ngày 19/11/2026 nên còn ít sao — hãy dùng thử với dữ liệu mẫu trước khi đưa số liệu thật vào. Hãng duy trì bộ này có bán phần mềm nhà hàng; README cam kết không chèn quảng cáo vào bản nháp thường, nhưng bạn nên biết về mối liên hệ đó.",
+      top3:["restaurant-menu-profitability","restaurant-menu-copywriting","review-manager"],
+      later:"guest-messaging ở chế độ tự động — chỉ nên để AI soạn nháp tin nhắn, không tự gửi hay tự xác nhận đặt bàn.",
+      bundle:"npx skills add heep-ai/restaurant-ai-skills --skill restaurant-menu-profitability -a claude-code\nnpx skills add heep-ai/restaurant-ai-skills --skill restaurant-menu-copywriting -a claude-code\nnpx skills add heep-ai/restaurant-ai-skills --skill review-manager -a claude-code",
+      skills:[
+        SK("restaurant-menu-profitability","Skill","Tính món nào trong menu đóng góp lãi nhiều nhất từ file CSV doanh thu và giá vốn, để biết món nào nên đẩy, món nào nên bỏ.","npx skills add heep-ai/restaurant-ai-skills --skill restaurant-menu-profitability -a claude-code","Repo heep-ai/restaurant-ai-skills 286 sao (ra mắt 19/11/2026)","MIT","tb","free","top","Phần mềm tính cần Python 3. Lưu ý: lãi đóng góp của món không bằng lợi nhuận ròng của quán.","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("restaurant-menu-copywriting","Skill","Viết lại tên và mô tả món ăn cho dễ chọn, dễ thèm; hỗ trợ dịch menu sang tiếng Anh.","npx skills add heep-ai/restaurant-ai-skills --skill restaurant-menu-copywriting -a claude-code","Repo 286 sao","MIT","de","free","top","Không bịa nguyên liệu — đặc biệt thông tin dị ứng phải chính xác tuyệt đối.","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("review-manager","Skill","Đọc và phân loại đánh giá của khách trên các nền tảng, soạn sẵn câu trả lời cho từng trường hợp.","npx skills add heep-ai/restaurant-ai-skills --skill review-manager -a claude-code","Repo 286 sao","MIT","de","free","top","Chỉ trả lời đánh giá thật — không tạo đánh giá giả cho quán mình hay quán khác.","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("restaurant-marketing","Skill","Lên chiến dịch kéo khách vào giờ vắng và kéo khách cũ quay lại: combo, ưu đãi theo khung giờ, sự kiện nhỏ.","npx skills add heep-ai/restaurant-ai-skills --skill restaurant-marketing -a claude-code","Repo 286 sao","MIT","de","free","none","","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("guest-messaging","Skill","Soạn sẵn câu trả lời tin nhắn khách hỏi giờ mở cửa, đặt bàn, menu — đúng thông tin quán của bạn.","npx skills add heep-ai/restaurant-ai-skills --skill guest-messaging -a claude-code","Repo 286 sao","MIT","de","free","later","Chỉ soạn nháp — không để AI tự gửi tin hay tự xác nhận đặt bàn với khách.","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("restaurant-weekly-brief","Skill","Tổng hợp báo cáo tuần cho chủ quán: số liệu nào thay đổi, việc nào cần quyết ngay.","npx skills add heep-ai/restaurant-ai-skills --skill restaurant-weekly-brief -a claude-code","Repo 286 sao","MIT","de","free","none","Số liệu doanh thu là thông tin nhạy cảm của quán — cân nhắc nơi lưu trữ.","https://github.com/heep-ai/restaurant-ai-skills"),
+        SK("social","Skill","Lên nội dung mạng xã hội cho quán: món mới, hậu trường bếp, ưu đãi trong tuần.","npx skills add coreyhaines31/marketingskills --skill social","Repo Marketing Skills 63.895 sao","MIT","de","free","none","Duyệt nội dung trước khi đăng.","https://github.com/coreyhaines31/marketingskills")
+      ],
+      profile:{
+        ex:{name:"Bùi Thị Ngọc", role:"Chủ quán phở gia đình", workplace:"Quán 40 chỗ ở quận Bình Thạnh, 6 nhân viên, bán cả trên app giao đồ ăn", daily:"Chốt doanh thu ngày, kiểm tra đánh giá khách trên Google và app, lên món theo tuần, trả lời tin nhắn đặt bàn và giao hàng.", audience:"Khách ăn trưa văn phòng quanh khu vực và khách quen gia đình", tools:"Google Maps (hồ sơ doanh nghiệp), GrabFood, Zalo OA, Excel", tone:"Thân thiện, nhanh nhẹn; trả lời đánh giá xấu phải bình tĩnh, nhận lỗi phần đúng và mời khách quay lại.", forbidden:"Không bịa nguyên liệu và nguồn gốc thực phẩm; không tự xác nhận đơn đặt bàn lớn khi chưa hỏi lại chị.", notes:"Giờ vắng là 14h–17h; món lời nhất hiện là phở tái nạm, món chậm là gỏi cuốn."}
+      }
+    },
+    {
+      id:"beauty", label:"Làm đẹp · Spa", title:"Làm đẹp / spa / salon",
+      intro:"Nói thẳng: chưa tìm thấy skill spa/salon chuyên biệt nào phổ biến và đáng tin. Bộ dưới đây là các skill dùng chung đã kiểm chứng áp cho spa — lên lịch nội dung, xử lý đánh giá, viết trang dịch vụ — cộng 2 skill chuyên biệt ít bằng chứng được đánh dấu rõ là để dành.",
+      top3:["social-content-engine","copywriting","review-reputation"],
+      later:"editorial-service-booking và beauty-wellness-salon-marketing — bằng chứng phổ biến còn ít, quét kỹ trước khi cài.",
+      bundle:"claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins\nnpx skills add coreyhaines31/marketingskills --skill copywriting",
+      skills:[
+        SK("social-content-engine","Skill (plugin small-business, Anthropic)","Lên lịch bài đăng, viết caption và gợi ý hình ảnh Canva cho spa theo đúng phong cách thương hiệu.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Ảnh khách phải có sự đồng ý của khách; không dùng ảnh trước/sau giả.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("copywriting","Skill","Viết nội dung trang dịch vụ, bảng giá và combo liệu trình cho website và fanpage spa.","npx skills add coreyhaines31/marketingskills --skill copywriting","262 nghìn lượt cài (20/11/2026) · Repo 63.895 sao","MIT","de","free","top","Không cam kết hiệu quả điều trị hay kết quả làm đẹp tuyệt đối — đó là vùng quảng cáo bị quản lý chặt.","https://github.com/coreyhaines31/marketingskills"),
+        SK("review-reputation","Skill (plugin small-business, Anthropic)","Phân loại đánh giá của khách và soạn câu trả lời giữ uy tín spa, kèm gợi ý nhắc khách quay lại.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Không tạo đánh giá giả dưới mọi hình thức.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("ad-manager","Skill (plugin small-business, Anthropic)","Đọc hiệu quả quảng cáo của spa và đề xuất chỉnh ngân sách — mọi thay đổi phải qua bạn phê duyệt.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","mix","none","Kết nối tài khoản quảng cáo là tiền thật — kiểm tra kỹ mỗi đề xuất trước khi duyệt.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("ui-ux-pro-max","Skill + CLI","Thiết kế website / landing page cho spa có sẵn gợi ý phong cách ngành làm đẹp (README có ví dụ beauty spa).","/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill","Repo 157.230 sao","MIT (bản Basic; có Premium trả phí)","tb","mix","none","Cần Python 3 trên máy.","https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"),
+        SK("editorial-service-booking","Skill","Dựng trang đặt lịch cho salon/spa theo phong cách tạp chí, hợp spa phân khúc cao cấp.","npx skills add https://github.com/mengto/skills --skill editorial-service-booking","Chưa kiểm chứng sao và lượt cài (theo trang thư mục mcpinstall.com)","Chưa kiểm chứng","tb","free","later","Bằng chứng phổ biến còn ít — quét SkillSpector và đọc kỹ SKILL.md trước khi cài.","https://www.mcpinstall.com/skills/mengto/skills/editorial-service-booking"),
+        SK("beauty-wellness-salon-marketing","Skill cộng đồng","Bộ 4 mẫu prompt marketing cho salon/spa: nội dung, khuyến mãi, chăm sóc khách cũ.","Chưa kiểm chứng lệnh cài — mở file SKILL.md trong repo để xem nội dung trước khi dùng","Chưa kiểm chứng sao và lượt cài","MIT-0 (ghi trong file skill)","de","mix","later","Mô tả có tầng trả phí 29/79 USD và nội dung thiên về thị trường Mỹ — cân nhắc trước khi mua.","https://github.com/lord1egypt/ra-skills/blob/HEAD/skills/community/clawhub/b/beauty-wellness-salon-marketing/SKILL.md")
+      ],
+      profile:{
+        ex:{name:"Đỗ Thanh Thảo", role:"Chủ spa nhỏ kiêm kỹ thuật viên chính", workplace:"Spa 4 giường ở quận 3, 3 nhân viên, khách chủ yếu nữ 25–45 tuổi", daily:"Đăng bài và story mỗi ngày, trả lời inbox tư vấn liệu trình, nhắc lịch khách cũ, theo dõi đánh giá Google.", audience:"Khách nữ văn phòng quanh khu vực, quan tâm chăm sóc da và thư giãn", tools:"Facebook Page, Zalo OA, Canva, Google Maps", tone:"Nhẹ nhàng, tư vấn như chia sẻ kinh nghiệm; nói rõ giá và thời gian liệu trình ngay từ đầu.", forbidden:"Không cam kết trị dứt điểm mụn/nám; không dùng ảnh khách khi chưa xin phép; không tự chạy quảng cáo khi chưa duyệt ngân sách.", notes:"Khách quay lại nhờ được nhớ sở thích — ghi chú hồ sơ khách là phần quan trọng nhất."}
+      }
+    },
+    {
+      id:"hr", label:"Nhân sự · Tuyển dụng", title:"Nhân sự / tuyển dụng",
+      intro:"Hầu hết skill trong tab này đến từ plugin human-resources chính thức của Anthropic: quản lý pipeline tuyển dụng, chuẩn bị phỏng vấn có cấu trúc, tra cứu sổ tay nhân viên và phân tích nhân sự. Đây là vùng rủi ro pháp lý cao — quyết định cuối cùng luôn là của người phụ trách.",
+      note:"Quyết định tuyển dụng, lương và đánh giá nhân viên không bao giờ được dựa duy nhất vào điểm số AI đưa ra. Khi xử lý hồ sơ ứng viên, ẩn bớt dữ liệu cá nhân không cần thiết.",
+      top3:["recruiting-pipeline","interview-prep","job-post-builder"],
+      later:"compensation-benchmarking — cần dữ liệu lương thị trường Việt Nam đáng tin cậy mới dùng được, mà dữ liệu đó hiện khó kiểm chứng.",
+      bundle:"claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install human-resources@knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins",
+      skills:[
+        SK("recruiting-pipeline","Skill (plugin human-resources, Anthropic)","Theo dõi toàn bộ pipeline tuyển dụng: nguồn ứng viên → sàng lọc → phỏng vấn → offer, không để sót hồ sơ nào.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install human-resources@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao · ~3.163 lượt cài theo thư mục (11/2026)","Apache-2.0","de","free","top","Hồ sơ ứng viên là dữ liệu cá nhân — xử lý theo đúng quy định bảo vệ dữ liệu.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("interview-prep","Skill (plugin human-resources, Anthropic)","Lập kế hoạch phỏng vấn có cấu trúc: bộ câu hỏi theo năng lực và bảng chấm điểm (scorecard) thống nhất giữa các vòng.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install human-resources@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Câu hỏi phỏng vấn phải tránh mọi yếu tố phân biệt đối xử theo luật lao động.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("job-post-builder","Skill (plugin small-business, Anthropic)","Viết tin tuyển dụng rõ ràng, đúng trọng tâm cho doanh nghiệp nhỏ: công việc thật, yêu cầu thật, đãi ngộ thật.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Không ghi yêu cầu phân biệt giới tính, tuổi tác, ngoại hình ngoài phạm vi luật cho phép.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("hiring-screener","Skill (plugin small-business, Anthropic)","Sàng lọc sơ bộ hồ sơ ứng viên theo tiêu chí bạn đặt ra cho doanh nghiệp nhỏ.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","none","Kết quả sàng lọc của AI chỉ là gợi ý — người phụ trách phải xem lại hồ sơ bị loại.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("employee-handbook","Skill (plugin human-resources, Anthropic)","Trả lời câu hỏi về chính sách và phúc lợi dựa trên sổ tay nhân viên của công ty bạn nạp vào.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install human-resources@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","none","Câu trả lời về chính sách phải trích đúng văn bản gốc, không diễn giải thêm.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("people-analytics","Skill (plugin human-resources, Anthropic)","Phân tích số liệu nhân sự: tỉ lệ nghỉ việc, mức gắn kết, cơ cấu đội ngũ theo phòng ban và thâm niên.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install human-resources@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","none","Ẩn danh dữ liệu cá nhân khi phân tích ở cấp độ tổng hợp.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("compensation-benchmarking","Skill (plugin human-resources, Anthropic)","So sánh mức lương với thị trường và xây dựng dải lương cho từng vị trí.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install human-resources@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","later","Dữ liệu lương tham chiếu trong hệ sinh thái này chủ yếu là thị trường Mỹ — đối chiếu kỹ với mặt bằng Việt Nam.","https://github.com/anthropics/knowledge-work-plugins"),
+        SK("org-planning","Skill (plugin human-resources, Anthropic)","Lập kế hoạch biên chế và thiết kế sơ đồ tổ chức theo giai đoạn tăng trưởng của công ty.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install human-resources@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","tb","free","none","Quyết định cơ cấu nhân sự ảnh hưởng trực tiếp tới con người — luôn có người chịu trách nhiệm duyệt cuối.","https://github.com/anthropics/knowledge-work-plugins")
+      ],
+      profile:{
+        ex:{name:"Ngô Phương Linh", role:"Chuyên viên nhân sự tổng hợp", workplace:"Công ty 60 người, phụ trách tuyển dụng và hành chính nhân sự", daily:"Đăng tin tuyển dụng, sàng lọc hồ sơ, xếp lịch phỏng vấn, soạn hợp đồng và thông báo nội bộ, tổng hợp chấm công cuối tháng.", audience:"Ứng viên, trưởng các phòng ban và ban giám đốc", tools:"Google Sheets, Gmail, Zalo, phần mềm chấm công", tone:"Chuyên nghiệp, thân thiện với ứng viên; thông tin lương và phúc lợi phải ghi đúng theo chính sách đã duyệt.", forbidden:"Không tự quyết định loại hồ sơ hay mức lương offer; không chia sẻ thông tin lương của nhân viên này cho nhân viên khác.", notes:"Mọi quyết định tuyển dụng đều do trưởng phòng và giám đốc duyệt cuối — AI chỉ hỗ trợ soạn thảo và tổng hợp."}
+      }
+    }
+    ];
+
+    /* ===== Dòng "nôm na" — giải thích đời thường cho người mới, theo tên skill ===== */
+    var PLAIN = {
+      "find-skills":"giống một người rành việc đứng ở quầy lễ tân — bạn nói mình cần gì, nó chỉ đúng chỗ và lấy đúng món cho bạn.",
+      "docx · pdf · pptx · xlsx":"giống thuê một nhân viên văn phòng giỏi cả Word, Excel, slide lẫn PDF, giao việc là có file hoàn chỉnh.",
+      "docx · pdf · xlsx · pptx":"giống thuê một nhân viên văn phòng giỏi cả Word, Excel, slide lẫn PDF, giao việc là có file hoàn chỉnh.",
+      "docx · pdf · xlsx":"giống một nhân viên văn phòng khéo tay, đưa giấy tờ lộn xộn vào là nhận lại file đẹp và đúng chuẩn.",
+      "grill-me":"giống một người bạn khó tính hỏi bạn tới nơi tới chốn trước khi làm, để khỏi làm xong mới vỡ lẽ là hiểu sai ý nhau.",
+      "skill-creator":"giống tự viết một cuốn sổ tay quy trình của riêng bạn rồi dạy lại cho AI làm theo y hệt mỗi lần.",
+      "agent-browser":"giống nhờ AI cầm chuột lướt web thay bạn: mở trang, bấm nút, điền biểu mẫu như một người thật.",
+      "hyperframes":"giống làm video bằng cách viết một trang web nhỏ — chữ và hình chuyển động xong là quay lại thành video MP4.",
+      "hyperframes-cli":"giống người thợ phụ trách máy móc trong xưởng dựng video: bấm nút chạy, soi từng cảnh, xuất phim.",
+      "social":"giống một bạn làm nội dung mạng xã hội thuê theo giờ — nghĩ ý tưởng và viết sẵn bài cho từng nền tảng.",
+      "copywriting":"giống nhờ một người bán hàng miệng lưỡi giỏi viết sẵn lời chào hàng cho bạn.",
+      "canvas-design":"giống nhờ một hoạ sĩ thiết kế poster theo yêu cầu, giao file in được luôn.",
+      "video-use":"giống một thợ dựng phim tự động: nghe hết đoạn quay thô, cắt bỏ chỗ ậm ừ và đoạn im lặng, gắn phụ đề rồi giao bản hoàn chỉnh.",
+      "remotion-best-practices":"giống làm video bằng cách lập trình — hợp khi cần xuất hàng loạt video giống nhau từ dữ liệu có sẵn.",
+      "ecommerce-growth-strategy":"giống một cố vấn kinh doanh xem sổ sách shop của bạn rồi vạch kế hoạch 3 tháng tới nên làm gì trước.",
+      "product-description-generator":"giống nhờ một nhân viên viết giới thiệu sản phẩm sao cho khách đọc là hiểu và dễ tìm thấy trên sàn.",
+      "tiktok-shop-listing-optimization":"giống trang điểm lại cho gian hàng TikTok Shop: sửa tiêu đề, cách trình bày để khách bấm vào nhiều hơn.",
+      "dynamic-pricing-ecommerce":"giống một bảng quy tắc giá tự động lên xuống trong giới hạn bạn cho phép, như giá vé máy bay nhưng an toàn hơn.",
+      "inventory-planner":"giống người thủ kho có trí nhớ tốt, nhắc bạn đặt thêm hàng trước khi món bán chạy bị hết.",
+      "review-reputation":"giống một nhân viên chăm sóc khách khéo léo, soạn sẵn cách trả lời từng đánh giá khen chê.",
+      "social-content-engine":"giống một trợ lý truyền thông lên sẵn lịch đăng bài cả tháng cho shop của bạn.",
+      "product-marketing":"giống viết một bản giới thiệu “sản phẩm của tôi là gì, bán cho ai” để cả đội AI đọc và làm theo thống nhất.",
+      "seo-audit":"giống khám sức khoẻ tổng quát cho website, chỉ ra chỗ nào đang làm trang bị tụt hạng trên Google.",
+      "ai-seo":"giống sửa cách viết để khi người ta hỏi ChatGPT hay Google AI, câu trả lời có nhắc tới bạn.",
+      "ads":"giống một bạn chạy quảng cáo có kinh nghiệm ngồi cạnh, xem chiến dịch và chỉ chỗ đang đốt tiền oan.",
+      "ad-creative":"giống một xưởng nhỏ chuyên nghĩ câu mở đầu quảng cáo sao cho người xem dừng lại 3 giây đầu.",
+      "analytics":"giống lắp đồng hồ đo cho website để biết khách từ đâu tới và mua hàng ở bước nào.",
+      "Superpowers":"giống một quy trình làm việc nghiêm túc kiểu công ty lớn: nghĩ kỹ, viết kế hoạch, làm, kiểm tra chéo rồi mới bàn giao.",
+      "tdd + diagnosing-bugs":"giống thói quen viết sẵn đáp án kiểm tra trước khi làm bài, và khi sai thì truy vết từng bước thay vì đoán mò.",
+      "react-best-practices":"giống cuốn cẩm nang mẹo hay để trang web React chạy nhanh và mượt hơn.",
+      "web-design-guidelines":"giống một danh sách kiểm tra trước khi giao nhà: cửa đóng có khít không, cầu thang có an toàn cho người già và trẻ nhỏ không.",
+      "mcp-builder":"giống tự đóng một cây cầu để AI đi qua và lấy dữ liệu từ phần mềm riêng của bạn.",
+      "webapp-testing":"giống thuê một người thử bấm mọi nút trên web của bạn như khách thật rồi báo lại chỗ nào hỏng.",
+      "internal-comms":"giống một thư ký giỏi viết thông báo: đưa ý thô vào là có văn bản lịch sự, đúng giọng công ty.",
+      "doc-coauthoring":"giống viết văn cùng một biên tập viên kiên nhẫn: dàn ý trước, viết từng đoạn, rồi mới trau chuốt.",
+      "productivity":"giống một trợ lý riêng lo việc vặt hằng ngày: nhắc việc, sắp lịch, gom quy trình vào một chỗ.",
+      "meeting-insights-analyzer":"giống một người dự họp chỉ để ghi chép, cuối buổi đưa bạn bản tóm tắt: đã chốt gì, ai làm việc gì.",
+      "file-organizer · invoice-organizer":"giống thuê người dọn kho giấy tờ: phân loại, đặt tên lại, xếp ngăn nắp cho dễ tìm.",
+      "xlsx":"giống một kế toán viên giỏi Excel, làm bảng tính có công thức đàng hoàng chứ không gõ số chết.",
+      "reconciliation":"giống ngồi đối chiếu từng dòng giữa sổ của bạn và sao kê ngân hàng, khoanh tròn chỗ lệch.",
+      "journal-entry-prep":"giống soạn sẵn các bút toán lặp lại hằng tháng để kế toán chỉ việc kiểm tra và ký duyệt.",
+      "financial-statements":"giống lập bản báo cáo sức khoẻ tài chính của công ty theo đúng mẫu chuẩn.",
+      "variance-analysis":"giống hỏi “tháng này dự tính chi 10 triệu mà sao thành 13 triệu” và truy ra đúng khoản nào đội lên.",
+      "cash-flow-snapshot":"giống xem dự báo thời tiết cho túi tiền: biết trước tháng nào sắp “hạn” để chuẩn bị.",
+      "invoice-chase":"giống một nhân viên thu hồi công nợ lịch sự, theo dõi ai chưa trả và soạn sẵn tin nhắc.",
+      "audit-xls":"giống một kiểm toán viên soi từng công thức trong file Excel để tìm số gõ tay lẫn vào.",
+      "k12-lesson-plan-creation":"giống một đồng nghiệp giàu kinh nghiệm soạn sẵn giáo án mẫu để bạn chỉnh lại theo lớp mình.",
+      "k12-lesson-differentiation":"giống chia bài tập thành 3 phần dễ — vừa — khó để học sinh yếu không bị bỏ lại, học sinh giỏi không bị chán.",
+      "k12-lesson-prep":"giống tự ngồi làm bài của học sinh trước một lượt để biết chỗ nào các em sẽ vấp.",
+      "k12-check-for-understanding":"giống vài câu hỏi nhanh cuối giờ để biết lớp đã hiểu bài thật chưa, thay vì hỏi “hiểu không” rồi cả lớp gật đầu.",
+      "pptx":"giống nhờ người làm slide đẹp từ dàn ý thô của bạn.",
+      "docx":"giống nhờ người trình bày phiếu bài tập và đề kiểm tra gọn gàng, in ra phát được ngay.",
+      "frontend-design":"giống một giám đốc nghệ thuật giữ cho trang web của bạn có phong cách riêng, không bị “mùi AI” giống hệt nhau.",
+      "ui-ux-pro-max":"giống một cuốn catalogue phong cách: chọn ngành nghề của bạn, nó gợi ý cả bộ màu, chữ và bố cục hợp ngành.",
+      "design-taste-frontend":"giống một designer kỹ tính, làm xong còn mở trình duyệt xem lại từng trang trước khi giao.",
+      "impeccable":"giống một biên tập viên thiết kế khó tính với 24 chiêu soi lỗi, chuyên bắt những lỗi “AI làm ẩu”.",
+      "brand-guidelines + theme-factory":"giống một cuốn quy chuẩn thương hiệu thu nhỏ, để tài liệu nào xuất ra cũng cùng một màu, một kiểu chữ.",
+      "sales (plugin)":"giống một trưởng nhóm bán hàng hỗ trợ bạn trước mỗi cuộc gọi: khách này là ai, nên nói gì, đối thủ mạnh chỗ nào.",
+      "lead-triage + call-list":"giống xếp danh sách khách theo độ “nóng” để bạn gọi đúng người cần gọi trước trong ngày.",
+      "outreach-composer":"giống viết thư làm quen riêng cho từng khách, thay vì gửi một tin nhắn mẫu cho cả trăm người.",
+      "property-research":"giống tra hồ sơ và giá nhà xung quanh để định giá — nhưng dữ liệu là của Mỹ, không phải Việt Nam.",
+      "restaurant-menu-profitability":"giống ngồi tính lại từng món trong menu: món nào thật sự nuôi quán, món nào chỉ tốn bếp.",
+      "restaurant-menu-copywriting":"giống sửa lại lời giới thiệu món ăn sao cho khách đọc menu là muốn gọi.",
+      "restaurant-marketing":"giống lên sẵn các chiêu kéo khách vào giờ vắng và rủ khách cũ quay lại.",
+      "review-manager":"giống một quản lý nhà hàng khéo ăn nói, soạn sẵn cách đáp lại từng lời khen chê của khách.",
+      "guest-messaging":"giống trực tin nhắn của quán với các câu trả lời soạn sẵn, đúng giờ mở cửa và đúng menu.",
+      "restaurant-weekly-brief":"giống bản tin sáng thứ Hai cho chủ quán: tuần qua có gì đổi, việc gì cần quyết ngay.",
+      "ad-manager":"giống một người xem quảng cáo giùm bạn rồi đề xuất tăng giảm tiền, nhưng tay bạn vẫn giữ nút bấm cuối cùng.",
+      "editorial-service-booking":"giống làm một trang đặt lịch spa trông sang như tạp chí thời trang.",
+      "beauty-wellness-salon-marketing":"giống một xấp mẫu câu marketing viết sẵn cho salon, lấy ra chỉnh số liệu là dùng.",
+      "recruiting-pipeline":"giống một bảng theo dõi ứng viên từ lúc nộp hồ sơ tới lúc nhận việc, không để ai bị bỏ quên.",
+      "interview-prep":"giống chuẩn bị sẵn bộ câu hỏi và thang điểm chung để các vòng phỏng vấn chấm cùng một kiểu.",
+      "employee-handbook":"giống một quầy giải đáp nội bộ: nhân viên hỏi về phép, bảo hiểm, quy định — nó tra đúng sổ tay công ty mà trả lời.",
+      "people-analytics":"giống nhìn đội ngũ qua con số: phòng nào hay nghỉ việc, chỗ nào đang quá tải.",
+      "compensation-benchmarking":"giống đi dò giá thị trường lao động để biết lương mình trả đang cao hay thấp hơn mặt bằng.",
+      "org-planning":"giống vẽ sơ đồ tổ chức cho năm tới: cần thêm mấy người, ở vị trí nào.",
+      "job-post-builder + hiring-screener (small-business)":"giống viết tin tuyển dụng rõ ràng rồi lọc sẵn hồ sơ vòng đầu cho doanh nghiệp nhỏ.",
+      "job-post-builder":"giống viết tin tuyển dụng sao cho người giỏi đọc là muốn nộp hồ sơ.",
+      "hiring-screener":"giống vòng lọc hồ sơ đầu tiên theo tiêu chí bạn đặt, để bạn chỉ xem những hồ sơ đáng xem."
+    };
+
+    /* ================== Hiển thị ================== */
+    var LEVEL = { de:"Dễ", tb:"Trung bình", kho:"Khó" };
+    var COST = { free:"Miễn phí", mix:"Có phần trả phí", paid:"Trả phí" };
+    var FIELDS = [
+      ["name","Họ tên / cách AI xưng hô với bạn","text"],
+      ["role","Nghề nghiệp / vai trò của bạn","text"],
+      ["workplace","Nơi làm việc / quy mô (một mình, đội mấy người…)","text"],
+      ["daily","Công việc bạn làm hằng ngày","area"],
+      ["audience","Khách hàng / người bạn phục vụ là ai","area"],
+      ["tools","Công cụ, phần mềm bạn đang dùng","text"],
+      ["tone","Giọng văn & nguyên tắc làm việc bạn muốn AI theo","area"],
+      ["forbidden","Điều AI tuyệt đối không được tự làm","area"],
+      ["notes","Ghi chú thêm (thói quen, giờ giấc, sở thích…)","area"]
+    ];
+    function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function toast(msg){
+      var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+      clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); },2600);
+    }
+    function copyText(txt,msg){
+      function done(){ toast(msg||"Đã chép vào bộ nhớ tạm"); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,function(){ fallback(); });
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); done(); }catch(e){ toast("Không chép tự động được — hãy bôi đen và chép tay"); }
+        document.body.removeChild(ta);
+      }
+    }
+    function download(filename, text){
+      var blob=new Blob([text],{type:"text/markdown;charset=utf-8"});
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); },400);
+      toast("Đã tải file "+filename);
+    }
+    function askPrompt(s){
+      return "Hãy cài skill \""+s.name+"\" cho tôi theo hướng dẫn chính thức tại "+s.url+"\nLệnh cài tham khảo:\n"+s.cmd+"\nTrước khi cài, hãy mở đọc file SKILL.md của skill này và quét bảo mật bằng SkillSpector (lệnh: skillspector scan <đường dẫn hoặc link repo> --no-llm). Báo lại cho tôi kết quả quét và những quyền skill cần, tôi đồng ý rồi mới chạy lệnh cài.";
+    }
+    function skillCard(s){
+      var badges = '<span class="badge">'+esc(s.type)+'</span>'
+        + '<span class="badge">Mức: '+LEVEL[s.level]+'</span>'
+        + '<span class="badge '+(s.cost==="free"?"free":"paid")+'">'+COST[s.cost]+'</span>'
+        + (s.flag==="top" ? '<span class="badge top">Đáng cài ngay</span>' : (s.flag==="later" ? '<span class="badge later">Để dành</span>' : ""));
+      var plain = PLAIN[s.name] ? '<p class="desc" style="font-style:italic;color:var(--ink-soft)"><b style="font-style:normal;color:var(--accent)">Nôm na dễ hiểu là:</b> '+esc(PLAIN[s.name])+'</p>' : "";
+      var risk = s.risk ? '<div class="risk">'+esc(s.risk)+'</div>' : "";
+      return '<article class="card">'
+        + '<h3><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a></h3>'
+        + '<div class="badges">'+badges+'</div>'
+        + '<p class="desc">'+esc(s.desc)+'</p>' + plain
+        + '<p class="meta"><b>Độ phổ biến:</b> '+esc(s.pop)+'<br><b>Giấy phép:</b> '+esc(s.lic)+'</p>'
+        + risk
+        + '<div><div class="cmd-label">Lệnh cài đặt</div><div class="cmd">'+esc(s.cmd)+'</div></div>'
+        + '<div class="actions">'
+        + '<button type="button" class="btn primary" data-copy-cmd="'+esc(s.name)+'">Chép lệnh cài</button>'
+        + '<button type="button" class="btn" data-copy-ask="'+esc(s.name)+'">Chép câu nhờ AI cài hộ</button>'
+        + '<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(s.url)+'" target="_blank" rel="noopener">Mở trang gốc</a>'
+        + '</div></article>';
+    }
+    function profileForm(p){
+      var inputs = FIELDS.map(function(f){
+        var id = "f-"+p.id+"-"+f[0];
+        var ctrl = f[2]==="area"
+          ? '<textarea id="'+id+'" data-field="'+f[0]+'" placeholder="Nhập thông tin của bạn…"></textarea>'
+          : '<input type="text" id="'+id+'" data-field="'+f[0]+'" placeholder="Nhập thông tin của bạn…" />';
+        return '<div class="field'+(f[2]==="area"?" full":"")+'"><label for="'+id+'">'+f[1]+'</label>'+ctrl+'</div>';
+      }).join("");
+      return '<section class="profile" aria-label="Hồ sơ cá nhân">'
+        + '<h3>Hồ sơ của bạn — nghề '+esc(p.label)+'</h3>'
+        + '<p>Điền một lần tại đây. Phần còn lại — cách bạn huấn luyện AI sâu hơn theo thói quen riêng — là việc của bạn theo thời gian; trang này chỉ chuẩn bị đúng phần nền cần cho nghề của bạn. Bấm “Điền mẫu” để xem một hồ sơ mẫu hoàn chỉnh trước khi tự điền.</p>'
+        + '<div class="form-grid">'+inputs+'</div>'
+        + '<div class="actions">'
+        + '<button type="button" class="btn" data-act="sample" data-prof="'+p.id+'">Điền mẫu cho tôi xem</button>'
+        + '<button type="button" class="btn primary" data-act="claude" data-prof="'+p.id+'">Tải file cho Claude (CLAUDE.md)</button>'
+        + '<button type="button" class="btn primary" data-act="gemini" data-prof="'+p.id+'">Tải file cho Gemini (GEMINI.md)</button>'
+        + '<button type="button" class="btn" data-act="paste" data-prof="'+p.id+'">Chép bản dán vào Gemini</button>'
+        + '</div>'
+        + '<p class="hint">Cách dùng file: với <b>Claude Code</b>, đặt CLAUDE.md vào thư mục làm việc (hoặc ~/.claude/CLAUDE.md để dùng cho mọi dự án). Với <b>Gemini</b>, đặt GEMINI.md cạnh thư mục làm việc cho Gemini CLI, hoặc chép bản dán vào mục hướng dẫn của một Gem / phần “Hướng dẫn cho Gemini” trong ứng dụng Gemini.</p>'
+        + '</section>';
+    }
+    function startPanel(p){
+      return '<div class="panel-head"><h2>'+esc(p.title)+'</h2><p>'+esc(p.intro)+'</p></div>'
+      + '<div class="roadmap">'
+      + '<div class="phase"><div class="when">Phút 0–3</div><h3>Chọn công cụ</h3><p>Cài <b>Claude Code</b> (nếu bạn đã có gói Claude) hoặc <b>Gemini CLI</b> (miễn phí với tài khoản Google). Cả hai đều đọc cùng một định dạng skill SKILL.md nên bộ skill trong trang này dùng chung được.</p></div>'
+      + '<div class="phase"><div class="when">Phút 3–6</div><h3>Điền hồ sơ</h3><p>Mở tab nghề của bạn, kéo xuống cuối và điền biểu mẫu hồ sơ — hoặc bấm “Điền mẫu” rồi sửa lại theo thông tin của mình. Xuất file CLAUDE.md hoặc GEMINI.md.</p></div>'
+      + '<div class="phase"><div class="when">Phút 6–11</div><h3>Cài 3 skill lõi</h3><p>Ở tab “Bộ lõi dùng chung”, bấm nút chép trọn bộ Top 3 rồi dán vào terminal — hoặc chép câu nhờ AI cài hộ và dán vào khung chat cho AI tự làm.</p></div>'
+      + '<div class="phase"><div class="when">Phút 11–15</div><h3>Làm việc thật đầu tiên</h3><p>Giao một việc nhỏ có thật: “Đọc file báo cáo này và tóm tắt 5 ý chính” hoặc “Viết lại đoạn này cho dễ hiểu”. Thấy AI hiểu đúng ý mình là bạn đã qua cửa ải đầu tiên.</p></div>'
+      + '</div>'
+      + '<div class="twocol">'
+      + '<div class="box"><h3>Cách cài skill chuẩn hiện nay</h3>'
+      + '<p><b>Claude Code:</b> đặt thư mục skill vào <span style="font-family:monospace">~/.claude/skills/&lt;tên&gt;/SKILL.md</span> (dùng cho mọi dự án) hoặc <span style="font-family:monospace">.claude/skills/</span> trong từng dự án. Kiểm tra bằng lệnh <span style="font-family:monospace">/skills</span>. Với các bộ plugin, dùng <span style="font-family:monospace">/plugin marketplace add …</span> rồi <span style="font-family:monospace">/plugin install …</span> như ghi trong từng thẻ.</p>'
+      + '<p><b>Gemini CLI:</b> thư mục skill ở <span style="font-family:monospace">~/.gemini/skills/</span> (hoặc <span style="font-family:monospace">.gemini/skills/</span> trong dự án). Cài thẳng từ Git bằng lệnh dưới đây, xem danh sách bằng <span style="font-family:monospace">/skills list</span>.</p>'
+      + '<div class="cmd">gemini skills install https://github.com/user/repo.git --consent</div>'
+      + '<p style="margin-top:10px">Cả hai công cụ đều dùng được lệnh đa năng <span style="font-family:monospace">npx skills add &lt;chủ&gt;/&lt;repo&gt;</span> (cần Node.js 22.20+; thêm <span style="font-family:monospace">-g</span> để cài cho mọi dự án).</p></div>'
+      + '<div class="box"><h3>An toàn trước khi cài skill lạ</h3>'
+      + '<p>Skill là mã người khác viết và AI của bạn sẽ làm theo nó. Nghiên cứu nền của dự án SkillSpector (NVIDIA) cho thấy <b>26,1% skill được phân tích có lỗ hổng</b> và <b>5,2% có dấu hiệu ác ý</b>. Ba việc nên thành thói quen:</p>'
+      + '<ol><li>Đọc lướt file SKILL.md và thư mục scripts/ trước khi cài.</li><li>Quét bằng <b>NVIDIA SkillSpector</b> (28.516 sao, giấy phép Apache-2.0):</li></ol>'
+      + '<div class="cmd">uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git\nskillspector scan https://github.com/user/my-skill --no-llm</div>'
+      + '<ol start="3"><li>Không dán mật khẩu, API key hay cookie đăng nhập vào skill lạ; chế độ <span style="font-family:monospace">--no-llm</span> quét tĩnh, không cần API key và không tốn phí.</li></ol>'
+      + '<p>Quét tĩnh không bảo đảm an toàn tuyệt đối — với skill ít người dùng, hãy thử trên thư mục sao chép trước khi dùng với dữ liệu thật.</p></div>'
+      + '</div>'
+      + profileForm(p);
+    }
+    function profPanel(p){
+      var h = '<div class="panel-head"><h2>'+esc(p.title)+'</h2><p>'+esc(p.intro)+'</p></div>';
+      if(p.note) h += '<div class="note-strip"><b>Đọc trước:</b> '+esc(p.note)+'</div>';
+      if(p.top3){
+        h += '<div class="top3"><h3>Top 3 đáng cài ngay</h3><ol>'
+          + p.top3.map(function(t){ return "<li>"+esc(t)+"</li>"; }).join("")
+          + '</ol><p class="later"><b>Để dành:</b> '+esc(p.later)+'</p>'
+          + '<button type="button" class="btn on-dark" data-copy-bundle="'+p.id+'">Chép lệnh cài trọn bộ Top 3</button></div>';
+      }
+      h += '<div class="grid">' + p.skills.map(skillCard).join("") + '</div>';
+      h += profileForm(p);
+      return h;
+    }
+    /* Dựng tab + panel */
+    var tabsEl = document.getElementById("tabs");
+    var panelsEl = document.getElementById("panels");
+    var ALL_SKILLS = {};
+    PROFS.forEach(function(p){
+      if(p.skills) p.skills.forEach(function(s){ ALL_SKILLS[s.name]=s; });
+      var b=document.createElement("button");
+      b.type="button"; b.className="tab-btn"; b.textContent=p.label;
+      b.setAttribute("role","tab"); b.id="tab-"+p.id; b.setAttribute("aria-selected","false");
+      b.addEventListener("click",function(){ activate(p.id); });
+      tabsEl.appendChild(b);
+      var sec=document.createElement("section");
+      sec.className="panel"; sec.id="panel-"+p.id; sec.setAttribute("role","tabpanel");
+      sec.innerHTML = p.start ? startPanel(p) : profPanel(p);
+      panelsEl.appendChild(sec);
+    });
+    function activate(id){
+      PROFS.forEach(function(p){
+        document.getElementById("tab-"+p.id).setAttribute("aria-selected", p.id===id ? "true":"false");
+        document.getElementById("panel-"+p.id).classList.toggle("active", p.id===id);
+      });
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+    activate("start");
+    /* ================== Sự kiện chép / xuất file ================== */
+    document.addEventListener("click", function(ev){
+      var el = ev.target.closest("[data-copy-cmd],[data-copy-ask],[data-copy-bundle],[data-act]");
+      if(!el) return;
+      if(el.hasAttribute("data-copy-cmd")){
+        var s1 = ALL_SKILLS[el.getAttribute("data-copy-cmd")];
+        if(s1) copyText(s1.cmd, "Đã chép lệnh cài "+s1.name);
+      } else if(el.hasAttribute("data-copy-ask")){
+        var s2 = ALL_SKILLS[el.getAttribute("data-copy-ask")];
+        if(s2) copyText(askPrompt(s2), "Đã chép câu nhờ AI cài hộ — dán vào khung chat của Claude / Gemini");
+      } else if(el.hasAttribute("data-copy-bundle")){
+        var p = PROFS.filter(function(x){ return x.id===el.getAttribute("data-copy-bundle"); })[0];
+        if(p) copyText(p.bundle, "Đã chép lệnh cài trọn bộ Top 3 của nghề "+p.label);
+      } else if(el.hasAttribute("data-act")){
+        handleProfile(el.getAttribute("data-act"), el.getAttribute("data-prof"));
+      }
+    });
+    function getProf(id){ return PROFS.filter(function(x){ return x.id===id; })[0]; }
+    function readForm(id){
+      var vals={};
+      FIELDS.forEach(function(f){
+        var n=document.getElementById("f-"+id+"-"+f[0]);
+        vals[f[0]] = n ? n.value.trim() : "";
+      });
+      return vals;
+    }
+    function buildProfile(p, v, forGemini){
+      var name = v.name || "…(chưa điền tên)…";
+      var lines = [];
+      lines.push("# Hồ sơ làm việc của "+name);
+      lines.push("");
+      lines.push("- **Nghề nghiệp / vai trò:** "+(v.role||"—"));
+      lines.push("- **Nơi làm việc / quy mô:** "+(v.workplace||"—"));
+      lines.push("");
+      lines.push("## Công việc hằng ngày");
+      lines.push(v.daily||"—");
+      lines.push("");
+      lines.push("## Khách hàng / người tôi phục vụ");
+      lines.push(v.audience||"—");
+      lines.push("");
+      lines.push("## Công cụ tôi đang dùng");
+      lines.push(v.tools||"—");
+      lines.push("");
+      lines.push("## Giọng văn & nguyên tắc làm việc");
+      lines.push(v.tone||"—");
+      lines.push("");
+      lines.push("## Điều tuyệt đối không được tự làm");
+      lines.push(v.forbidden||"—");
+      lines.push("");
+      lines.push("## Ghi chú thêm");
+      lines.push(v.notes||"—");
+      lines.push("");
+      if(forGemini){
+        lines.push("## Cách làm việc với tôi");
+        lines.push("Hãy luôn làm việc dựa trên hồ sơ này: trả lời bằng tiếng Việt, ưu tiên việc thuộc nghề "+p.label+", khi thiếu thông tin thì hỏi lại thay vì tự đoán, và dừng lại xin ý kiến trước mọi hành động thuộc mục “tuyệt đối không được tự làm”.");
+      } else {
+        lines.push("## Cách làm việc với tôi");
+        lines.push("Đọc hồ sơ này ở đầu mọi phiên làm việc. Trả lời bằng tiếng Việt, ưu tiên việc thuộc nghề "+p.label+"; khi thiếu thông tin thì hỏi lại thay vì tự đoán; dừng lại xin ý kiến trước mọi hành động thuộc mục “tuyệt đối không được tự làm”.");
+      }
+      return lines.join("\n");
+    }
+    function buildPaste(p, v){
+      return "Từ bây giờ, hãy làm việc với tôi theo hồ sơ sau đây và ghi nhớ trong suốt cuộc trò chuyện:\n\n"+buildProfile(p, v, true)+"\n\nKhi tôi giao việc, hãy xác nhận ngắn gọn bạn đã hiểu đúng nghề và đối tượng phục vụ của tôi trước khi làm.";
+    }
+    function handleProfile(act, profId){
+      var p = getProf(profId); if(!p) return;
+      if(act==="sample"){
+        var ex = p.profile.ex;
+        FIELDS.forEach(function(f){
+          var n=document.getElementById("f-"+profId+"-"+f[0]);
+          if(n) n.value = ex[f[0]] || "";
+        });
+        toast("Đã điền hồ sơ mẫu — sửa lại theo thông tin của bạn rồi xuất file");
+        return;
+      }
+      var v = readForm(profId);
+      if(!v.name && !v.role){
+        toast("Hãy điền ít nhất Họ tên và Nghề nghiệp (hoặc bấm “Điền mẫu”) trước khi xuất file");
+        return;
+      }
+      if(act==="claude") download("CLAUDE.md", buildProfile(p, v, false));
+      else if(act==="gemini") download("GEMINI.md", buildProfile(p, v, true));
+      else if(act==="paste") copyText(buildPaste(p, v), "Đã chép bản hồ sơ — dán vào mục hướng dẫn của Gemini");
+    }
+    </script>
+  </body>
+</html>
