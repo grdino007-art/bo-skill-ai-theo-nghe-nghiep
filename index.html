@@ -13,138 +13,145 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.25rem; }
       * { box-sizing: border-box; }
       :root{
-        --bg:#f3ead6; --paper:#faf5e9; --card:#fffdf6; --ink:#3b2a1e; --ink-soft:#6b5540;
-        --brown:#5c3d2e; --brown-deep:#40281b; --tan:#a9805a; --line:#d9c8a4; --line-soft:#e7dcc0;
+        --bg:#f1e7d0; --paper:#fffdf6; --paper-2:#faf3e2; --ink:#33241a; --ink-soft:#77644f;
+        --brown:#5c3d2e; --brown-deep:#3e2718; --tan:#a9805a; --caramel:#bd8434; --line:#e0d0ab; --line-soft:#eadfc6;
         --accent:#b4552d; --accent-soft:#f6e3d3; --olive:#6d7a3f; --olive-soft:#e9ecd6;
-        --gold:#c99a3c; --gold-soft:#f7ecd2; --code-bg:#3b2a1e; --code-ink:#f3e6cd;
-        --shadow:0 2px 0 rgba(92,61,46,.08), 0 10px 24px -18px rgba(64,40,27,.45);
-        --radius:16px;
+        --gold:#c99a3c; --gold-soft:#f7ecd2; --code-bg:#2f2118; --code-ink:#f3e6cd;
+        --box:#3e2718; --box-ink:#f3e6cd; --box-head:#ffe9c4;
       }
       @media (prefers-color-scheme: dark){
         :root{
-          --bg:#241a12; --paper:#2e2115; --card:#332619; --ink:#f0e4cd; --ink-soft:#c9b28d;
-          --brown:#e0c193; --brown-deep:#f3e2c2; --tan:#b98d5f; --line:#54402a; --line-soft:#453522;
+          --bg:#1d130b; --paper:#2c2013; --paper-2:#372a19; --ink:#f0e4cd; --ink-soft:#c9b28d;
+          --brown:#e0c193; --brown-deep:#f3e2c2; --tan:#b98d5f; --caramel:#d29a58; --line:#54402a; --line-soft:#453522;
           --accent:#e08a5a; --accent-soft:#4a2e1c; --olive:#b3c07e; --olive-soft:#39401f;
-          --gold:#e0b45e; --gold-soft:#453a1c; --code-bg:#1c120a; --code-ink:#f3e6cd;
-          --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 26px -18px rgba(0,0,0,.8);
+          --gold:#e0b45e; --gold-soft:#453a1c; --code-bg:#170d05; --code-ink:#f3e6cd;
+          --box:#453322; --box-ink:#f0e4cd; --box-head:#ffe9c4;
         }
       }
       html{ scroll-behavior:smooth; }
       body{
         margin:0; background:var(--bg); color:var(--ink);
         font-family:"Be Vietnam Pro", system-ui, sans-serif; font-size:16px; line-height:1.6;
-        background-image:radial-gradient(rgba(92,61,46,.05) 1px, transparent 1px);
-        background-size:22px 22px;
       }
-      @media (prefers-color-scheme: dark){ body{ background-image:radial-gradient(rgba(240,228,205,.05) 1px, transparent 1px); } }
-      .wrap{ max-width:1120px; margin:0 auto; padding:0 18px 64px; }
+      .wrap{ max-width:1180px; margin:0 auto; padding:22px 14px 52px; }
+      .sheet{
+        background:var(--paper); border:1px solid var(--line); border-radius:10px;
+        padding:30px clamp(16px,4vw,46px) 42px;
+        box-shadow:0 16px 36px -24px rgba(62,39,24,.35);
+      }
+      @media (prefers-color-scheme: dark){ .sheet{ box-shadow:0 16px 36px -24px rgba(0,0,0,.8); } }
       h1,h2,h3,.serif{ font-family:"Playfair Display","Be Vietnam Pro",serif; }
-      /* ---------- Masthead ---------- */
-      .masthead{ padding:38px 0 8px; text-align:center; }
-      .mast-rule{ display:flex; align-items:center; gap:14px; justify-content:center; color:var(--tan); font-size:13px; letter-spacing:.28em; text-transform:uppercase; font-weight:600; }
-      .mast-rule::before,.mast-rule::after{ content:""; height:1px; width:min(120px,22vw); background:var(--tan); opacity:.6; }
-      .masthead h1{ font-size:clamp(30px,6vw,52px); font-weight:900; line-height:1.12; margin:14px 0 10px; color:var(--brown-deep); }
-      .masthead p.lede{ max-width:680px; margin:0 auto; color:var(--ink-soft); font-size:clamp(15px,2.4vw,17px); }
-      .mast-meta{ margin-top:14px; font-size:13px; color:var(--ink-soft); }
+      /* ---------- Masthead kiểu tạp chí ---------- */
+      .masthead{ text-align:center; border-top:4px double var(--brown); border-bottom:4px double var(--brown); padding:24px 6px 20px; }
+      .mast-issue{ font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--caramel); font-weight:700; }
+      .masthead h1{ font-size:clamp(34px,6.5vw,58px); font-weight:900; line-height:1.05; margin:10px 0 10px; color:var(--brown-deep); }
+      .masthead .tagline{ font-family:"Playfair Display","Be Vietnam Pro",serif; font-style:italic; max-width:720px; margin:0 auto; color:var(--ink-soft); font-size:clamp(15px,2.4vw,18px); line-height:1.55; }
+      .mast-meta{ max-width:760px; margin:12px auto 0; font-size:13px; color:var(--ink-soft); }
       .mast-meta b{ color:var(--brown); }
-      /* ---------- How it works ---------- */
-      .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:26px 0 8px; }
-      .step{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); }
-      .step .num{ font-family:"Playfair Display",serif; font-weight:900; font-size:26px; color:var(--accent); line-height:1; }
+      /* ---------- 3 bước dùng trang ---------- */
+      .steps{ display:grid; grid-template-columns:repeat(3,1fr); margin:26px 0 2px; padding-bottom:22px; border-bottom:1px solid var(--line); }
+      .step{ padding:2px 22px; }
+      .step:first-child{ padding-left:2px; }
+      .step + .step{ border-left:1px solid var(--line); }
+      .step .num{ font-family:"Playfair Display",serif; font-weight:900; font-size:30px; color:var(--caramel); line-height:1; }
       .step h3{ margin:6px 0 4px; font-size:17px; color:var(--brown-deep); }
       .step p{ margin:0; font-size:14px; color:var(--ink-soft); }
       /* ---------- Tabs ---------- */
-      .tabbar{ position:sticky; top:0; z-index:20; background:var(--bg); padding:14px 0 10px; margin-top:18px; }
-      .tabs{ display:flex; flex-wrap:wrap; gap:8px; }
+      .tabbar{ position:sticky; top:0; z-index:20; background:var(--paper); padding:14px 0 12px; margin-top:8px; border-bottom:1px solid var(--line); }
+      .tabs{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
       .tab-btn{
-        font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;
-        padding:8px 14px; border-radius:999px; border:1.5px solid var(--brown);
-        background:var(--card); color:var(--brown); transition:background .15s,color .15s;
+        font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer;
+        padding:8px 13px; border-radius:6px; border:1.5px solid var(--line);
+        background:var(--paper); color:var(--brown); transition:background .15s,color .15s,border-color .15s;
       }
-      .tab-btn:hover{ background:var(--gold-soft); }
-      .tab-btn[aria-selected="true"]{ background:var(--brown); color:var(--paper); }
-      @media (prefers-color-scheme: dark){ .tab-btn[aria-selected="true"]{ color:#2e2115; } }
+      .tab-btn:hover{ background:var(--paper-2); border-color:var(--tan); }
+      .tab-btn[aria-selected="true"]{ background:var(--brown); border-color:var(--brown); color:var(--paper); }
+      @media (prefers-color-scheme: dark){ .tab-btn[aria-selected="true"]{ color:#2c2013; } }
       .tab-btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
       /* ---------- Panels ---------- */
       .panel{ display:none; }
       .panel.active{ display:block; }
-      .panel-head{ margin:22px 0 4px; }
-      .panel-head h2{ font-size:clamp(24px,4vw,34px); font-weight:900; color:var(--brown-deep); margin:0 0 6px; }
-      .panel-head p{ margin:0; color:var(--ink-soft); max-width:760px; }
-      .note-strip{
-        margin:16px 0; padding:12px 16px; border-radius:12px; font-size:14px;
-        background:var(--gold-soft); border:1px dashed var(--gold); color:var(--ink);
-      }
+      .panel-head{ margin:28px 0 0; }
+      .panel-head h2{ font-size:clamp(26px,4.2vw,38px); font-weight:900; color:var(--brown-deep); margin:0 0 8px; line-height:1.15; }
+      .panel-head p{ margin:0; color:var(--ink-soft); max-width:840px; font-size:15.5px; }
+      /* ---------- Bố cục 2 cột tạp chí ---------- */
+      .mag-cols{ display:flex; gap:34px; align-items:flex-start; margin-top:6px; }
+      .mag-main{ flex:1.7 1 0; min-width:0; }
+      .mag-side{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:16px; padding-top:20px; }
+      .note-strip{ padding:13px 15px; border-radius:8px; font-size:13.5px; background:var(--gold-soft); border:1px dashed var(--gold); color:var(--ink); }
       .note-strip b{ color:var(--brown-deep); }
-      /* ---------- Top 3 ---------- */
-      .top3{ background:var(--brown); color:var(--paper); border-radius:var(--radius); padding:18px 20px; margin:18px 0 22px; box-shadow:var(--shadow); }
-      @media (prefers-color-scheme: dark){ .top3{ background:#453322; color:var(--ink); } }
-      .top3 h3{ margin:0 0 6px; font-size:19px; }
+      /* ---------- Hộp Top 3 ---------- */
+      .top3{ background:var(--box); color:var(--box-ink); border-radius:8px; padding:18px 20px; }
+      .top3 h3{ margin:0 0 6px; font-size:19px; color:var(--box-head); }
       .top3 ol{ margin:6px 0 12px; padding-left:22px; }
       .top3 li{ margin:2px 0; }
       .top3 .later{ font-size:14px; opacity:.85; margin:0 0 12px; }
-      /* ---------- Skill cards ---------- */
-      .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
-      .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:9px; }
-      .card h3{ margin:0; font-size:18px; color:var(--brown-deep); line-height:1.3; }
-      .card h3 a{ color:inherit; text-decoration:none; border-bottom:2px solid var(--gold); }
-      .card h3 a:hover{ color:var(--accent); }
-      .card p.desc{ margin:0; font-size:14.5px; }
-      .badges{ display:flex; flex-wrap:wrap; gap:6px; }
-      .badge{ font-size:12px; font-weight:600; padding:3px 9px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); white-space:nowrap; }
+      /* ---------- Bài skill (thay thẻ) ---------- */
+      .article{ padding:20px 0 22px; border-bottom:1px solid var(--line); }
+      .article:first-child{ padding-top:16px; }
+      .article:last-child{ border-bottom:none; }
+      .article .no{ font-family:"Playfair Display",serif; font-size:32px; font-weight:700; color:var(--caramel); line-height:1; }
+      .article h3{ margin:5px 0 8px; font-size:21px; color:var(--brown-deep); line-height:1.25; }
+      .article h3 a{ color:inherit; text-decoration:none; border-bottom:2px solid var(--gold); }
+      .article h3 a:hover{ color:var(--accent); }
+      .article p.desc{ margin:0 0 8px; font-size:14.5px; max-width:660px; }
+      .nomna{ font-size:13.5px; color:var(--ink-soft); background:var(--paper-2); border-radius:8px; padding:9px 12px; margin:0 0 10px; max-width:660px; }
+      .nomna b{ color:var(--accent); }
+      .badges{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+      .badge{ font-size:12px; font-weight:600; padding:3px 9px; border-radius:6px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); white-space:nowrap; }
       .badge.top{ background:var(--accent); border-color:var(--accent); color:#fff; }
       .badge.free{ background:var(--olive-soft); color:var(--olive); border-color:transparent; }
       .badge.paid{ background:var(--gold-soft); color:#8a6420; border-color:transparent; }
       @media (prefers-color-scheme: dark){ .badge.paid{ color:var(--gold); } }
       .badge.later{ background:transparent; border-style:dashed; }
-      .meta{ font-size:13px; color:var(--ink-soft); }
+      .meta{ font-size:13px; color:var(--ink-soft); margin:0 0 10px; }
       .meta b{ color:var(--brown); }
-      .risk{ font-size:13.5px; background:var(--accent-soft); border-radius:10px; padding:8px 11px; color:var(--ink); }
+      .risk{ font-size:13.5px; background:var(--accent-soft); border-radius:8px; padding:8px 11px; color:var(--ink); margin-bottom:12px; max-width:660px; }
       .risk::before{ content:"Lưu ý — "; font-weight:700; color:var(--accent); }
-      .cmd{ background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:10px 12px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12.5px; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; }
-      .cmd-label{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--tan); }
-      .card .actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
+      .cmd{ background:var(--code-bg); color:var(--code-ink); border-radius:8px; padding:10px 12px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12.5px; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; max-width:660px; }
+      .cmd-label{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--tan); margin-bottom:5px; }
+      .article .actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
       /* ---------- Buttons ---------- */
       .btn{
         font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer;
-        border-radius:10px; padding:8px 13px; border:1.5px solid var(--brown);
-        background:var(--card); color:var(--brown);
+        border-radius:8px; padding:8px 13px; border:1.5px solid var(--brown);
+        background:var(--paper); color:var(--brown);
       }
-      .btn:hover{ background:var(--gold-soft); }
+      .btn:hover{ background:var(--paper-2); }
       .btn.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
       .btn.primary:hover{ filter:brightness(1.08); }
-      .btn.on-dark{ background:transparent; border-color:var(--paper); color:var(--paper); }
-      @media (prefers-color-scheme: dark){ .btn.on-dark{ border-color:var(--ink); color:var(--ink); } }
+      .btn.on-dark{ background:transparent; border-color:var(--box-ink); color:var(--box-ink); }
       .btn.on-dark:hover{ background:rgba(255,255,255,.12); }
       /* ---------- Profile form ---------- */
-      .profile{ margin-top:30px; background:var(--paper); border:1.5px solid var(--brown); border-radius:20px; padding:22px; box-shadow:var(--shadow); }
-      .profile h3{ margin:0 0 4px; font-size:22px; color:var(--brown-deep); }
-      .profile > p{ margin:0 0 16px; color:var(--ink-soft); font-size:14.5px; max-width:720px; }
+      .profile{ margin-top:38px; border-top:4px double var(--brown); padding-top:24px; }
+      .profile h3{ margin:0 0 4px; font-size:24px; color:var(--brown-deep); }
+      .profile > p{ margin:0 0 16px; color:var(--ink-soft); font-size:14.5px; max-width:760px; }
       .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
       .field{ display:flex; flex-direction:column; gap:5px; }
       .field.full{ grid-column:1 / -1; }
       .field label{ font-size:13.5px; font-weight:700; color:var(--brown); }
       .field input, .field textarea{
         font-family:inherit; font-size:14.5px; color:var(--ink);
-        background:var(--card); border:1px solid var(--line); border-radius:10px; padding:9px 12px; width:100%;
+        background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:9px 12px; width:100%;
       }
       .field textarea{ min-height:64px; resize:vertical; }
       .profile .actions{ display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
       .profile .hint{ font-size:13px; color:var(--ink-soft); margin-top:10px; }
       /* ---------- Start / safety panels ---------- */
-      .roadmap{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin:18px 0; }
-      .phase{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); }
+      .roadmap{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; margin:20px 0 6px; }
+      .phase{ border-top:3px solid var(--caramel); padding:12px 2px 0; }
       .phase .when{ font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
       .phase h3{ margin:5px 0 6px; font-size:17px; color:var(--brown-deep); }
       .phase p, .phase li{ font-size:14px; color:var(--ink-soft); }
       .phase ul{ margin:6px 0 0; padding-left:18px; }
-      .twocol{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0; }
-      .box{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow); }
+      .twocol{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:20px 0 4px; }
+      .box{ background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:18px 20px; }
       .box h3{ margin:0 0 8px; font-size:18px; color:var(--brown-deep); }
       .box p, .box li{ font-size:14.5px; }
       .box ul, .box ol{ margin:6px 0; padding-left:20px; }
       .box li{ margin:4px 0; }
-      footer{ margin-top:44px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--ink-soft); }
+      .box .cmd{ max-width:none; }
+      footer{ margin-top:44px; border-top:4px double var(--brown); padding-top:18px; font-size:13.5px; color:var(--ink-soft); }
       footer a{ color:var(--brown); }
       /* ---------- Toast ---------- */
       #toast{
@@ -153,28 +160,139 @@
         font-size:14px; font-weight:600; box-shadow:0 12px 30px -10px rgba(0,0,0,.5);
         transition:transform .25s ease; z-index:50; max-width:92vw; text-align:center;
       }
+      @media (prefers-color-scheme: dark){ #toast{ background:#f3e2c2; color:#2c2013; } }
       #toast.show{ transform:translateX(-50%) translateY(0); }
+      @media (max-width:900px){
+        .mag-cols{ flex-direction:column; gap:6px; }
+        .mag-side{ order:-1; width:100%; padding-top:16px; }
+        .mag-main{ width:100%; }
+        .article p.desc, .nomna, .meta, .risk, .cmd{ max-width:none; }
+      }
       @media (max-width:720px){
-        .steps{ grid-template-columns:1fr; }
+        .steps{ grid-template-columns:1fr; gap:14px; }
+        .step{ padding:0; }
+        .step + .step{ border-left:none; border-top:1px solid var(--line); padding-top:14px; }
         .form-grid{ grid-template-columns:1fr; }
         .twocol{ grid-template-columns:1fr; }
-        .grid{ grid-template-columns:1fr; }
         .tabbar{ position:static; }
+        .sheet{ padding:22px 14px 34px; }
+        .wrap{ padding:12px 8px 40px; }
       }
       @media (prefers-reduced-motion: reduce){
         html{ scroll-behavior:auto; }
         #toast{ transition:none; }
       }
+    
+      /* ---------- Toolbar: tìm kiếm / lọc / tiến độ / chia sẻ ---------- */
+      .toolbar{ margin-top:20px; border:1px solid var(--line); border-radius:8px; background:var(--paper-2); padding:16px 18px; }
+      .search-box label{ display:block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--tan); margin-bottom:6px; }
+      .search-box input{
+        width:100%; font-family:inherit; font-size:15.5px; color:var(--ink);
+        background:var(--paper); border:1.5px solid var(--brown); border-radius:8px; padding:11px 14px;
+      }
+      .tool-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:13px; }
+      .chips{ display:flex; flex-wrap:wrap; gap:7px; }
+      .chip{
+        font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; min-height:2.25rem;
+        padding:6px 12px; border-radius:999px; border:1.5px solid var(--brown);
+        background:var(--paper); color:var(--brown);
+      }
+      .chip:hover{ background:var(--gold-soft); }
+      .chip[aria-pressed="true"]{ background:var(--brown); color:var(--paper); }
+      @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{ color:#2c2013; } }
+      .progress-box{ display:flex; align-items:center; gap:9px; font-size:13.5px; color:var(--ink-soft); margin-left:auto; }
+      .progress-box b{ color:var(--brown-deep); font-size:15px; }
+      .pbar{ display:inline-block; width:110px; height:8px; border-radius:99px; background:var(--line-soft); overflow:hidden; }
+      .pbar > span{ display:block; height:100%; width:0; background:var(--olive); border-radius:99px; transition:width .3s ease; }
+      .share-box{ display:flex; gap:7px; }
+      .qr-box{ display:flex; gap:18px; align-items:center; margin-top:14px; padding-top:14px; border-top:1px dashed var(--tan); flex-wrap:wrap; }
+      .qr-box img{ border:1px solid var(--line); border-radius:8px; background:#fffdf6; }
+      .qr-box p{ margin:0 0 6px; font-size:14px; }
+      .qr-link{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12.5px; color:var(--brown); overflow-wrap:anywhere; }
+      /* ---------- Kết quả tìm kiếm ---------- */
+      #searchResults{ margin-top:26px; }
+      .results-head{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+      .results-head h2{ font-size:clamp(24px,4vw,32px); font-weight:900; color:var(--brown-deep); margin:0; }
+      .results-head p{ margin:0; color:var(--ink-soft); font-size:14px; }
+      .results-head .btn{ margin-left:auto; }
+      .res-group{ margin-top:8px; }
+      .res-group-head{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:22px; padding-bottom:6px; border-bottom:2px solid var(--brown); }
+      .res-group-head h3{ margin:0; font-size:19px; color:var(--brown-deep); }
+      .res-group-head .btn{ margin-left:auto; }
+      .res-empty{ padding:22px 4px; color:var(--ink-soft); font-size:15px; }
+      /* ---------- Ô đánh dấu đã cài ---------- */
+      .inst{
+        display:inline-flex; align-items:center; gap:7px; cursor:pointer; user-select:none;
+        font-size:13px; font-weight:600; color:var(--ink-soft);
+        border:1.5px dashed var(--tan); border-radius:999px; padding:6px 12px; background:var(--paper);
+      }
+      .inst input{ width:16px; height:16px; accent-color:var(--olive); cursor:pointer; margin:0; }
+      .inst.on{ background:var(--olive-soft); border:1.5px solid var(--olive); color:var(--olive); }
+      .article.done .no{ color:var(--olive); }
+      .article.done h3 a{ border-bottom-color:var(--olive); }
+      /* ---------- Từ điển ---------- */
+      .term{
+        font:inherit; color:inherit; background:none; border:none; cursor:pointer; min-height:0;
+        padding:0 1px; border-bottom:2px dotted var(--caramel); font-weight:600;
+      }
+      .term:hover{ color:var(--accent); }
+      #termPop{
+        position:fixed; z-index:60; max-width:300px; background:var(--box); color:var(--box-ink);
+        border-radius:8px; padding:12px 14px; font-size:13.5px; line-height:1.55;
+        box-shadow:0 14px 34px -12px rgba(0,0,0,.55);
+      }
+      #termPop b{ display:block; color:var(--box-head); font-family:"Playfair Display",serif; font-size:15px; margin-bottom:3px; }
+      #termPop .tp-close{ position:absolute; top:6px; right:10px; background:none; border:none; color:var(--box-ink); font-size:16px; cursor:pointer; min-height:0; padding:2px 4px; }
+      .gloss{ margin-top:30px; }
+      .gloss h3, .week h3, .trouble h3{ font-size:22px; color:var(--brown-deep); margin:0 0 4px; }
+      .gloss > p, .week > p, .trouble > p{ margin:0 0 12px; color:var(--ink-soft); font-size:14.5px; max-width:760px; }
+      .gchips{ display:flex; flex-wrap:wrap; gap:7px; }
+      .gchip{
+        font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer; min-height:2.25rem;
+        padding:6px 13px; border-radius:6px; border:1.5px solid var(--line);
+        background:var(--paper-2); color:var(--brown);
+      }
+      .gchip:hover{ border-color:var(--caramel); background:var(--gold-soft); }
+      /* ---------- Lộ trình 7 ngày ---------- */
+      .week{ margin-top:30px; }
+      .week-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; margin-top:14px; }
+      .week-day{ border-top:3px solid var(--caramel); padding:11px 2px 0; }
+      .week-day .when{ font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+      .week-day h4{ font-family:"Playfair Display",serif; margin:4px 0 5px; font-size:16.5px; color:var(--brown-deep); }
+      .week-day p{ margin:0; font-size:14px; color:var(--ink-soft); }
+      /* ---------- Kiểm tra & xử lý lỗi ---------- */
+      .trouble{ margin-top:30px; }
+      .check-cmds{ display:flex; flex-direction:column; gap:8px; margin:12px 0 18px; max-width:720px; }
+      .cmdrow{ display:flex; align-items:center; gap:8px; background:var(--code-bg); color:var(--code-ink); border-radius:8px; padding:7px 7px 7px 12px; }
+      .cmdrow code{ flex:1; min-width:0; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12.5px; overflow-wrap:anywhere; }
+      .cmdrow .cbtn{ flex:0 0 auto; border:none; background:var(--caramel); color:#fff; font-family:inherit; font-weight:700; font-size:12px; border-radius:6px; padding:7px 11px; cursor:pointer; min-height:2rem; }
+      .cmdrow .cbtn:hover{ filter:brightness(1.1); }
+      .cmdrow-wrap{ font-size:13px; color:var(--ink-soft); margin-bottom:2px; }
+      .trouble-item{ padding:13px 0; border-bottom:1px solid var(--line); max-width:820px; }
+      .trouble-item:last-child{ border-bottom:none; }
+      .trouble-item h4{ margin:0 0 4px; font-size:16px; color:var(--brown-deep); font-family:"Be Vietnam Pro",sans-serif; font-weight:700; }
+      .trouble-item p{ margin:0; font-size:14.5px; color:var(--ink-soft); }
+      .trouble-item .cmdrow{ margin-top:8px; max-width:720px; }
+      /* ---------- Hộp bài thử 5 phút ---------- */
+      .testbox{ background:var(--paper-2); border:1.5px solid var(--tan); border-radius:8px; padding:16px 18px; }
+      .testbox h3{ margin:0 0 5px; font-size:18px; color:var(--brown-deep); }
+      .testbox p{ margin:0 0 10px; font-size:13.5px; color:var(--ink-soft); }
+      .testprompt{ font-family:"Playfair Display","Be Vietnam Pro",serif; font-style:italic; font-size:14.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:11px 13px; margin-bottom:11px; }
+      @media (max-width:720px){
+        .progress-box{ margin-left:0; }
+        .qr-box{ flex-direction:column; align-items:flex-start; }
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
+    <div class="sheet">
       <header class="masthead">
-        <div class="mast-rule">Tài liệu tham khảo</div>
+        <div class="mast-issue">Ấn phẩm hướng dẫn · Tài liệu tham khảo</div>
         <h1>Bộ skill AI theo nghề nghiệp</h1>
-        <p class="lede">Chọn đúng nghề của bạn, cài 3 skill đáng dùng nhất trước, điền hồ sơ cá nhân một lần — rồi xuất file cho Claude Code hoặc Gemini để AI hiểu bạn và làm việc đúng ngành ngay từ đầu.</p>
+        <p class="tagline">“Chọn đúng nghề của bạn, cài 3 skill đáng dùng nhất trước, điền hồ sơ cá nhân một lần — rồi xuất file cho Claude Code hoặc Gemini để AI hiểu bạn và làm việc đúng ngành ngay từ đầu.”</p>
         <p class="mast-meta">Danh mục tổng hợp từ các repo chính thức và cộng đồng, <b>kiểm chứng ngày 2/12/2026</b> · Số sao là của cả repo chứa skill, lượt cài tính theo thống kê của thư mục skills.sh.</p>
-      </header>
+      </header></header>
 
       <section class="steps" aria-label="Cách dùng trang này">
         <div class="step"><div class="num">1</div><h3>Chọn tab nghề</h3><p>Mỗi nghề có bộ skill riêng đã chọn lọc, kèm nhãn miễn phí / trả phí, dễ / khó, đáng cài ngay hay để dành.</p></div>
@@ -182,9 +300,38 @@
         <div class="step"><div class="num">3</div><h3>Điền hồ sơ &amp; xuất file</h3><p>Cuối mỗi tab có biểu mẫu hồ sơ. Điền xong, tải file CLAUDE.md (cho Claude Code) hoặc GEMINI.md (cho Gemini) về dùng ngay.</p></div>
       </section>
 
+      <section class="toolbar" aria-label="Tìm kiếm skill và tiện ích">
+        <div class="search-box">
+          <label for="searchInput">Tìm skill theo tên hoặc nhu cầu</label>
+          <input type="search" id="searchInput" placeholder="Ví dụ: làm video, bán hàng, excel, tuyển dụng, đối chiếu…" autocomplete="off" />
+        </div>
+        <div class="tool-row">
+          <div class="chips" role="group" aria-label="Bộ lọc nhanh">
+            <button type="button" class="chip" data-filter="free" aria-pressed="false">Chỉ miễn phí</button>
+            <button type="button" class="chip" data-filter="easy" aria-pressed="false">Dễ cài</button>
+            <button type="button" class="chip" data-filter="top" aria-pressed="false">Đáng cài ngay</button>
+          </div>
+          <div class="progress-box"><span>Đã cài <b id="instCount">0</b>/<span id="instTotal">90</span> skill</span><span class="pbar"><span id="pfill"></span></span></div>
+          <div class="share-box">
+            <button type="button" class="btn" id="btnShareCopy">Chép link trang</button>
+            <button type="button" class="btn" id="btnShareQr" aria-expanded="false">Mã QR</button>
+          </div>
+        </div>
+        <div class="qr-box" id="qrBox" hidden>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYYAAAGGAQMAAABFTrSmAAAABlBMVEU+Jxj//fY2D69CAAACDElEQVR42u2cTW7EIAyFrc4BciSuPkfKASK5gH+pupld+/RYRMkQb/iw/QxkRD9sj9CCFrSgBS3+gcUj3q54HKvjLS+Vcb903nlbvV/yaaPF37KQNlXeV9Af88mmwAI/O9oE4eiCMF+evNFu0rO5d0fHU1GAo4vFvCeHCXn5vvk5mQP7eQT4SVrvlc93L5nj5nNdok1Mw23wwZz5HI550+3v3y7U7WjMe+m2/dzy+cigf7zC0YXJ5zOOS+i1SuDxmwd9MkfK53dU5SPSu/Wabt8zghoOUbebWu+Vuk+GuJA5kIYbWZcl5CjdVL2XzKE0XEl2Rxuh3iT7yEcyx2Gear2Vbnt7xdrtSZ3MkfzcVJrfdQ1X9flFP8fScNexv2pVeVuRk1qM4+gCrcm4i2eUN/mmuddG5oCxfUs1KaGeMl5K3JE5FHM/GFNqXWsxLqt3Mgeqz3ulfhyQyo31m8yhNJy2Y28e1uOuJ3Uyx/PzCOtyHUW6qzkyh9LtSbrvqpaGi9KNzJE0XChzPwXXzkz0qo3MofK5tIMxls9LzXmUp5/DrclERNeu5lrKp59jaTg5lNtP72atBhnb8zsWgyw9rJ93HF0Q5r700lfk2tb5fo/rcLDfsdSXiRqfM2RYp59DMo/WmUuuyJE5Xj73kxK+uXacjaKf4+r2oQf47vH0c8T6nP/PQAta0IIWCBbfcJz3Z19QrVMAAAAASUVORK5CYII=" alt="Mã QR mở trang Bộ skill AI theo nghề nghiệp" width="180" height="180" />
+          <div>
+            <p><b>Quét mã bằng điện thoại để mở trang này</b>, hoặc gửi link cho bạn bè:</p>
+            <p class="qr-link">https://grdino007-art.github.io/bo-skill-ai-theo-nghe-nghiep/</p>
+            <button type="button" class="btn primary" id="btnShareCopy2">Chép link trang</button>
+          </div>
+        </div>
+      </section>
+
       <nav class="tabbar" aria-label="Chọn nghề nghiệp">
         <div class="tabs" id="tabs" role="tablist"></div>
       </nav>
+
+      <div id="searchResults" hidden></div>
 
       <main id="panels"></main>
 
@@ -193,6 +340,8 @@
         <p><b>Lưu ý bản địa hoá:</b> nhiều skill viết theo bối cảnh Mỹ (chuẩn giáo dục, chuẩn kế toán GAAP, dữ liệu bất động sản MLS…). Khi dùng ở Việt Nam, hãy đối chiếu lại với quy định và thực tế trong nước, và luôn duyệt lại kết quả AI trước khi dùng thật.</p>
       </footer>
     </div>
+    </div>
+    <div id="termPop" hidden></div>
     <div id="toast" role="status" aria-live="polite"></div>
     <script>
     /* ============ Dữ liệu skill — kiểm chứng ngày 2/12/2026 theo báo cáo nghiên cứu ============ */
@@ -582,14 +731,16 @@
     function askPrompt(s){
       return "Hãy cài skill \""+s.name+"\" cho tôi theo hướng dẫn chính thức tại "+s.url+"\nLệnh cài tham khảo:\n"+s.cmd+"\nTrước khi cài, hãy mở đọc file SKILL.md của skill này và quét bảo mật bằng SkillSpector (lệnh: skillspector scan <đường dẫn hoặc link repo> --no-llm). Báo lại cho tôi kết quả quét và những quyền skill cần, tôi đồng ý rồi mới chạy lệnh cài.";
     }
-    function skillCard(s){
+    function skillCard(s, i, pid){
       var badges = '<span class="badge">'+esc(s.type)+'</span>'
         + '<span class="badge">Mức: '+LEVEL[s.level]+'</span>'
         + '<span class="badge '+(s.cost==="free"?"free":"paid")+'">'+COST[s.cost]+'</span>'
         + (s.flag==="top" ? '<span class="badge top">Đáng cài ngay</span>' : (s.flag==="later" ? '<span class="badge later">Để dành</span>' : ""));
-      var plain = PLAIN[s.name] ? '<p class="desc" style="font-style:italic;color:var(--ink-soft)"><b style="font-style:normal;color:var(--accent)">Nôm na dễ hiểu là:</b> '+esc(PLAIN[s.name])+'</p>' : "";
+      var plain = PLAIN[s.name] ? '<p class="nomna"><b>Nôm na dễ hiểu là:</b> '+esc(PLAIN[s.name])+'</p>' : "";
       var risk = s.risk ? '<div class="risk">'+esc(s.risk)+'</div>' : "";
-      return '<article class="card">'
+      var num = ('0'+(i+1)).slice(-2);
+      return '<article class="article">'
+        + '<div class="no">'+num+'</div>'
         + '<h3><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a></h3>'
         + '<div class="badges">'+badges+'</div>'
         + '<p class="desc">'+esc(s.desc)+'</p>' + plain
@@ -600,6 +751,7 @@
         + '<button type="button" class="btn primary" data-copy-cmd="'+esc(s.name)+'">Chép lệnh cài</button>'
         + '<button type="button" class="btn" data-copy-ask="'+esc(s.name)+'">Chép câu nhờ AI cài hộ</button>'
         + '<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(s.url)+'" target="_blank" rel="noopener">Mở trang gốc</a>'
+        + '<label class="inst"><input type="checkbox" data-inst="'+esc(pid)+'::'+esc(s.name)+'" /> Đã cài</label>'
         + '</div></article>';
     }
     function profileForm(p){
@@ -644,20 +796,114 @@
       + '<ol start="3"><li>Không dán mật khẩu, API key hay cookie đăng nhập vào skill lạ; chế độ <span style="font-family:monospace">--no-llm</span> quét tĩnh, không cần API key và không tốn phí.</li></ol>'
       + '<p>Quét tĩnh không bảo đảm an toàn tuyệt đối — với skill ít người dùng, hãy thử trên thư mục sao chép trước khi dùng với dữ liệu thật.</p></div>'
       + '</div>'
+      + weekHTML() + glossHTML() + troubleHTML()
       + profileForm(p);
     }
     function profPanel(p){
-      var h = '<div class="panel-head"><h2>'+esc(p.title)+'</h2><p>'+esc(p.intro)+'</p></div>';
-      if(p.note) h += '<div class="note-strip"><b>Đọc trước:</b> '+esc(p.note)+'</div>';
+      var side = "";
+      if(p.note) side += '<div class="note-strip"><b>Đọc trước:</b> '+esc(p.note)+'</div>';
       if(p.top3){
-        h += '<div class="top3"><h3>Top 3 đáng cài ngay</h3><ol>'
+        side += '<div class="top3"><h3>Top 3 đáng cài ngay</h3><ol>'
           + p.top3.map(function(t){ return "<li>"+esc(t)+"</li>"; }).join("")
           + '</ol><p class="later"><b>Để dành:</b> '+esc(p.later)+'</p>'
           + '<button type="button" class="btn on-dark" data-copy-bundle="'+p.id+'">Chép lệnh cài trọn bộ Top 3</button></div>';
       }
-      h += '<div class="grid">' + p.skills.map(skillCard).join("") + '</div>';
+      if(TESTP[p.id]) side += testBox(p);
+      var h = '<div class="panel-head"><h2>'+esc(p.title)+'</h2><p>'+esc(p.intro)+'</p></div>';
+      h += '<div class="mag-cols"><div class="mag-main">'
+        + p.skills.map(function(s,i){ return skillCard(s,i,p.id); }).join("")
+        + '</div><aside class="mag-side">'+side+'</aside></div>';
       h += profileForm(p);
       return h;
+    }
+        /* ===== Từ điển thuật ngữ ===== */
+    var GLOSS = {
+      "Skill":"Một bộ hướng dẫn đóng gói sẵn, dạy AI làm đúng một việc cụ thể — cài vào là AI biết làm việc đó ngay, khỏi dạy lại từ đầu.",
+      "Plugin":"Một gói gồm nhiều skill và công cụ gộp chung — cài một lần là có cả bộ, thay vì cài lẻ từng skill.",
+      "MCP":"Chuẩn kết nối để AI dùng được phần mềm và dữ liệu bên ngoài — nôm na là ổ cắm chung để AI “cắm” vào các công cụ khác.",
+      "API key":"Một mã bí mật giống chìa khoá, để phần mềm được phép dùng dịch vụ của bên khác. Tuyệt đối không chia sẻ cho người lạ.",
+      "Token":"Đơn vị tính độ dài văn bản khi AI đọc và viết — văn bản càng dài, càng tốn nhiều token.",
+      "CLAUDE.md":"File hồ sơ đặt trong thư mục làm việc để Claude tự đọc mỗi phiên, hiểu bạn là ai, làm nghề gì, thích làm việc kiểu nào.",
+      "GEMINI.md":"File hồ sơ tương tự CLAUDE.md nhưng dành cho Gemini — Gemini CLI và ứng dụng Gemini đọc file này.",
+      "Terminal":"Cửa sổ gõ lệnh bằng chữ (PowerShell / Command Prompt trên Windows, Terminal trên máy Mac) để ra lệnh trực tiếp cho máy tính.",
+      "Prompt":"Câu yêu cầu bạn gõ cho AI — nói càng rõ việc và kết quả mong muốn, AI làm càng đúng ý.",
+      "Repo":"Một thư mục dự án trên GitHub chứa code và file skill, để mọi người tải về dùng.",
+      "Agent":"AI được giao việc và tự làm nhiều bước liên tục cho tới khi xong, thay vì chỉ trả lời một câu rồi dừng.",
+      "PATH":"Danh sách thư mục mà hệ điều hành tra cứu khi bạn gõ một lệnh — thiếu PATH là máy báo “không nhận ra lệnh” dù đã cài rồi."
+    };
+    /* ===== Bài thử 5 phút theo nghề ===== */
+    var TESTP = {
+      core:"Đọc tài liệu tôi sắp gửi, tóm tắt 5 ý chính và liệt kê việc tôi cần làm tiếp theo, trình bày dạng gạch đầu dòng ngắn gọn.",
+      creator:"Tôi có một đoạn footage quay thô khoảng 3 phút giới thiệu sản phẩm. Hãy gợi ý cách cắt thành video 45 giây: hook 3 giây đầu, các đoạn nên giữ, chỗ chèn phụ đề và bảng giá.",
+      shop:"Viết mô tả sản phẩm cho món [tên sản phẩm], giá [giá bán], chất liệu [chất liệu], dùng để [công dụng]. Viết ngắn gọn, dễ hiểu, đúng sự thật, kèm 3 gạch đầu dòng lợi ích chính.",
+      marketing:"Kiểm tra nhanh trang bán hàng của tôi: chỉ ra 3 điểm yếu nhất về tiêu đề, lời kêu gọi hành động và độ tin cậy — mỗi điểm kèm một cách sửa cụ thể.",
+      dev:"Đọc đoạn code tôi sắp dán vào, giải thích nó làm gì bằng tiếng Việt dễ hiểu, chỉ ra 1 lỗi hoặc rủi ro tiềm ẩn và đề xuất cách sửa tối giản nhất.",
+      office:"Từ biên bản họp tôi sắp dán vào, hãy rút ra: quyết định đã chốt, danh sách việc cần làm kèm người phụ trách và hạn chót — trình bày dạng bảng.",
+      finance:"Từ file sao kê CSV tôi sắp gửi, hãy đối chiếu với sổ bán hàng, chỉ ra các khoản lệch và tổng hợp doanh thu theo từng ngày.",
+      teacher:"Soạn dàn ý bài giảng 45 phút cho bài [tên bài], lớp [lớp], chia hoạt động theo 3 mức học sinh: yếu, trung bình và khá giỏi.",
+      design:"Tôi sắp làm landing page cho [loại sản phẩm]. Hãy đề xuất 3 hướng phong cách thiết kế khác nhau, mỗi hướng ghi rõ bảng màu, font chữ và cảm giác tổng thể.",
+      realestate:"Viết tin đăng bán căn hộ 2 phòng ngủ, 68m², khu Đông TP.HCM, giá 2,8 tỷ: tiêu đề cuốn hút, mô tả đúng sự thật, không bịa tiện ích hay pháp lý.",
+      fnb:"Từ doanh thu và giá vốn từng món trong tuần này, hãy chỉ ra 3 món lời nhất và 2 món nên xem lại giá bán hoặc cách trình bày trong menu.",
+      beauty:"Viết 5 caption Facebook cho spa giới thiệu liệu trình chăm sóc da 60 phút giá 399.000đ, giọng nhẹ nhàng tư vấn, không cam kết trị dứt điểm.",
+      hr:"Từ mô tả công việc tôi sắp gửi, hãy soạn 8 câu hỏi phỏng vấn có cấu trúc kèm thang điểm chấm cho vị trí này."
+    };
+    function testBox(p){
+      return '<div class="testbox"><h3>Bài thử 5 phút</h3>'
+        + '<p>Cài xong Top 3, chép câu này dán vào AI để thử ngay tay nghề của skill vừa cài:</p>'
+        + '<div class="testprompt">“'+esc(TESTP[p.id])+'”</div>'
+        + '<button type="button" class="btn primary" data-copy-text="'+esc(TESTP[p.id])+'">Chép câu thử</button></div>';
+    }
+    function glossHTML(){
+      var chips = Object.keys(GLOSS).map(function(k){
+        return '<button type="button" class="gchip term" data-term="'+esc(k)+'">'+esc(k)+'</button>';
+      }).join("");
+      return '<section class="gloss"><h3>Từ điển nhanh cho người mới</h3>'
+        + '<p>Gặp chữ lạ trong trang này — như skill, plugin, MCP, API key — cứ bấm vào từ có gạch chấm cam (hoặc bấm thẳng các nút dưới đây) là hiện giải thích một câu đời thường.</p>'
+        + '<div class="gchips">'+chips+'</div></section>';
+    }
+    function weekHTML(){
+      var days = [
+        ["Ngày 1","Cài công cụ","Cài Claude Code hoặc Gemini CLI, mở lên gõ một câu chào bất kỳ — chạy được, trả lời được là đạt."],
+        ["Ngày 2","Điền hồ sơ","Mở tab nghề của bạn, điền biểu mẫu hồ sơ (hoặc bấm Điền mẫu rồi sửa), xuất file CLAUDE.md / GEMINI.md và đặt đúng chỗ."],
+        ["Ngày 3","Cài skill lõi đầu tiên","Cài find-skills ở tab Bộ lõi dùng chung, và quét thử một skill bằng SkillSpector để quen tay an toàn."],
+        ["Ngày 4","Cài Top 3 của nghề bạn","Chép lệnh cài trọn bộ Top 3 trong tab nghề, cài xong làm ngay bài thử 5 phút ở cột bên phải tab đó."],
+        ["Ngày 5","Giao một việc thật nhỏ","Tóm tắt một tài liệu, viết lại một đoạn văn, lên dàn ý một bài đăng — góp ý cho AI sửa đến khi đúng ý bạn."],
+        ["Ngày 6","Học cách kiểm tra","Gõ /skills để xem AI đã nhận skill nào, đọc lại file hồ sơ và bổ sung những điều AI hay làm sai ý bạn."],
+        ["Ngày 7","Tổng kết tuần đầu","Ghi lại 3 việc AI đã giúp bạn nhanh hơn, rồi chọn thêm 1 skill ở mục “Để dành” của nghề mình để cài tiếp."]
+      ];
+      var items = days.map(function(d){
+        return '<div class="week-day"><div class="when">'+d[0]+'</div><h4>'+d[1]+'</h4><p>'+d[2]+'</p></div>';
+      }).join("");
+      return '<section class="week"><h3>Lộ trình 7 ngày đầu cho người mới</h3>'
+        + '<p>Mỗi ngày một việc nhỏ, làm xong là tích luỹ được một chút. Đừng cố cài hết mọi thứ trong ngày đầu — đi hết 7 ngày này là bạn đã hơn hẳn người mới bắt đầu.</p>'
+        + '<div class="week-grid">'+items+'</div></section>';
+    }
+    function cmdRow(label, cmd){
+      return '<div class="cmdrow-wrap">'+esc(label)+'</div>'
+        + '<div class="cmdrow"><code>'+esc(cmd)+'</code><button type="button" class="cbtn" data-copy-text="'+esc(cmd)+'">Chép</button></div>';
+    }
+    function troubleHTML(){
+      return '<section class="trouble"><h3>Cài xong chưa thấy skill? Kiểm tra &amp; xử lý lỗi thường gặp</h3>'
+      + '<p>Ba lệnh kiểm tra nhanh — chép dán vào đúng chỗ ghi chú bên trên mỗi lệnh:</p>'
+      + '<div class="check-cmds">'
+      + cmdRow('Trong khung chat của Claude Code, gõ:', '/skills')
+      + cmdRow('Trong khung chat của Gemini CLI, gõ:', '/skills list')
+      + cmdRow('Trong terminal — xem thư mục skill trên Windows:', 'dir %USERPROFILE%\\.claude\\skills')
+      + cmdRow('Trong terminal — xem thư mục skill trên Mac / Linux:', 'ls ~/.claude/skills')
+      + '</div>'
+      + '<div class="trouble-item"><h4>1. Gõ lệnh báo “is not recognized” (Windows) hoặc “command not found” (Mac)</h4>'
+      + '<p>Thường là máy chưa có chương trình đó, hoặc đã cài nhưng thiếu PATH. Cách sửa: đóng hẳn terminal rồi mở lại; vẫn lỗi thì cài lại Python / Node và nhớ tick ô “Add to PATH” khi cài Python. Kiểm tra máy đã có chưa bằng hai lệnh:</p>'
+      + '<div class="cmdrow"><code>python --version</code><button type="button" class="cbtn" data-copy-text="python --version">Chép</button></div>'
+      + '<div class="cmdrow" style="margin-top:8px"><code>node --version</code><button type="button" class="cbtn" data-copy-text="node --version">Chép</button></div></div>'
+      + '<div class="trouble-item"><h4>2. Máy chưa có Python hoặc Node</h4>'
+      + '<p>Tải Python tại python.org (khi cài nhớ tick “Add python.exe to PATH”), tải Node bản LTS tại nodejs.org. Cài xong phải mở terminal mới thì máy mới nhận lệnh.</p></div>'
+      + '<div class="trouble-item"><h4>3. Cài xong mà Claude / Gemini không thấy skill</h4>'
+      + '<p>Thoát hẳn chương trình rồi mở lại — skill chỉ được nạp lúc khởi động. Nếu vẫn không thấy, kiểm tra file SKILL.md có nằm đúng thư mục chưa: ~/.claude/skills/&lt;tên skill&gt;/SKILL.md (trên Windows là C:\\Users\\&lt;tên của bạn&gt;\\.claude\\skills\\&lt;tên skill&gt;\\SKILL.md).</p></div>'
+      + '<div class="trouble-item"><h4>4. Muốn xem mình đã cài những skill nào</h4>'
+      + '<p>Trong Claude Code gõ /skills, trong Gemini CLI gõ /skills list — hoặc mở thẳng thư mục skills bằng hai lệnh kiểm tra ở trên đầu mục này.</p></div>'
+      + '<div class="trouble-item"><h4>5. Lệnh npx báo lỗi lạ trên Windows</h4>'
+      + '<p>Thử mở Command Prompt (cmd) thay cho PowerShell rồi chạy lại lệnh — phần lớn lỗi “execution policy” với file .ps1 sẽ hết. Vẫn lỗi thì xoá thư mục cache của npm tại %LocalAppData%\\npm-cache rồi thử lại.</p></div>'
+      + '</section>';
     }
     /* Dựng tab + panel */
     var tabsEl = document.getElementById("tabs");
@@ -768,5 +1014,206 @@
       else if(act==="paste") copyText(buildPaste(p, v), "Đã chép bản hồ sơ — dán vào mục hướng dẫn của Gemini");
     }
     </script>
-  </body>
+  
+  <script>
+  (function(){
+    var PAGE_URL = "https://grdino007-art.github.io/bo-skill-ai-theo-nghe-nghiep/";
+    var LS_KEY = "boSkill.installed.v1";
+    /* ---------- Đã cài: localStorage + tiến độ ---------- */
+    var INSTALLED = {};
+    try{ (JSON.parse(localStorage.getItem(LS_KEY) || "[]")).forEach(function(k){ INSTALLED[k]=1; }); }catch(e){}
+    var TOTAL = 0;
+    PROFS.forEach(function(p){ if(p.skills) TOTAL += p.skills.length; });
+    var instTotalEl = document.getElementById("instTotal");
+    if(instTotalEl) instTotalEl.textContent = TOTAL;
+    function saveInstalled(){
+      try{ localStorage.setItem(LS_KEY, JSON.stringify(Object.keys(INSTALLED))); }catch(e){}
+    }
+    function syncInstalled(){
+      var n = 0;
+      document.querySelectorAll("[data-inst]").forEach(function(cb){
+        var on = !!INSTALLED[cb.getAttribute("data-inst")];
+        cb.checked = on;
+        var lab = cb.closest(".inst"); if(lab) lab.classList.toggle("on", on);
+        var art = cb.closest(".article"); if(art) art.classList.toggle("done", on);
+      });
+      Object.keys(INSTALLED).forEach(function(k){ n++; });
+      var c = document.getElementById("instCount"); if(c) c.textContent = n;
+      var f = document.getElementById("pfill"); if(f) f.style.width = (TOTAL ? Math.round(n*100/TOTAL) : 0) + "%";
+    }
+    document.addEventListener("change", function(ev){
+      var cb = ev.target.closest ? ev.target.closest("[data-inst]") : null;
+      if(!cb) return;
+      var key = cb.getAttribute("data-inst");
+      if(cb.checked) INSTALLED[key]=1; else delete INSTALLED[key];
+      saveInstalled(); syncInstalled();
+      toast(cb.checked ? "Đã đánh dấu đã cài — trang sẽ nhớ cho lần mở sau" : "Đã bỏ đánh dấu đã cài");
+    });
+    /* ---------- Tìm kiếm + bộ lọc trên mọi tab nghề ---------- */
+    function norm(s){
+      return String(s==null?"":s).toLowerCase().normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"d");
+    }
+    var filters = { free:false, easy:false, top:false };
+    var searchInput = document.getElementById("searchInput");
+    var resultsEl = document.getElementById("searchResults");
+    var panelsEl2 = document.getElementById("panels");
+    function searchActive(){
+      return (searchInput && searchInput.value.trim() !== "") || filters.free || filters.easy || filters.top;
+    }
+    function matchSkill(p, s, q){
+      if(filters.free && s.cost !== "free") return false;
+      if(filters.easy && s.level !== "de") return false;
+      if(filters.top && s.flag !== "top") return false;
+      if(q){
+        var hay = norm(s.name + " " + s.type + " " + s.desc + " " + (PLAIN[s.name]||"") + " " + p.label + " " + p.title);
+        var toks = norm(q).split(/\s+/).filter(Boolean);
+        for(var i=0;i<toks.length;i++){ if(hay.indexOf(toks[i]) === -1) return false; }
+      }
+      return true;
+    }
+    function renderSearch(){
+      if(!searchActive()){
+        resultsEl.hidden = true; resultsEl.innerHTML = "";
+        panelsEl2.style.display = "";
+        return;
+      }
+      var q = searchInput.value.trim();
+      var total = 0, html = "";
+      PROFS.forEach(function(p){
+        if(!p.skills) return;
+        var items = "";
+        p.skills.forEach(function(s, i){
+          if(matchSkill(p, s, q)){ items += skillCard(s, i, p.id); total++; }
+        });
+        if(items){
+          html += '<div class="res-group"><div class="res-group-head"><h3>'+esc(p.title)+'</h3>'
+            + '<button type="button" class="btn" data-goto="'+p.id+'">Mở tab nghề này</button></div>'
+            + items + '</div>';
+        }
+      });
+      resultsEl.innerHTML = '<div class="results-head"><h2>Kết quả tìm kiếm</h2>'
+        + '<p>Tìm thấy <b>'+total+'</b> skill khớp'+(q ? ' với “'+esc(q)+'”' : '')+' trên tất cả các nghề.</p>'
+        + '<button type="button" class="btn" id="btnClearSearch">Xoá tìm kiếm</button></div>'
+        + (total ? html : '<p class="res-empty">Không thấy skill nào khớp. Thử bỏ bớt bộ lọc, hoặc gõ từ ngắn hơn — ví dụ “video”, “excel”, “bán hàng”.</p>');
+      resultsEl.hidden = false;
+      panelsEl2.style.display = "none";
+      syncInstalled();
+    }
+    function clearSearch(){
+      if(searchInput) searchInput.value = "";
+      filters.free = filters.easy = filters.top = false;
+      document.querySelectorAll("[data-filter]").forEach(function(ch){
+        ch.setAttribute("aria-pressed","false");
+      });
+      renderSearch();
+    }
+    if(searchInput) searchInput.addEventListener("input", renderSearch);
+    document.querySelectorAll("[data-filter]").forEach(function(ch){
+      ch.addEventListener("click", function(){
+        var f = ch.getAttribute("data-filter");
+        filters[f] = !filters[f];
+        ch.setAttribute("aria-pressed", filters[f] ? "true" : "false");
+        renderSearch();
+      });
+    });
+    document.querySelectorAll(".tab-btn").forEach(function(b){
+      b.addEventListener("click", function(){ if(searchActive()) clearSearch(); });
+    });
+    /* ---------- Chia sẻ: chép link + QR ---------- */
+    function doCopyLink(){ copyText(PAGE_URL, "Đã chép link trang — dán gửi cho bạn bè được rồi"); }
+    var bc = document.getElementById("btnShareCopy"); if(bc) bc.addEventListener("click", doCopyLink);
+    var bc2 = document.getElementById("btnShareCopy2"); if(bc2) bc2.addEventListener("click", doCopyLink);
+    var bq = document.getElementById("btnShareQr");
+    if(bq) bq.addEventListener("click", function(){
+      var box = document.getElementById("qrBox");
+      var open = box.hidden;
+      box.hidden = !open;
+      bq.setAttribute("aria-expanded", open ? "true" : "false");
+      bq.textContent = open ? "Ẩn mã QR" : "Mã QR";
+    });
+    /* ---------- Sự kiện dùng chung: chép text / mở tab / đóng tìm kiếm ---------- */
+    document.addEventListener("click", function(ev){
+      var t = ev.target.closest ? ev.target.closest("[data-copy-text],[data-goto],#btnClearSearch") : null;
+      if(!t) return;
+      if(t.id === "btnClearSearch"){ clearSearch(); return; }
+      if(t.hasAttribute("data-goto")){
+        var id = t.getAttribute("data-goto");
+        clearSearch(); activate(id);
+        return;
+      }
+      if(t.hasAttribute("data-copy-text")){
+        copyText(t.getAttribute("data-copy-text"), "Đã chép — dán vào AI hoặc terminal để dùng");
+      }
+    });
+    /* ---------- Từ điển: hộp giải thích + tự đánh dấu thuật ngữ ---------- */
+    var termPop = document.getElementById("termPop");
+    var KEYMAP = { "claude.md":"CLAUDE.md", "gemini.md":"GEMINI.md", "api key":"API key", "mcp":"MCP",
+      "plugin":"Plugin", "token":"Token", "terminal":"Terminal", "prompt":"Prompt", "repo":"Repo",
+      "agent":"Agent", "path":"PATH", "skill":"Skill" };
+    function showTerm(key, anchor){
+      if(!GLOSS[key]) return;
+      termPop.innerHTML = '<button type="button" class="tp-close" aria-label="Đóng">×</button><b>'+esc(key)+'</b>'+esc(GLOSS[key]);
+      termPop.hidden = false;
+      var r = anchor.getBoundingClientRect();
+      var w = Math.min(300, window.innerWidth - 20);
+      termPop.style.width = w + "px";
+      var left = Math.max(10, Math.min(r.left, window.innerWidth - w - 10));
+      termPop.style.left = left + "px";
+      var h = termPop.offsetHeight || 110;
+      var top = (r.bottom + h + 12 <= window.innerHeight) ? (r.bottom + 8) : Math.max(10, r.top - h - 8);
+      termPop.style.top = top + "px";
+    }
+    function hideTerm(){ termPop.hidden = true; }
+    document.addEventListener("click", function(ev){
+      var t = ev.target.closest ? ev.target.closest(".term") : null;
+      if(t){ showTerm(t.getAttribute("data-term"), t); return; }
+      if(termPop.hidden) return;
+      if(ev.target.closest && ev.target.closest("#termPop")){
+        if(ev.target.closest(".tp-close")) hideTerm();
+        return;
+      }
+      hideTerm();
+    });
+    document.addEventListener("keydown", function(ev){ if(ev.key === "Escape") hideTerm(); });
+    var TERM_RE = /(CLAUDE\.md|GEMINI\.md|API key|MCP|plugin|token|terminal|prompt|repo|agent|PATH|skill)/gi;
+    function highlightTerms(root){
+      if(!root) return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function(node){
+          if(!node.nodeValue || !/[A-Za-z]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          var el = node.parentElement;
+          if(!el || el.closest("a,button,code,.cmd,.cmdrow,h1,h2,h3,h4,.no,.cmd-label")) return NodeFilter.FILTER_REJECT;
+          TERM_RE.lastIndex = 0;
+          return TERM_RE.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      var nodes = [];
+      while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(node){
+        var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+        TERM_RE.lastIndex = 0;
+        while((m = TERM_RE.exec(text)) !== null){
+          var before = text.slice(0, m.index), after = text.slice(m.index + m[0].length);
+          if(/[\wÀ-ỹ]/.test(before.slice(-1)) || /[\wÀ-ỹ]/.test(after.charAt(0))) continue;
+          var key = KEYMAP[m[0].toLowerCase()];
+          if(!key) continue;
+          frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.className = "term"; btn.setAttribute("data-term", key);
+          btn.textContent = m[0];
+          frag.appendChild(btn);
+          last = m.index + m[0].length;
+        }
+        if(last > 0){
+          frag.appendChild(document.createTextNode(text.slice(last)));
+          node.parentNode.replaceChild(frag, node);
+        }
+      });
+    }
+    document.querySelectorAll(".panel-head p, #panel-start .phase p, #panel-start .box p, #panel-start .box li, #panel-start .week-day p, #panel-start .trouble-item p, #panel-start .gloss > p, #panel-start .profile > p").forEach(highlightTerms);
+    syncInstalled();
+  })();
+  </script>
+</body>
 </html>
