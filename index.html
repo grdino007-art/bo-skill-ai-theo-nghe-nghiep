@@ -67,6 +67,29 @@
       .tab-btn:hover{ background:var(--paper-2); border-color:var(--tan); }
       .tab-btn[aria-selected="true"]{ background:var(--brown); border-color:var(--brown); color:var(--paper); }
       @media (prefers-color-scheme: dark){ .tab-btn[aria-selected="true"]{ color:#2c2013; } }
+      /* ---------- Menu xổ danh sách nghề ---------- */
+      .prof-menu{ position:relative; }
+      .prof-toggle .caret{ font-size:11px; margin-left:3px; }
+      .prof-list{
+        display:none; position:absolute; top:calc(100% + 7px); left:50%; transform:translateX(-50%);
+        width:272px; max-width:88vw; max-height:62vh; overflow-y:auto; z-index:40;
+        background:var(--paper); border:1.5px solid var(--brown); border-radius:8px;
+        padding:6px; box-shadow:0 18px 34px -16px rgba(62,39,24,.45);
+        flex-direction:column; gap:2px;
+      }
+      @media (prefers-color-scheme: dark){ .prof-list{ box-shadow:0 18px 34px -16px rgba(0,0,0,.85); } }
+      .prof-list.open{ display:flex; }
+      .prof-item{ text-align:left; width:100%; border-color:transparent; }
+      .prof-item:hover{ border-color:var(--tan); }
+      .prof-item[aria-selected="true"]{ background:var(--brown); border-color:var(--brown); color:var(--paper); }
+      @media (prefers-color-scheme: dark){ .prof-item[aria-selected="true"]{ color:#2c2013; } }
+      /* ---------- Trang chủ: lối vào chính ---------- */
+      .home-entries{ margin-top:30px; border-top:4px double var(--brown); padding-top:22px; }
+      .home-entries h3{ font-size:22px; color:var(--brown-deep); margin:0 0 12px; }
+      .entry-row{ display:flex; flex-wrap:wrap; gap:9px; }
+      .entry-row .btn{ font-size:14.5px; padding:10px 16px; }
+      .home-entries .hint{ font-size:13.5px; color:var(--ink-soft); margin:12px 0 0; }
+      #panel-home .qr-box{ margin-top:28px; }
       .tab-btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
       /* ---------- Panels ---------- */
       .panel{ display:none; }
@@ -311,6 +334,9 @@
       .fulllink .qr-link{ color:var(--box-head); margin-bottom:14px; }
       @media (max-width:720px){
         .defs{ grid-template-columns:1fr; }
+        .prof-menu{ flex:1 1 100%; }
+        .prof-toggle{ width:100%; }
+        .prof-list{ position:static; transform:none; width:100%; max-width:none; max-height:none; box-shadow:none; margin-top:6px; }
         .cmp-row{ grid-template-columns:1fr; }
         .cmp-row .cl, .cmp-row .gm{ border-left:none; border-top:1px dashed var(--line-soft); }
         .cmp-row .cl::before{ content:"Claude — "; font-weight:700; color:var(--brown); }
@@ -327,13 +353,7 @@
         <h1>Bộ skill AI theo nghề nghiệp</h1>
         <p class="tagline">“Chọn đúng nghề của bạn, cài 3 skill đáng dùng nhất trước, điền hồ sơ cá nhân một lần — rồi xuất file cho Claude Code hoặc Gemini để AI hiểu bạn và làm việc đúng ngành ngay từ đầu.”</p>
         <p class="mast-meta">Danh mục tổng hợp từ các repo chính thức và cộng đồng, <b>kiểm chứng ngày 2/12/2026</b> · Số sao là của cả repo chứa skill, lượt cài tính theo thống kê của thư mục skills.sh.</p>
-      </header></header>
-
-      <section class="steps" aria-label="Cách dùng trang này">
-        <div class="step"><div class="num">1</div><h3>Hiểu nền trước</h3><p>Tab <b>Hiểu Đúng Về AI</b> giải thích gọn Claude, Gemini, skill là gì và “huấn luyện AI” thật ra là gì — đọc vài phút để khỏi hiểu sai ngay từ đầu.</p></div>
-        <div class="step"><div class="num">2</div><h3>Làm theo lộ trình</h3><p>Tab <b>Bắt đầu từ số 0</b> có lộ trình 15 phút và 7 ngày đầu, từ điển thuật ngữ, cách cài chuẩn và mục xử lý lỗi — cứ đi theo từng chặng.</p></div>
-        <div class="step"><div class="num">3</div><h3>Chọn nghề, cài &amp; điền hồ sơ</h3><p>Mở tab nghề của bạn, chép lệnh cài Top 3, điền biểu mẫu hồ sơ ở cuối tab để xuất file CLAUDE.md / GEMINI.md, rồi làm bài thử 5 phút kèm theo.</p></div>
-      </section>
+      </header>
 
       <section class="toolbar" aria-label="Tìm kiếm skill và tiện ích">
         <div class="search-box">
@@ -349,26 +369,52 @@
           <div class="progress-box"><span>Đã cài <b id="instCount">0</b>/<span id="instTotal">90</span> skill</span><span class="pbar"><span id="pfill"></span></span></div>
           <div class="share-box">
             <button type="button" class="btn" id="btnShareCopy">Chép link trang</button>
-            <button type="button" class="btn" id="btnShareQr" aria-expanded="false">Mã QR</button>
-          </div>
-        </div>
-        <div class="qr-box" id="qrBox" hidden>
-          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYYAAAGGAQMAAABFTrSmAAAABlBMVEU+Jxj//fY2D69CAAACDElEQVR42u2cTW7EIAyFrc4BciSuPkfKASK5gH+pupld+/RYRMkQb/iw/QxkRD9sj9CCFrSgBS3+gcUj3q54HKvjLS+Vcb903nlbvV/yaaPF37KQNlXeV9Af88mmwAI/O9oE4eiCMF+evNFu0rO5d0fHU1GAo4vFvCeHCXn5vvk5mQP7eQT4SVrvlc93L5nj5nNdok1Mw23wwZz5HI550+3v3y7U7WjMe+m2/dzy+cigf7zC0YXJ5zOOS+i1SuDxmwd9MkfK53dU5SPSu/Wabt8zghoOUbebWu+Vuk+GuJA5kIYbWZcl5CjdVL2XzKE0XEl2Rxuh3iT7yEcyx2Gear2Vbnt7xdrtSZ3MkfzcVJrfdQ1X9flFP8fScNexv2pVeVuRk1qM4+gCrcm4i2eUN/mmuddG5oCxfUs1KaGeMl5K3JE5FHM/GFNqXWsxLqt3Mgeqz3ulfhyQyo31m8yhNJy2Y28e1uOuJ3Uyx/PzCOtyHUW6qzkyh9LtSbrvqpaGi9KNzJE0XChzPwXXzkz0qo3MofK5tIMxls9LzXmUp5/DrclERNeu5lrKp59jaTg5lNtP72atBhnb8zsWgyw9rJ93HF0Q5r700lfk2tb5fo/rcLDfsdSXiRqfM2RYp59DMo/WmUuuyJE5Xj73kxK+uXacjaKf4+r2oQf47vH0c8T6nP/PQAta0IIWCBbfcJz3Z19QrVMAAAAASUVORK5CYII=" alt="Mã QR mở trang Bộ skill AI theo nghề nghiệp" width="180" height="180" />
-          <div>
-            <p><b>Quét mã bằng điện thoại để mở trang này</b>, hoặc gửi link cho bạn bè:</p>
-            <p class="qr-link">https://grdino007-art.github.io/bo-skill-ai-theo-nghe-nghiep/</p>
-            <button type="button" class="btn primary" id="btnShareCopy2">Chép link trang</button>
           </div>
         </div>
       </section>
 
-      <nav class="tabbar" aria-label="Chọn nghề nghiệp">
+      <nav class="tabbar" aria-label="Điều hướng chính">
         <div class="tabs" id="tabs" role="tablist"></div>
       </nav>
 
       <div id="searchResults" hidden></div>
 
-      <main id="panels"></main>
+      <main id="panels">
+      <section class="panel" id="panel-home" role="tabpanel" aria-label="Giới thiệu về trang này">
+        <div class="panel-head">
+          <h2>Cẩm nang chọn skill AI theo đúng nghề của bạn</h2>
+          <p>Trang này gom <b>90 skill AI đã kiểm chứng</b> — đang thịnh hành hoặc mới ra nhưng được cộng đồng đánh giá cao — chia theo <b>13 ngành nghề</b>, kèm phần hiểu nền về AI và biểu mẫu hồ sơ cá nhân. Bạn không cần biết code: mỗi skill đều có mô tả dễ hiểu, nút chép lệnh cài một chạm và câu lệnh nhờ AI tự cài hộ.</p>
+        </div>
+        <div class="roadmap">
+          <div class="phase"><div class="when">Phần 1 · Hiểu nền</div><h3>Hiểu Đúng Về AI</h3><p>Claude và Gemini khác nhau ra sao, skill là gì, “huấn luyện AI” thật ra là gì — đọc vài phút để khỏi hiểu sai ngay từ đầu.</p></div>
+          <div class="phase"><div class="when">Phần 2 · Theo nghề</div><h3>90 skill cho 13 ngành nghề</h3><p>Mỗi nghề một bộ skill riêng: Top 3 đáng cài ngay có lệnh cài trọn bộ; từng skill ghi rõ làm được gì, miễn phí hay trả phí, dễ hay khó, kèm dòng “nôm na dễ hiểu là…”.</p></div>
+          <div class="phase"><div class="when">Phần 3 · Hồ sơ của bạn</div><h3>Điền một lần, AI hiểu bạn</h3><p>Cuối mỗi nghề là biểu mẫu hồ sơ: điền xong xuất file CLAUDE.md cho Claude Code hoặc bản dành cho Gemini, để AI làm việc đúng ngành và đúng ý bạn ngay từ đầu.</p></div>
+          <div class="phase"><div class="when">Kèm theo</div><h3>Tiện ích cho người mới</h3><p>Tìm kiếm và lọc skill, ô đánh dấu đã cài có thanh tiến độ, từ điển thuật ngữ bấm là hiểu, mục kiểm tra sau khi cài và xử lý lỗi thường gặp, bài thử 5 phút từng nghề và lộ trình 7 ngày đầu.</p></div>
+        </div>
+        <section class="steps" aria-label="Cách dùng trang này">
+          <div class="step"><div class="num">1</div><h3>Hiểu nền trước</h3><p>Mục <b>Hiểu Đúng Về AI</b> giải thích gọn Claude, Gemini, skill là gì và “huấn luyện AI” thật ra là gì — đọc vài phút để khỏi hiểu sai ngay từ đầu.</p></div>
+          <div class="step"><div class="num">2</div><h3>Làm theo lộ trình</h3><p>Mục <b>Bắt đầu từ số 0</b> có lộ trình 15 phút và 7 ngày đầu, từ điển thuật ngữ, cách cài chuẩn và mục xử lý lỗi — cứ đi theo từng chặng.</p></div>
+          <div class="step"><div class="num">3</div><h3>Chọn nghề, cài &amp; điền hồ sơ</h3><p>Bấm mục <b>Chọn nghề của bạn</b> ở thanh menu, mở nghề của mình, chép lệnh cài Top 3, điền biểu mẫu hồ sơ ở cuối trang nghề để xuất file CLAUDE.md / GEMINI.md, rồi làm bài thử 5 phút kèm theo.</p></div>
+        </section>
+        <div class="home-entries">
+          <h3>Bắt đầu từ đâu?</h3>
+          <div class="entry-row">
+            <button type="button" class="btn primary" data-goto="start">Bắt đầu từ số 0 — lộ trình 15 phút</button>
+            <button type="button" class="btn" data-goto="guide">Hiểu Đúng Về AI</button>
+            <button type="button" class="btn" data-open-profs>Chọn nghề của bạn ▾</button>
+          </div>
+          <p class="hint">Chưa biết mình cần gì? Cứ đi theo thứ tự: hiểu nền → lộ trình người mới → chọn nghề. Danh sách 13 ngành nghề nằm trong mục “Chọn nghề của bạn” ở thanh menu phía trên.</p>
+        </div>
+        <div class="qr-box" id="qrBox">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYYAAAGGAQMAAABFTrSmAAAABlBMVEU+Jxj//fY2D69CAAACDElEQVR42u2cTW7EIAyFrc4BciSuPkfKASK5gH+pupld+/RYRMkQb/iw/QxkRD9sj9CCFrSgBS3+gcUj3q54HKvjLS+Vcb903nlbvV/yaaPF37KQNlXeV9Af88mmwAI/O9oE4eiCMF+evNFu0rO5d0fHU1GAo4vFvCeHCXn5vvk5mQP7eQT4SVrvlc93L5nj5nNdok1Mw23wwZz5HI550+3v3y7U7WjMe+m2/dzy+cigf7zC0YXJ5zOOS+i1SuDxmwd9MkfK53dU5SPSu/Wabt8zghoOUbebWu+Vuk+GuJA5kIYbWZcl5CjdVL2XzKE0XEl2Rxuh3iT7yEcyx2Gear2Vbnt7xdrtSZ3MkfzcVJrfdQ1X9flFP8fScNexv2pVeVuRk1qM4+gCrcm4i2eUN/mmuddG5oCxfUs1KaGeMl5K3JE5FHM/GFNqXWsxLqt3Mgeqz3ulfhyQyo31m8yhNJy2Y28e1uOuJ3Uyx/PzCOtyHUW6qzkyh9LtSbrvqpaGi9KNzJE0XChzPwXXzkz0qo3MofK5tIMxls9LzXmUp5/DrclERNeu5lrKp59jaTg5lNtP72atBhnb8zsWgyw9rJ93HF0Q5r700lfk2tb5fo/rcLDfsdSXiRqfM2RYp59DMo/WmUuuyJE5Xj73kxK+uXacjaKf4+r2oQf47vH0c8T6nP/PQAta0IIWCBbfcJz3Z19QrVMAAAAASUVORK5CYII=" alt="Mã QR mở trang Bộ skill AI theo nghề nghiệp" width="180" height="180" />
+          <div>
+            <p><b>Chia sẻ trang này cho bạn bè</b> — quét mã QR bằng điện thoại để mở trang, hoặc chép link gửi qua Zalo / Messenger:</p>
+            <p class="qr-link">https://grdino007-art.github.io/bo-skill-ai-theo-nghe-nghiep/</p>
+            <button type="button" class="btn primary" id="btnShareCopy2">Chép link trang</button>
+          </div>
+        </div>
+      </section>
+      </main>
 
       <footer>
         <p><b>Nguồn dữ liệu:</b> tài liệu chính thức tại <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">code.claude.com/docs</a> và <a href="https://geminicli.com/docs/cli/skills/" target="_blank" rel="noopener">geminicli.com/docs</a>; các repo GitHub được dẫn link trong từng thẻ skill; bảng lượt cài của <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a>. Số liệu đọc ngày 2/12/2026 — lượt cài là thống kê của lệnh <i>npx skills</i>, không phải điểm chất lượng tuyệt đối.</p>
@@ -392,14 +438,17 @@
     {
       id:"start", label:"Bắt đầu từ số 0", title:"Bắt đầu từ số 0 — lộ trình 15 phút",
       intro:"Chưa từng dùng AI dạng agent? Đi đúng 4 chặng dưới đây là xong phần nền: có công cụ, có hồ sơ, có 3 skill lõi và làm được việc thật đầu tiên. Xong chặng này, quay lại tab nghề của bạn để cài tiếp skill chuyên ngành.",
-      start:true
+      start:true,
+      profile:{
+        ex:{name:"Nguyễn Văn An", role:"Nhân viên kinh doanh", workplace:"Công ty thương mại, đội 6 người", daily:"Trả lời email khách, làm báo giá, tổng hợp số liệu tuần vào Excel, viết báo cáo ngắn cho sếp.", audience:"Khách hàng doanh nghiệp nhỏ và quản lý trực tiếp", tools:"Gmail, Excel, Zalo, Google Drive", tone:"Ngắn gọn, lịch sự, tiếng Việt tự nhiên; số liệu phải có nguồn trong file em gửi, không tự bịa.", forbidden:"Không tự gửi email cho khách khi chưa được duyệt; không tự sửa số liệu gốc.", notes:"Thường làm việc buổi tối; thích câu trả lời có gạch đầu dòng và kết luận ở đầu."}
+      }
     },
     {
       id:"core", label:"Bộ lõi dùng chung", title:"Bộ lõi dùng chung cho mọi nghề",
       intro:"Đây là nền móng ai cũng nên có, bất kể làm nghề gì: một skill giúp tìm skill, bộ xử lý tài liệu Word/PDF/Excel chính thức của Anthropic, và một skill giúp AI hỏi lại cho rõ việc trước khi làm.",
       top3:["find-skills","document-skills (docx · pdf · xlsx)","grill-me"],
       later:"agent-browser (khi thật sự cần AI tự thao tác web) và skill-creator (khi bạn muốn tự đóng gói quy trình của mình thành skill).",
-      bundle:"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\nnpx skills add vercel-labs/skills --skill find-skills",
+      bundle:"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\nnpx skills add vercel-labs/skills --skill find-skills\nclaude plugin install mattpocock-skills@claude-plugins-official",
       skills:[
         SK("find-skills","Skill","Khi bạn mô tả nhu cầu, skill này tự tìm, đánh giá và gợi ý skill phù hợp để cài thêm.","npx skills add vercel-labs/skills --skill find-skills","~4,6 triệu lượt cài (1/12/2026, skills.sh) — skill được cài nhiều nhất hiện nay · Repo 41.807 sao","MIT","de","free","top","Skill có thể gợi ý cài thêm skill của bên thứ ba — vẫn phải đọc và quét trước khi cài. Cần Node.js 22.20+.","https://github.com/vercel-labs/skills"),
         SK("docx · pdf · xlsx · pptx","Skill chính thức Anthropic","Bộ xử lý tài liệu: tạo và sửa Word (mục lục, bảng, theo dõi thay đổi), đọc/điền form/gộp PDF, làm Excel có công thức thật và kiểm tra lỗi, làm slide trình chiếu.","/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0 (theo README hiện tại; một số nguồn cũ ghi khác — kiểm tra file LICENSE trong thư mục skill trước khi phân phối lại)","de","free","top","Một số thao tác cần LibreOffice / pandoc / Python cài sẵn trên máy; PDF scan cần OCR riêng.","https://github.com/anthropics/skills"),
@@ -423,7 +472,7 @@
         SK("social","Skill","Lên ý tưởng và soạn nội dung cho TikTok, Facebook, Instagram, LinkedIn, X theo đúng chất từng nền tảng.","npx skills add coreyhaines31/marketingskills --skill social","Repo Marketing Skills 63.895 sao","MIT","de","free","top","Nội dung AI soạn chỉ là bản nháp — duyệt kỹ trước khi đăng, không đưa tài khoản cho AI tự đăng nhập.","https://github.com/coreyhaines31/marketingskills"),
         SK("copywriting","Skill","Viết kịch bản video, tiêu đề, mô tả và trang bán hàng theo công thức copywriting đã kiểm chứng.","npx skills add coreyhaines31/marketingskills --skill copywriting","262 nghìn lượt cài (20/11/2026) · Repo 63.895 sao","MIT","de","free","top","","https://github.com/coreyhaines31/marketingskills"),
         SK("canvas-design","Skill chính thức Anthropic","Tạo poster, thumbnail và ảnh tĩnh dạng PDF/PNG với bố cục thiết kế đàng hoàng, không phải ảnh AI tuỳ tiện.","/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","Repo anthropics/skills 203.433 sao","Apache-2.0","de","free","none","Kiểm tra bản quyền font và ảnh trong sản phẩm đầu ra trước khi dùng thương mại.","https://github.com/anthropics/skills"),
-        SK("video-use","Skill + script","Cắt footage thô thành video hoàn chỉnh: bỏ từ đệm và đoạn lặng, gắn phụ đề, chỉnh màu, xuất file final.mp4.","git clone https://github.com/browser-use/video-use ~/Developer/video-use\nln -sfn ~/Developer/video-use ~/.claude/skills/video-use","Repo 31.836 sao","MIT","tb","paid","later","Bắt buộc có API key ElevenLabs (trả phí) để phiên âm, và audio của bạn sẽ được gửi lên dịch vụ ngoài.","https://github.com/browser-use/video-use"),
+        SK("video-use","Skill + script","Cắt footage thô thành video hoàn chỉnh: bỏ từ đệm và đoạn lặng, gắn phụ đề, chỉnh màu, xuất file final.mp4.","git clone https://github.com/browser-use/video-use ~/Developer/video-use\nln -sfn ~/Developer/video-use ~/.claude/skills/video-use\nuv sync\nbrew install ffmpeg","Repo 31.836 sao","MIT","tb","paid","later","Bắt buộc có API key ElevenLabs (trả phí) để phiên âm, và audio của bạn sẽ được gửi lên dịch vụ ngoài.","https://github.com/browser-use/video-use"),
         SK("remotion-best-practices","Skill chính thức Remotion","Làm video bằng React: chia cảnh, phụ đề, bản đồ động, render hàng loạt video từ dữ liệu.","npx skills add remotion-dev/skills","Repo 8.597 sao · ~920 nghìn lượt cài (2/12/2026)","Remotion License: miễn phí cho cá nhân, phi lợi nhuận và đội ≤ 3 người; lớn hơn cần giấy phép công ty","kho","mix","later","Cần biết React cơ bản; kiểm tra điều kiện giấy phép nếu làm cho công ty.","https://github.com/remotion-dev/skills")
       ],
       profile:{
@@ -475,7 +524,7 @@
       intro:"Cho lập trình viên và người vibe-code: bộ quy trình phát triển phần mềm hoàn chỉnh, quy tắc hiệu năng React, rà soát giao diện và kiểm thử web app. Lưu ý đừng cài hai bộ quy trình chồng nhau — chọn Superpowers hoặc bộ của Matt Pocock, không cài cả hai.",
       top3:["Superpowers (hoặc bộ mattpocock — chọn một)","react-best-practices (nếu dùng React)","web-design-guidelines"],
       later:"mcp-builder — chỉ cần khi bạn muốn tự xây MCP server kết nối API riêng.",
-      bundle:"/plugin install superpowers@claude-plugins-official\nnpx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code",
+      bundle:"/plugin install superpowers@claude-plugins-official\nnpx skills add vercel-labs/agent-skills\nnpx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code",
       skills:[
         SK("Superpowers","Plugin (15 skill + hook)","Quy trình phát triển trọn vòng: động não → lập kế hoạch → viết test trước (TDD) → review → gộp code, có kỷ luật rõ ràng cho agent.","/plugin install superpowers@claude-plugins-official","Repo 330.923 sao · 1.009.371 lượt cài trên marketplace (27/11/2026)","MIT","tb","free","top","Có hook chạy lúc khởi động phiên; quy trình khá chặt nên việc nhỏ sẽ chậm hơn. Telemetry là tuỳ chọn, tắt được.","https://github.com/obra/superpowers"),
         SK("tdd + diagnosing-bugs","Skill (bộ mattpocock)","Viết test trước khi sửa, và gỡ lỗi theo vòng kỷ luật: tái hiện → thu hẹp → sửa → kiểm chứng.","claude plugin install mattpocock-skills@claude-plugins-official","Repo mattpocock/skills 337.472 sao","MIT","tb","free","top","Đừng cài chồng với Superpowers — hai bộ cùng quản lý quy trình sẽ giẫm nhau.","https://github.com/mattpocock/skills"),
@@ -533,9 +582,9 @@
       note:"Bộ K-12 viết theo chuẩn chương trình của Mỹ — khi dùng ở Việt Nam cần chỉnh lại theo chương trình và sách giáo khoa trong nước. Skill kiểm tra hiểu bài hiện mới hỗ trợ môn Toán theo mô tả của repo.",
       top3:["k12-lesson-plan-creation","k12-lesson-differentiation","pptx"],
       later:"Không có mục để dành đáng kể — lưu ý chính là bản địa hoá nội dung cho chương trình Việt Nam.",
-      bundle:"git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills\n/plugin install document-skills@anthropic-agent-skills",
+      bundle:"git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills\n/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
       skills:[
-        SK("k12-lesson-plan-creation","Skill chính thức Anthropic (bộ K-12)","Soạn giáo án đầy đủ kèm tài liệu phát cho học sinh và mẫu quan sát lớp học.","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo anthropic​s/k12-teacher-skills 668 sao (bộ mới ra mắt năm 2026)","Apache-2.0","de","free","top","Chuẩn chương trình tham chiếu là của Mỹ (qua connector Learning Commons) — chỉnh lại theo chương trình Việt Nam.","https://github.com/anthropics/k12-teacher-skills"),
+        SK("k12-lesson-plan-creation","Skill chính thức Anthropic (bộ K-12)","Soạn giáo án đầy đủ kèm tài liệu phát cho học sinh và mẫu quan sát lớp học.","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo anthropics/k12-teacher-skills 668 sao (bộ mới ra mắt năm 2026)","Apache-2.0","de","free","top","Chuẩn chương trình tham chiếu là của Mỹ (qua connector Learning Commons) — chỉnh lại theo chương trình Việt Nam.","https://github.com/anthropics/k12-teacher-skills"),
         SK("k12-lesson-differentiation","Skill chính thức Anthropic (bộ K-12)","Chia cùng một bài học thành 3 mức theo năng lực học sinh, để lớp học chênh trình độ vẫn theo kịp.","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo 668 sao","Apache-2.0","de","free","top","Không đưa dữ liệu cá nhân của học sinh vào công cụ AI.","https://github.com/anthropics/k12-teacher-skills"),
         SK("k12-lesson-prep","Skill chính thức Anthropic (bộ K-12)","Chuẩn bị bài trước giờ dạy: AI làm thử nhiệm vụ của học sinh trước, ghi chú những chỗ học sinh dễ vấp cho giáo viên.","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo 668 sao","Apache-2.0","de","free","none","","https://github.com/anthropics/k12-teacher-skills"),
         SK("k12-check-for-understanding","Skill chính thức Anthropic (bộ K-12)","Ra 1–3 câu hỏi kiểm tra nhanh cuối bài kèm hướng xử lý cho từng đáp án sai thường gặp (hiện cho môn Toán).","git clone https://github.com/anthropics/k12-teacher-skills\nclaude plugin marketplace add ./k12-teacher-skills\nclaude plugin install k12-education@k12-teacher-skills","Repo 668 sao","Apache-2.0","de","free","none","Theo mô tả hiện tại mới áp dụng cho môn Toán.","https://github.com/anthropics/k12-teacher-skills"),
@@ -572,7 +621,7 @@
       note:"Skill property-research ở cuối danh sách chỉ dùng được cho thị trường Mỹ và cần API key trả phí — người làm bất động sản Việt Nam nên để dành, đừng cài vội.",
       top3:["copywriting","lead-triage + call-list","xlsx"],
       later:"property-research — chỉ khi bạn làm thị trường Mỹ.",
-      bundle:"npx skills add coreyhaines31/marketingskills --skill copywriting\nclaude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins\n/plugin install document-skills@anthropic-agent-skills",
+      bundle:"npx skills add coreyhaines31/marketingskills --skill copywriting\nclaude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins\n/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
       skills:[
         SK("copywriting","Skill","Viết mô tả tin đăng và landing page dự án bất động sản cuốn hút mà vẫn đúng sự thật.","npx skills add coreyhaines31/marketingskills --skill copywriting","262 nghìn lượt cài (20/11/2026) · Repo 63.895 sao","MIT","de","free","top","Không bịa pháp lý, giá hay diện tích — tin đăng sai sự thật là rủi ro pháp lý của chính bạn.","https://github.com/coreyhaines31/marketingskills"),
         SK("lead-triage + call-list","Skill (plugin small-business, Anthropic)","Xếp hạng khách tiềm năng và lên danh sách gọi mỗi ngày kèm gợi ý mở lời cho từng người.","claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install small-business@knowledge-work-plugins","Repo knowledge-work-plugins 37.511 sao","Apache-2.0","de","free","top","Chỉ liên hệ khách đã đồng ý nhận thông tin — không spam, không gọi tự động hàng loạt.","https://github.com/anthropics/knowledge-work-plugins"),
@@ -1103,30 +1152,102 @@
         + '<a class="btn on-dark" style="text-decoration:none;display:inline-flex;align-items:center" href="https://grdino007-art.github.io/hieu-dung-claude-gemini/" target="_blank" rel="noopener">Mở bản đầy đủ</a></div>';
       return h;
     }
-    /* Dựng tab + panel */
+    /* Dựng điều hướng + panel.
+       Thanh menu chỉ còn: Trang chủ · Hiểu Đúng Về AI · Bắt đầu từ số 0 ·
+       và một mục “Chọn nghề của bạn” — bấm vào mới xổ danh sách 13 nghề. */
     var tabsEl = document.getElementById("tabs");
     var panelsEl = document.getElementById("panels");
     var ALL_SKILLS = {};
     PROFS.forEach(function(p){
       if(p.skills) p.skills.forEach(function(s){ ALL_SKILLS[s.name]=s; });
-      var b=document.createElement("button");
-      b.type="button"; b.className="tab-btn"; b.textContent=p.label;
-      b.setAttribute("role","tab"); b.id="tab-"+p.id; b.setAttribute("aria-selected","false");
-      b.addEventListener("click",function(){ activate(p.id); });
-      tabsEl.appendChild(b);
       var sec=document.createElement("section");
       sec.className="panel"; sec.id="panel-"+p.id; sec.setAttribute("role","tabpanel");
       sec.innerHTML = p.start ? startPanel(p) : (p.guide ? guidePanel(p) : profPanel(p));
       panelsEl.appendChild(sec);
     });
-    function activate(id){
-      PROFS.forEach(function(p){
-        document.getElementById("tab-"+p.id).setAttribute("aria-selected", p.id===id ? "true":"false");
-        document.getElementById("panel-"+p.id).classList.toggle("active", p.id===id);
-      });
-      window.scrollTo({top:0, behavior:"smooth"});
+    function navBtn(id, label){
+      var b=document.createElement("button");
+      b.type="button"; b.className="tab-btn"; b.textContent=label;
+      b.setAttribute("role","tab"); b.id="tab-"+id; b.setAttribute("aria-selected","false");
+      b.addEventListener("click",function(){ activate(id); });
+      return b;
     }
-    activate("start");
+    tabsEl.appendChild(navBtn("home","Trang chủ"));
+    tabsEl.appendChild(navBtn("guide","Hiểu Đúng Về AI"));
+    tabsEl.appendChild(navBtn("start","Bắt đầu từ số 0"));
+    var profMenu = document.createElement("div");
+    profMenu.className = "prof-menu";
+    var profToggle = document.createElement("button");
+    profToggle.type = "button"; profToggle.className = "tab-btn prof-toggle"; profToggle.id = "tab-profs";
+    profToggle.setAttribute("aria-haspopup","true"); profToggle.setAttribute("aria-expanded","false"); profToggle.setAttribute("aria-selected","false");
+    profToggle.innerHTML = '<span id="profToggleLabel">Chọn nghề của bạn</span><span class="caret" aria-hidden="true">▾</span>';
+    var profList = document.createElement("div");
+    profList.className = "prof-list"; profList.id = "profList";
+    PROFS.forEach(function(p){
+      if(!p.skills) return;
+      var it=document.createElement("button");
+      it.type="button"; it.className="tab-btn prof-item"; it.textContent=p.label;
+      it.setAttribute("role","tab"); it.id="tab-"+p.id; it.setAttribute("aria-selected","false");
+      it.addEventListener("click",function(){ activate(p.id); closeProfMenu(); });
+      profList.appendChild(it);
+    });
+    profMenu.appendChild(profToggle);
+    profMenu.appendChild(profList);
+    tabsEl.appendChild(profMenu);
+    function closeProfMenu(){
+      profList.classList.remove("open");
+      profToggle.setAttribute("aria-expanded","false");
+    }
+    profToggle.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var open = profList.classList.toggle("open");
+      profToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function(ev){
+      if(!profMenu.contains(ev.target)) closeProfMenu();
+    });
+    document.addEventListener("keydown", function(ev){ if(ev.key === "Escape") closeProfMenu(); });
+    /* Nút “Chọn nghề của bạn” ở trang chủ: cuộn lên thanh menu rồi mở sẵn danh sách nghề */
+    document.addEventListener("click", function(ev){
+      var t = ev.target.closest ? ev.target.closest("[data-open-profs]") : null;
+      if(!t) return;
+      profList.classList.add("open");
+      profToggle.setAttribute("aria-expanded","true");
+      var tabbar = document.querySelector(".tabbar");
+      if(tabbar){
+        var target = (window.scrollY || 0) + tabbar.getBoundingClientRect().top - 4;
+        window.scrollTo({top: Math.max(0, target), behavior:"smooth"});
+      }
+    });
+    var NAV_IDS = ["home"].concat(PROFS.map(function(p){ return p.id; }));
+    function activate(id, opts){
+      /* Giữ nguyên vị trí cuộn khi chọn mục — không đẩy trang về đầu nữa.
+         Chỉ khi đi từ nút liên kết chéo (data-goto) mới cuộn tới đầu panel đích. */
+      var y = window.scrollY || window.pageYOffset || 0;
+      NAV_IDS.forEach(function(pid){
+        var t = document.getElementById("tab-"+pid);
+        if(t) t.setAttribute("aria-selected", pid===id ? "true":"false");
+        var pn = document.getElementById("panel-"+pid);
+        if(pn) pn.classList.toggle("active", pid===id);
+      });
+      var cur = PROFS.filter(function(p){ return p.id===id && p.skills; })[0];
+      profToggle.setAttribute("aria-selected", cur ? "true" : "false");
+      var lbl = document.getElementById("profToggleLabel");
+      if(lbl) lbl.textContent = cur ? ("Nghề: " + cur.label) : "Chọn nghề của bạn";
+      if(opts && opts.toPanel){
+        var panel = document.getElementById("panel-"+id);
+        var tabbar = document.querySelector(".tabbar");
+        if(panel){
+          var stickyH = (tabbar && window.innerWidth > 720) ? tabbar.offsetHeight : 0;
+          var target = (window.scrollY || 0) + panel.getBoundingClientRect().top - stickyH - 4;
+          window.scrollTo({top: Math.max(0, target), behavior:"smooth"});
+        }
+      } else if((window.scrollY || 0) !== y){
+        /* Panel mới ngắn hơn có thể làm trình duyệt tự kéo vị trí cuộn — khôi phục lại chỗ cũ. */
+        window.scrollTo({top:y, behavior:"instant"});
+      }
+    }
+    activate("home");
     /* ================== Sự kiện chép / xuất file ================== */
     document.addEventListener("click", function(ev){
       var el = ev.target.closest("[data-copy-cmd],[data-copy-ask],[data-copy-bundle],[data-act]");
@@ -1315,21 +1436,13 @@
         renderSearch();
       });
     });
-    document.querySelectorAll(".tab-btn").forEach(function(b){
+    document.querySelectorAll(".tab-btn:not(.prof-toggle)").forEach(function(b){
       b.addEventListener("click", function(){ if(searchActive()) clearSearch(); });
     });
     /* ---------- Chia sẻ: chép link + QR ---------- */
     function doCopyLink(){ copyText(PAGE_URL, "Đã chép link trang — dán gửi cho bạn bè được rồi"); }
     var bc = document.getElementById("btnShareCopy"); if(bc) bc.addEventListener("click", doCopyLink);
     var bc2 = document.getElementById("btnShareCopy2"); if(bc2) bc2.addEventListener("click", doCopyLink);
-    var bq = document.getElementById("btnShareQr");
-    if(bq) bq.addEventListener("click", function(){
-      var box = document.getElementById("qrBox");
-      var open = box.hidden;
-      box.hidden = !open;
-      bq.setAttribute("aria-expanded", open ? "true" : "false");
-      bq.textContent = open ? "Ẩn mã QR" : "Mã QR";
-    });
     /* ---------- Sự kiện dùng chung: chép text / mở tab / đóng tìm kiếm ---------- */
     document.addEventListener("click", function(ev){
       var t = ev.target.closest ? ev.target.closest("[data-copy-text],[data-goto],#btnClearSearch") : null;
@@ -1337,7 +1450,7 @@
       if(t.id === "btnClearSearch"){ clearSearch(); return; }
       if(t.hasAttribute("data-goto")){
         var id = t.getAttribute("data-goto");
-        clearSearch(); activate(id);
+        clearSearch(); activate(id, {toPanel:true});
         return;
       }
       if(t.hasAttribute("data-copy-text")){
