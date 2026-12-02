@@ -282,6 +282,41 @@
         .progress-box{ margin-left:0; }
         .qr-box{ flex-direction:column; align-items:flex-start; }
       }
+      /* ---------- Tab Hiểu Đúng Về AI ---------- */
+      .gsec{ margin-top:32px; }
+      .gsec > h3{ font-size:23px; color:var(--brown-deep); margin:0 0 6px; }
+      .gsub{ margin:0 0 12px; color:var(--ink-soft); font-size:14.5px; max-width:780px; }
+      .gsec .note-strip{ margin-top:18px; }
+      .defs{ display:grid; grid-template-columns:1fr 1fr; gap:12px 28px; margin:0 0 14px; }
+      .defs > div{ border-top:2px solid var(--line); padding-top:8px; }
+      .defs dt{ font-weight:700; color:var(--brown-deep); font-family:"Playfair Display","Be Vietnam Pro",serif; font-size:16.5px; }
+      .defs dd{ margin:2px 0 0; font-size:14px; color:var(--ink-soft); }
+      .cmp{ border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-top:6px; }
+      .cmp-row{ display:grid; grid-template-columns:168px 1fr 1fr; }
+      .cmp-row + .cmp-row{ border-top:1px solid var(--line-soft); }
+      .cmp-row > div{ padding:11px 14px; font-size:13.5px; }
+      .cmp-row .dim{ font-weight:700; color:var(--brown-deep); background:var(--paper-2); font-size:14px; }
+      .cmp-row .cl, .cmp-row .gm{ border-left:1px solid var(--line-soft); }
+      .cmp-head{ background:var(--box); color:var(--box-ink); font-weight:700; font-size:14px; }
+      .cmp-head .dim{ background:transparent; color:var(--box-ink); }
+      .cmp-head .cl, .cmp-head .gm{ border-left-color:rgba(255,255,255,.18); }
+      .quiz{ list-style:none; margin:8px 0 0; padding:0; max-width:840px; }
+      .quiz li{ padding:11px 0; border-bottom:1px solid var(--line); }
+      .quiz li:last-child{ border-bottom:none; }
+      .quiz .q{ font-weight:700; color:var(--brown-deep); }
+      .quiz .a{ font-size:14px; color:var(--ink-soft); margin-top:2px; }
+      .fulllink{ margin-top:36px; background:var(--box); color:var(--box-ink); border-radius:8px; padding:20px 22px; }
+      .fulllink h3{ margin:0 0 6px; color:var(--box-head); font-size:20px; }
+      .fulllink p{ margin:0 0 8px; font-size:14.5px; }
+      .fulllink .qr-link{ color:var(--box-head); margin-bottom:14px; }
+      @media (max-width:720px){
+        .defs{ grid-template-columns:1fr; }
+        .cmp-row{ grid-template-columns:1fr; }
+        .cmp-row .cl, .cmp-row .gm{ border-left:none; border-top:1px dashed var(--line-soft); }
+        .cmp-row .cl::before{ content:"Claude — "; font-weight:700; color:var(--brown); }
+        .cmp-row .gm::before{ content:"Gemini — "; font-weight:700; color:var(--brown); }
+        .cmp-head{ display:none; }
+      }
     </style>
   </head>
   <body>
@@ -295,9 +330,9 @@
       </header></header>
 
       <section class="steps" aria-label="Cách dùng trang này">
-        <div class="step"><div class="num">1</div><h3>Chọn tab nghề</h3><p>Mỗi nghề có bộ skill riêng đã chọn lọc, kèm nhãn miễn phí / trả phí, dễ / khó, đáng cài ngay hay để dành.</p></div>
-        <div class="step"><div class="num">2</div><h3>Chép lệnh cài</h3><p>Bấm chép lệnh rồi dán vào terminal, hoặc chép “câu nhờ AI tự cài” và dán thẳng vào Claude / Gemini cho AI làm thay.</p></div>
-        <div class="step"><div class="num">3</div><h3>Điền hồ sơ &amp; xuất file</h3><p>Cuối mỗi tab có biểu mẫu hồ sơ. Điền xong, tải file CLAUDE.md (cho Claude Code) hoặc GEMINI.md (cho Gemini) về dùng ngay.</p></div>
+        <div class="step"><div class="num">1</div><h3>Hiểu nền trước</h3><p>Tab <b>Hiểu Đúng Về AI</b> giải thích gọn Claude, Gemini, skill là gì và “huấn luyện AI” thật ra là gì — đọc vài phút để khỏi hiểu sai ngay từ đầu.</p></div>
+        <div class="step"><div class="num">2</div><h3>Làm theo lộ trình</h3><p>Tab <b>Bắt đầu từ số 0</b> có lộ trình 15 phút và 7 ngày đầu, từ điển thuật ngữ, cách cài chuẩn và mục xử lý lỗi — cứ đi theo từng chặng.</p></div>
+        <div class="step"><div class="num">3</div><h3>Chọn nghề, cài &amp; điền hồ sơ</h3><p>Mở tab nghề của bạn, chép lệnh cài Top 3, điền biểu mẫu hồ sơ ở cuối tab để xuất file CLAUDE.md / GEMINI.md, rồi làm bài thử 5 phút kèm theo.</p></div>
       </section>
 
       <section class="toolbar" aria-label="Tìm kiếm skill và tiện ích">
@@ -349,6 +384,11 @@
     var SK = function(name,type,desc,cmd,pop,lic,level,cost,flag,risk,url){return{name:name,type:type,desc:desc,cmd:cmd,pop:pop,lic:lic,level:level,cost:cost,flag:flag,risk:risk,url:url};};
 
     var PROFS = [
+    {
+      id:"guide", label:"Hiểu Đúng Về AI", title:"Hiểu Đúng Về AI — Claude, Gemini và cách “huấn luyện” AI của bạn",
+      intro:"Bản rút gọn của tài liệu “Hiểu đúng Claude và Gemini” đã soạn trước đây: AI hoạt động ra sao, skill là gì, việc nào hợp Claude việc nào hợp Gemini, và “training AI” thật ra là lưu quy tắc vào file của chính bạn. Đọc tab này để hiểu nền — phần làm theo từng bước (lộ trình, từ điển đầy đủ, cách cài, xử lý lỗi) nằm ở tab “Bắt đầu từ số 0”.",
+      guide:true
+    },
     {
       id:"start", label:"Bắt đầu từ số 0", title:"Bắt đầu từ số 0 — lộ trình 15 phút",
       intro:"Chưa từng dùng AI dạng agent? Đi đúng 4 chặng dưới đây là xong phần nền: có công cụ, có hồ sơ, có 3 skill lõi và làm được việc thật đầu tiên. Xong chặng này, quay lại tab nghề của bạn để cài tiếp skill chuyên ngành.",
@@ -772,7 +812,7 @@
         + '<button type="button" class="btn primary" data-act="gemini" data-prof="'+p.id+'">Tải file cho Gemini (GEMINI.md)</button>'
         + '<button type="button" class="btn" data-act="paste" data-prof="'+p.id+'">Chép bản dán vào Gemini</button>'
         + '</div>'
-        + '<p class="hint">Cách dùng file: với <b>Claude Code</b>, đặt CLAUDE.md vào thư mục làm việc (hoặc ~/.claude/CLAUDE.md để dùng cho mọi dự án). Với <b>Gemini</b>, đặt GEMINI.md cạnh thư mục làm việc cho Gemini CLI, hoặc chép bản dán vào mục hướng dẫn của một Gem / phần “Hướng dẫn cho Gemini” trong ứng dụng Gemini.</p>'
+        + '<p class="hint">Cách dùng file: với <b>Claude Code</b>, đặt CLAUDE.md vào thư mục làm việc (hoặc ~/.claude/CLAUDE.md để dùng cho mọi dự án). Với <b>Gemini</b>, đặt GEMINI.md cạnh thư mục làm việc cho Gemini CLI, hoặc chép bản dán vào phần “Hướng dẫn cho Gemini” (Instructions for Gemini) trong ứng dụng Gemini — lưu ý Gems được chuyển thành Skills từ 17/12/2026, xem tab “Hiểu Đúng Về AI”.</p>'
         + '</section>';
     }
     function startPanel(p){
@@ -905,6 +945,164 @@
       + '<p>Thử mở Command Prompt (cmd) thay cho PowerShell rồi chạy lại lệnh — phần lớn lỗi “execution policy” với file .ps1 sẽ hết. Vẫn lỗi thì xoá thư mục cache của npm tại %LocalAppData%\\npm-cache rồi thử lại.</p></div>'
       + '</section>';
     }
+    /* ===== Tab Hiểu Đúng Về AI — bản rút gọn của tài liệu đầy đủ, số liệu kiểm chứng 2/12/2026 ===== */
+    function defRow(t, d){ return '<div><dt>'+t+'</dt><dd>'+d+'</dd></div>'; }
+    function cmpRow(dim, cl, gm){ return '<div class="cmp-row"><div class="dim">'+dim+'</div><div class="cl">'+cl+'</div><div class="gm">'+gm+'</div></div>'; }
+    function guidePanel(p){
+      var h = '<div class="panel-head"><h2>'+esc(p.title)+'</h2><p>'+esc(p.intro)+'</p></div>';
+      h += '<div class="note-strip"><b>Ý cốt lõi của cả tài liệu:</b> người dùng bình thường không huấn luyện lại “bộ não” của AI. “Training AI của bạn” = lưu quy tắc, ví dụ, bộ nhớ và skill vào những file và cài đặt mà bạn nhìn thấy, sửa được, xuất ra và xoá được. Phần AI “học” về bạn nằm trong file của bạn — không nằm vĩnh viễn trong model.</div>';
+
+      /* 1 · Từ điển gọn */
+      h += '<section class="gsec"><h3>1 · Từ điển dễ hiểu — bản gọn</h3>'
+        + '<p class="gsub">Mỗi thuật ngữ đúng một câu để nắm ý. Từ điển đầy đủ dạng bấm-vào-là-hiện-nghĩa (skill, MCP, API key, token…) nằm ở tab “Bắt đầu từ số 0”.</p>'
+        + '<dl class="defs">'
+        + defRow("Prompt","Toàn bộ những gì bạn gửi cho AI — câu hỏi kèm hướng dẫn, ví dụ và tài liệu — chứ không chỉ riêng câu hỏi.")
+        + defRow("Skill","Một thư mục dạy AI làm đúng một việc lặp lại theo cách của bạn; tối thiểu chỉ cần một file SKILL.md.")
+        + defRow("Agent","AI được giao mục tiêu rồi tự chọn bước tiếp theo, dùng công cụ, kiểm tra kết quả và lặp lại tới khi xong — khác chatbot chỉ trả lời một câu.")
+        + defRow("MCP","Chuẩn kết nối mở kiểu “cổng USB-C” để AI cắm vào phần mềm và dữ liệu bên ngoài như Drive, GitHub, cơ sở dữ liệu.")
+        + defRow("Cửa sổ ngữ cảnh","“Bàn làm việc” của AI trong một lượt trò chuyện, đo bằng token; bàn càng đầy, AI càng dễ quên chi tiết ở giữa.")
+        + defRow("Bộ nhớ (memory)","Ghi chú về bạn được lưu ngoài cuộc chat và tự nạp lại ở chat mới — khác cửa sổ ngữ cảnh, và khác hẳn việc huấn luyện model.")
+        + defRow("Fine-tuning","Huấn luyện tiếp để thay đổi trọng số của model: tốn dữ liệu và tiền, dạy được thói quen và giọng điệu chứ không dạy tốt sự kiện. Người dùng thường không cần tới.")
+        + defRow("RAG","“Thi mở sách”: ứng dụng tra trong tài liệu của bạn, dán đoạn liên quan vào prompt để AI trả lời từ chính trang đó.")
+        + '</dl>'
+        + '<button type="button" class="btn" data-goto="start">Mở từ điển đầy đủ ở tab Bắt đầu từ số 0</button></section>';
+
+      /* 2 · Skill là gì */
+      h += '<section class="gsec"><h3>2 · Skill là gì và hoạt động thế nào</h3>'
+        + '<div class="twocol">'
+        + '<div class="box"><h3>Trong một thư mục skill có gì</h3>'
+        + '<p>File bắt buộc là <b>SKILL.md</b>, mở đầu bằng phần khai báo: <b>name</b> (1–64 ký tự, chữ thường và dấu gạch ngang, trùng tên thư mục) và <b>description</b> (tối đa 1.024 ký tự, phải nói rõ skill làm gì <i>và khi nào thì dùng</i>). Thân file là hướng dẫn từng bước bằng chữ thường.</p>'
+        + '<p>Phần tuỳ chọn: thư mục <b>scripts/</b> chứa mã để chạy (AI không đọc), <b>references/</b> và <b>examples.md</b> chứa tài liệu và ví dụ nạp khi cần, <b>assets/</b> chứa mẫu sẵn.</p></div>'
+        + '<div class="box"><h3>AI nạp skill theo 3 mức</h3>'
+        + '<ol><li><b>Lúc khởi động:</b> AI chỉ thấy tên và mô tả của mỗi skill — khoảng 100 token một skill.</li>'
+        + '<li><b>Khi việc khớp</b> hoặc bạn gọi <span style="font-family:monospace">/tên-skill</span>: toàn bộ SKILL.md mới được nạp (nên giữ dưới 5.000 token).</li>'
+        + '<li><b>File phụ</b> chỉ được nạp khi phần hướng dẫn trỏ tới chúng.</li></ol>'
+        + '<p>Hệ quả thực tế: mô tả viết mơ hồ thì skill không bao giờ được gọi tới; cài quá nhiều skill thì mọi lượt chat đều tốn thêm ngữ cảnh.</p></div>'
+        + '</div>'
+        + '<p class="gsub"><b>Nơi đặt skill:</b> Claude Code để ở <span style="font-family:monospace">~/.claude/skills/</span> (mọi dự án) hoặc <span style="font-family:monospace">.claude/skills/</span> trong từng dự án; Claude.ai tải file ZIP lên ở mục Customize &gt; Skills. Gemini tạo skill ở Customize &gt; Skills (tự viết, nhờ Gemini viết hoặc tải lên), gọi bằng <span style="font-family:monospace">/tên</span>, dùng chồng hai skill cùng lúc hoặc để Gemini tự áp dụng. Cách cài từng bước nằm ở tab “Bắt đầu từ số 0”.</p>'
+        + '<p class="gsub"><b>Chuẩn mở, không của riêng ai:</b> Anthropic tạo ra định dạng này (10/2025), công bố thành chuẩn mở tại agentskills.io (12/2025) và bàn giao cho Agentic AI Foundation thuộc Linux Foundation (22/10/2026). Cùng một thư mục skill dùng được cho Claude, Codex, Cursor, Copilot và Gemini — chỉ khác chỗ đặt thư mục. Chuẩn này không có kho trung tâm hay trình cài đặt: mỗi nền tảng tự phân phối. Muốn bán skill thì bán phần hướng dẫn, ví dụ, script gốc của bạn và ghi giấy phép của mình; phần vay mượn từ skill công khai vẫn theo giấy phép của nguồn gốc — luôn kiểm tra trước khi bán.</p>'
+        + '<p class="gsub"><b>An toàn, nói gọn một câu:</b> skill có thể chứa script chạy trên máy bạn, nên chỉ cài từ nguồn tin cậy và đọc SKILL.md trước — hướng dẫn quét bằng SkillSpector đầy đủ nằm ở tab “Bắt đầu từ số 0”. <button type="button" class="btn" data-goto="start">Xem mục an toàn</button></p></section>';
+
+      /* 3 · Claude */
+      h += '<section class="gsec"><h3>3 · Hệ sinh thái Claude</h3>'
+        + '<div class="twocol">'
+        + '<div class="box"><h3>Claude.ai — trò chuyện &amp; tài liệu</h3>'
+        + '<p><b>Projects:</b> gom các cuộc chat và tài liệu nền (hướng dẫn phong cách, tài liệu, bản ghi) vào một chỗ để câu trả lời bám tư liệu của bạn. <b>Artifacts:</b> cửa sổ phụ để xem và sửa trực tiếp tài liệu, code, trang web AI vừa tạo. <b>Bộ nhớ:</b> lưu từng chủ đề riêng (vai trò, dự án, người liên quan, sở thích giao tiếp), xem / sửa / xoá được ở Settings &gt; Memory — lưu ý xoá cuộc chat <i>không</i> xoá bộ nhớ đã tạo từ chat đó, còn chat ẩn danh thì không lưu gì.</p></div>'
+        + '<div class="box"><h3>Claude Code — agent làm việc trên máy bạn</h3>'
+        + '<p>Đọc cả dự án, sửa nhiều file, chạy lệnh và kiểm thử, nối Git và MCP. <b>CLAUDE.md</b> là quy tắc đứng được nạp mỗi phiên — tốn ngữ cảnh nên phải giữ ngắn, quy trình dài hãy để trong skill. <b>Subagent</b> là “nhân viên phụ” có ngữ cảnh riêng, làm song song rồi trả bản tóm tắt. <b>Hook</b> là kịch bản chạy tự động ở một mốc cố định (ví dụ tự định dạng code sau khi sửa file) dù AI có đồng ý hay không — hàng rào an toàn đặt ở đây. <b>Plugin</b> là cách đóng gói skill + hook + subagent + MCP để chia sẻ.</p></div>'
+        + '</div>'
+        + '<p class="gsub"><b>Dòng model hiện tại</b> (cùng cửa sổ ngữ cảnh 1 triệu token): <b>Fable 5.2</b> mạnh nhất cho việc khó, chạy dài · <b>Opus 5.5</b> mặc định cho việc nghiêm túc và code dài · <b>Sonnet 5.5</b> cân bằng tốc độ và trí tuệ · <b>Haiku 5.5</b> nhanh, rẻ nhất. Giá API mỗi triệu token (vào / ra): Fable $8 / $40 · Opus $4 / $20 · Sonnet $2 / $10 · Haiku từ $0.10 / $0.50. Giá gói: Free $0 · Pro $20/tháng (hoặc $17/tháng khi trả theo năm) · Max $100 · Ultra $200 — kiểm chứng trên trang claude.com/pricing ngày 2/12/2026.</p></section>';
+
+      /* 4 · Gemini */
+      h += '<section class="gsec"><h3>4 · Hệ sinh thái Gemini</h3>'
+        + '<div class="risk" style="max-width:none"><b>Gems sắp bị gỡ — hãy sao lưu ngay.</b> Với tài khoản cá nhân, Gems chuyển sang chỉ-đọc từ 17/11/2026 và <b>bị gỡ hẳn ngày 17/12/2026</b>, tự động chuyển thành Skills. Một số thông báo trong ứng dụng ghi 21 hoặc 25/12 — cứ theo mốc sớm nhất và sao lưu nội dung Gem của bạn ngay hôm nay. Khi chuyển đổi, file âm thanh / video và file .doc / .xls / .ppt / .zip không được mang theo, tổng dung lượng file tối đa 100 MB; theo tài liệu hướng dẫn hiện có, Canvas và Deep Research không chạy bên trong một skill.</div>'
+        + '<div class="twocol">'
+        + '<div class="box"><h3>Ứng dụng Gemini &amp; các công cụ quanh nó</h3>'
+        + '<p><b>Deep Research</b> (có cả ở bản miễn phí): tự chia nhỏ câu hỏi, duyệt nhiều trang web và tổng hợp thành báo cáo có trích dẫn. <b>Canvas:</b> khung soạn thảo cạnh khung chat để sửa tài liệu, code, slide theo từng đoạn. <b>Ảnh:</b> tạo và sửa bằng Nano Banana / Nano Banana Pro, để chữ trong ảnh tốt — Claude không tạo ảnh. <b>Video:</b> trong ứng dụng là Gemini Omni; <b>Flow</b> là “xưởng phim AI” dùng Veo 3.1 (bản Fast và Quality rời Flow từ 5/12/2026, bản Lite ở lại). <b>NotebookLM đã đổi tên thành Gemini Notebook</b> (16/7/2026): nghiên cứu bám đúng nguồn bạn nạp vào, trả lời có trích dẫn. Gemini còn gắn sẵn với Gmail, Docs, Drive, Calendar.</p></div>'
+        + '<div class="box"><h3>Bộ nhớ &amp; cá nhân hoá — ba lớp</h3>'
+        + '<ol><li><b>Bộ nhớ tự học</b> từ các cuộc chat trước (cần bật Keep Activity, tài khoản cá nhân 18+): xem và sửa được bản tóm tắt, tắt đi là hết cá nhân hoá.</li>'
+        + '<li><b>“Hướng dẫn cho Gemini”</b> (Instructions for Gemini): sự thật và sở thích bạn chủ động lưu — còn nguyên cho tới khi bạn tự xoá, và có thể nói “hãy nhớ điều này…” ngay trong chat.</li>'
+        + '<li><b>Ứng dụng kết nối</b> (Gmail, Photos, Drive…): chỉ hoạt động khi bạn cho phép.</li></ol>'
+        + '<p>Chat tạm thời không tạo bộ nhớ hay lịch sử. Tên menu có thể khác nhau tuỳ đợt triển khai (Personal context / Personal Intelligence / Saved info).</p></div>'
+        + '</div>'
+        + '<p class="gsub"><b>Dòng model Gemini 4</b> (cửa sổ ngữ cảnh 1.048.576 token ở API): <b>Carbon</b> mạnh nhất cho việc dài · <b>Neon</b> cho việc tương tác phức tạp · <b>Hydrogen</b> nhanh cho việc hằng ngày · <b>Argon</b> là thế hệ frontier trước đó. Cửa sổ ngữ cảnh trong ứng dụng tuỳ theo gói — gói trả phí khoảng 1 triệu token, bản miễn phí ít hơn, hãy kiểm tra trong ứng dụng của bạn. Giá gói: Free $0 · AI Plus $4.99 (gấp đôi hạn mức, 400 GB) · AI Pro $19.99 (Neon + Hydrogen, 5 TB) · AI Ultra $99.99 / $199.99 — kiểm chứng trên trang đăng ký chính thức ngày 2/12/2026; giá có thể khác theo quốc gia, kiểm tra ở trang thanh toán của bạn.</p></section>';
+
+      /* 5 · Bảng so sánh */
+      h += '<section class="gsec"><h3>5 · Claude và Gemini đặt cạnh nhau</h3>'
+        + '<div class="cmp"><div class="cmp-row cmp-head"><div class="dim">Khía cạnh</div><div class="cl">Claude</div><div class="gm">Gemini</div></div>'
+        + cmpRow("Code &amp; làm việc trên máy bạn","Mạnh hơn ở mặc định: Claude Code (từ gói Pro) sửa file, chạy kiểm thử, có CLAUDE.md, skill, subagent, hook, MCP.","Antigravity (từ AI Pro) và Gemini CLI; khoảng cách đang thu hẹp.")
+        + cmpRow("Quy trình dựng video","Không tự tạo hay dựng video; dùng Claude Code + FFmpeg cắt theo mốc thời gian, cần cài đặt trước.","Xem và phân tích được video / YouTube, Omni sửa clip bằng hội thoại; vẫn chốt bản cuối ở CapCut / Premiere.")
+        + cmpRow("Viết lách &amp; kịch bản","Thường được chuộng hơn cho bài dài: giọng đều, giữ chất thương hiệu, biên tập cẩn thận.","Nhanh, đổi giọng linh hoạt, tiện nhất khi viết ngay trong Docs / Gmail.")
+        + cmpRow("Nghiên cứu","Research từ gói Pro, trích dẫn gọn, đọc sâu tài liệu dài bạn cung cấp.","Deep Research miễn phí, bám Google Search, dùng được nguồn Drive / Gmail và Gemini Notebook.")
+        + cmpRow("Tạo ảnh","Không có — chỉ vẽ biểu đồ, sơ đồ bằng code.","Nano Banana / Pro: tạo và sửa ảnh, để chữ trong ảnh tốt.")
+        + cmpRow("Tạo video","Không có.","Omni trong ứng dụng (gói trả phí), Veo 3.1 trong Flow; Flow có credit miễn phí mỗi ngày.")
+        + cmpRow("Bộ nhớ &amp; tuỳ biến","Sâu nhất ở dạng file bạn sở hữu: chủ đề bộ nhớ sửa được, Projects, thư mục skill mang đi được, CLAUDE.md, hook.","Tóm tắt bộ nhớ + Hướng dẫn + skill nằm trong giao diện tài khoản; cá nhân hoá Google sâu nhưng ít mang đi được.")
+        + cmpRow("Truy cập file","File tải lên, Projects, các connector, và file trên máy qua Claude Code (có xin phép).","Drive / Gmail / Docs có sẵn, file tải lên, nguồn Notebook; file trên máy chỉ qua Antigravity / CLI.")
+        + cmpRow("Hệ sinh thái","Ứng dụng riêng + Chrome + Microsoft 365 + MCP / plugin.","Gmail, Docs, Drive, Calendar, YouTube, Android, Search.")
+        + cmpRow("Giá gói chính","Pro $20 ($17 khi trả năm) · Max $100 · Ultra $200.","Plus $4.99 · Pro $19.99 (kèm 5 TB) · Ultra $99.99 / $199.99.")
+        + '</div>'
+        + '<p class="gsub" style="margin-top:10px">Các bảng xếp hạng benchmark thay đổi theo từng bảng và từng thời điểm — đừng chọn AI chỉ vì một danh hiệu “số 1”.</p></section>';
+
+      /* 6 · Việc nào dùng AI nào */
+      var fits = [
+        ["Lập trình","Claude — làm việc thẳng trong file dự án của bạn và tự kiểm thử thay đổi của chính nó."],
+        ["Dựng video từ footage thật","Cả hai + phần mềm dựng: Gemini xem, phiên âm, tìm khoảnh khắc; Claude Code + FFmpeg cắt hàng loạt theo mốc thời gian; CapCut / Premiere chốt bản cuối — không AI nào thay được phần mềm dựng chuyên nghiệp."],
+        ["Nội dung &amp; kịch bản","Claude cho bài dài, giọng đều; Gemini cho biến thể nhanh ngay trong Docs."],
+        ["Nghiên cứu &amp; phân tích","Gemini cho web hiện tại và nguồn miễn phí; Claude cho việc đọc sâu tài liệu dài bạn cung cấp; Gemini Notebook khi chỉ được trả lời từ nguồn của bạn."],
+        ["Thiết kế &amp; ảnh","Gemini — tạo và sửa ảnh thật; Claude lo bố cục, code, sơ đồ và cấu trúc slide."],
+        ["Tạo video","Gemini / Flow — Claude không tạo được video."],
+        ["Trợ lý hằng ngày","Gemini nếu đời sống của bạn nằm trong Gmail / Calendar / Drive / Android; Claude nếu bạn thích chat và dự án tập trung."],
+        ["Vận hành kinh doanh","Claude cho quy trình lặp lại (skill, CLAUDE.md), tài liệu và phân tích; Gemini cho hộp thư, tài liệu, drive. Chủ shop: ảnh và video sản phẩm → Gemini; kịch bản, quy trình, logic bảng giá → Claude."],
+        ["Học tập","Gemini Notebook, Deep Research, bài kiểm tra trên Canvas, Audio Overview; Claude kèm học qua tài liệu dài và góp ý bài viết."]
+      ];
+      h += '<section class="gsec"><h3>6 · Việc nào nên dùng AI nào</h3><div class="week-grid">'
+        + fits.map(function(f){ return '<div class="week-day"><h4>'+f[0]+'</h4><p>'+f[1]+'</p></div>'; }).join("")
+        + '</div></section>';
+
+      /* 7 · Training 7 bước + điều không xảy ra */
+      var steps = [
+        ["Bước 1","Nạp hồ sơ nền ngay ngày đầu","Bạn là ai, shop / thương hiệu, khách hàng, ngôn ngữ, giọng văn, định dạng mặc định → bộ nhớ của Claude hoặc “Hướng dẫn cho Gemini”; quy tắc của dự án → CLAUDE.md, hướng dẫn của Project hoặc skill."],
+        ["Bước 2","Góp ý cụ thể, đừng nói “chưa hay”","Trích đúng dòng sai, ghi mốc thời gian (ví dụ video ở 0:42 hook quá chậm), đưa mẫu mong muốn, rồi chốt thành quy tắc: “Không mở đầu bằng lời chào; hook trong 2 giây đầu; phụ đề tối đa 7 chữ mỗi dòng.”"],
+        ["Bước 3","Lưu sửa đổi thành quy tắc ngay","Vừa bảo AI “hãy nhớ điều này”, vừa tự ghi vào file của bạn (CLAUDE.md / skill / Hướng dẫn) — bản tóm tắt bộ nhớ có thể sai hoặc bị xoá, file của bạn mới là nguồn gốc đáng tin."],
+        ["Bước 4","Cho ví dụ để dạy “gu”","3–5 mẫu tốt nhất của bạn kèm lý do vì sao hay, cộng 2 mẫu dở kèm lý do — gắn vào Project, Notebook hoặc file examples.md của skill."],
+        ["Bước 5","Việc lặp lần thứ ba thì đóng gói thành skill","Khi bạn thấy mình dán cùng một checklist lần thứ ba, hãy làm SKILL.md (hoặc skill trong Gemini) với mô tả kích hoạt rõ, các bước, định dạng đầu ra và bước kiểm tra."],
+        ["Bước 6","Rà soát mỗi tuần","Xem lại kết quả, cắt quy tắc mâu thuẫn hoặc lỗi thời, rút ngắn CLAUDE.md, tách quy trình dài thành skill, thử lại câu kích hoạt của skill; giữ một bản sao lưu ngoài ứng dụng."],
+        ["Bước 7","Luôn kiểm chứng","AI có thể bịa: tự kiểm tra sự kiện, giá, ngày tháng; đọc script trước khi chạy; duyệt trước mọi thao tác lên file và lệnh."]
+      ];
+      h += '<section class="gsec"><h3>7 · Quy trình “training” AI trong thực tế — 7 bước</h3><div class="roadmap">'
+        + steps.map(function(s){ return '<div class="phase"><div class="when">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>'; }).join("")
+        + '</div>'
+        + '<div class="box" style="margin-top:16px"><h3>Điều không xảy ra</h3>'
+        + '<p>Trò chuyện với AI <b>không</b> huấn luyện lại model gốc cho riêng bạn; phiên bản model sau này sẽ không tự biết gu của bạn nếu quy tắc, bộ nhớ và file không được mang theo. Chuyện riêng tư là một câu hỏi khác: chat Claude bản cá nhân <i>có thể</i> được dùng để cải thiện model của hãng nếu bạn bật tuỳ chọn cải thiện model (tắt được; gói Team / Enterprise / API mặc định không; chat ẩn danh bị loại trừ) — đó là hãng huấn luyện model của họ, không phải trợ lý của bạn đang “học” bạn. Phía Gemini cũng vậy: bộ nhớ và cá nhân hoá không phải là huấn luyện lại trọng số.</p></div></section>';
+
+      /* 8 · Hiểu lầm */
+      var myths = [
+        ["“Comment PROMPT / SKILL để nhận bí kíp qua tin nhắn”","Đây là phễu câu tương tác: comment → tin nhắn tự động → xin email hoặc bắt điền biểu mẫu → bán thêm. “Bí kíp” thường là tài liệu công khai hoặc mã nguồn mở, vốn đã có sẵn trong chính video; bạn trả bằng sự chú ý và email của mình. Chỉ đáng theo khi phía sau là giá trị gốc thật."],
+        ["Gói “700+ prompt thần thánh”","Đa số là mẫu điền-vào-chỗ-trống không có ngữ cảnh. Giá trị nằm ở ngữ cảnh, ràng buộc và ví dụ của bạn — không nằm ở câu thần chú kiểu “hãy đóng vai chuyên gia hàng đầu thế giới…”."],
+        ["Skill đóng gói lại từ nguồn công khai","Hãy kiểm tra repo gốc, tác giả và giấy phép; đọc SKILL.md trước khi cài; đừng tải và chạy script lạ từ link trên mạng xã hội. Skill chỉ là file chữ — bạn tự viết được trong vài phút."],
+        ["Cài càng nhiều skill / prompt càng mạnh","Mỗi mô tả skill đều tốn ngữ cảnh và có thể kích hoạt nhầm. Cài ít thôi, kiểm thử từng cái, tắt cái không dùng."]
+      ];
+      h += '<section class="gsec"><h3>8 · Bốn hiểu lầm thường gặp</h3>'
+        + myths.map(function(m){ return '<div class="trouble-item"><h4>'+m[0]+'</h4><p>'+m[1]+'</p></div>'; }).join("")
+        + '</section>';
+
+      /* 9 · Hồ sơ khởi tạo + 5 cấp độ */
+      var levels = [
+        ["Cấp 1","Hồ sơ &amp; quy tắc nền","Điền hồ sơ khởi tạo và đặt các quy tắc luôn-đúng / không-bao-giờ trong CLAUDE.md hoặc “Hướng dẫn cho Gemini”."],
+        ["Cấp 2","Góp ý có bằng chứng","Sửa bằng ví dụ, mốc thời gian và mẫu mong muốn thay vì nhận xét chung chung (bước 2 của quy trình ở mục 7)."],
+        ["Cấp 3","Quy tắc hoá","Mọi sửa đổi quan trọng đều được ghi thành quy tắc trong file của bạn, không chỉ nhờ vào bộ nhớ của AI."],
+        ["Cấp 4","Dạy gu bằng ví dụ","Bộ ví dụ tốt / dở có chú thích lý do, đi kèm Project hoặc skill."],
+        ["Cấp 5","Skill riêng &amp; bảo trì","Quy trình lặp lại trở thành skill của riêng bạn; rà soát hằng tuần và sao lưu ngoài ứng dụng."]
+      ];
+      h += '<section class="gsec"><h3>9 · Hồ sơ khởi tạo &amp; lộ trình 5 cấp độ</h3>'
+        + '<p class="gsub"><b>Hồ sơ khởi tạo</b> là bộ thông tin nạp ngay ngày đầu (bước 1 ở mục 7): bạn là ai, làm nghề gì, phục vụ ai, giọng văn và định dạng mặc định ra sao, điều gì AI không được tự làm. Biểu mẫu điền sẵn và nút xuất file CLAUDE.md / GEMINI.md nằm ở cuối mỗi tab nghề — đó là nơi chính để điền, tab này chỉ tóm ý để khỏi trùng. <button type="button" class="btn" data-goto="core">Xem biểu mẫu ở tab Bộ lõi dùng chung</button></p>'
+        + '<p class="gsub">Năm cấp độ dưới đây đo <b>độ sâu</b> bạn “huấn luyện” AI theo thời gian — khác với lộ trình <b>theo ngày</b> (7 ngày đầu) ở tab “Bắt đầu từ số 0”.</p>'
+        + '<div class="roadmap">'
+        + levels.map(function(l){ return '<div class="phase"><div class="when">'+l[0]+'</div><h3>'+l[1]+'</h3><p>'+l[2]+'</p></div>'; }).join("")
+        + '</div></section>';
+
+      /* 10 · Tự kiểm tra */
+      var quiz = [
+        ["Chat với AI mỗi ngày có làm model “học thuộc” bạn vĩnh viễn không?","Không. Phần học về bạn nằm ở quy tắc, bộ nhớ và file bạn lưu — mang đi đâu, AI ở đó mới “nhớ” bạn."],
+        ["Skill khác prompt ở chỗ nào?","Prompt là yêu cầu trong một lượt chat; skill là thư mục hướng dẫn đóng gói sẵn, được nạp đúng lúc khi việc khớp với mô tả của nó."],
+        ["Muốn AI nhớ giọng văn của bạn thì lưu ở đâu?","Trong CLAUDE.md / skill (Claude) hoặc “Hướng dẫn cho Gemini” và bộ nhớ (Gemini) — file của bạn là nguồn gốc đáng tin nhất."],
+        ["Gem “trợ lý bán hàng” của bạn sẽ ra sao sau 17/12/2026?","Nó tự chuyển thành Skill trong Gemini. Hãy sao lưu nội dung ngay, và nhớ file âm thanh / video / Office cũ không được mang theo."],
+        ["Việc tạo ảnh và tạo video nên giao cho AI nào?","Gemini (Nano Banana, Omni, Flow). Claude không tạo ảnh hay video."],
+        ["Trước khi cài một skill lạ cần làm gì?","Đọc file SKILL.md và thư mục scripts/, kiểm tra nguồn gốc và giấy phép, và quét bằng SkillSpector như hướng dẫn ở tab “Bắt đầu từ số 0”."]
+      ];
+      h += '<section class="gsec"><h3>10 · Tự kiểm tra nhanh</h3>'
+        + '<p class="gsub">Trả lời được cả 6 câu này bằng lời của bạn là bạn đã nắm được phần nền. Đáp án nằm ngay dưới mỗi câu để đối chiếu.</p>'
+        + '<ul class="quiz">'
+        + quiz.map(function(q,i){ return '<li><div class="q">'+(i+1)+'. '+q[0]+'</div><div class="a">'+q[1]+'</div></li>'; }).join("")
+        + '</ul></section>';
+
+      /* 11 · Bản đầy đủ */
+      h += '<div class="fulllink"><h3>Đọc bản đầy đủ</h3>'
+        + '<p>Tab này là bản rút gọn để đọc nhanh. Toàn bộ tài liệu “Hiểu đúng Claude và Gemini — Skill và cách training AI” (bản soạn đầy đủ, có nguồn dẫn từng mục) nằm tại:</p>'
+        + '<p class="qr-link">https://grdino007-art.github.io/hieu-dung-claude-gemini/</p>'
+        + '<a class="btn on-dark" style="text-decoration:none;display:inline-flex;align-items:center" href="https://grdino007-art.github.io/hieu-dung-claude-gemini/" target="_blank" rel="noopener">Mở bản đầy đủ</a></div>';
+      return h;
+    }
     /* Dựng tab + panel */
     var tabsEl = document.getElementById("tabs");
     var panelsEl = document.getElementById("panels");
@@ -918,7 +1116,7 @@
       tabsEl.appendChild(b);
       var sec=document.createElement("section");
       sec.className="panel"; sec.id="panel-"+p.id; sec.setAttribute("role","tabpanel");
-      sec.innerHTML = p.start ? startPanel(p) : profPanel(p);
+      sec.innerHTML = p.start ? startPanel(p) : (p.guide ? guidePanel(p) : profPanel(p));
       panelsEl.appendChild(sec);
     });
     function activate(id){
